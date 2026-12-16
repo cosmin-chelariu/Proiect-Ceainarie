@@ -167,7 +167,42 @@ verde-gălbui la verde-albastru (nuanțe între 72° și 150°).
 
 ## 7. Principii de design și ierarhie vizuală
 
-*(se completează la etapa 2, la layout-ul responsive)*
+### 7.1 Layout-ul paginii principale
+
+Conținutul din `main` este așezat cu un grid definit prin `grid-template-areas`, după harta din cerințe:
+
+| Ecran | Lățime | Coloane | Forma gridului (pe rânduri) |
+|---|---|---|---|
+| mare | peste 1000px | 4 | 1 1 1 1 · 3 2 2 4 · 8 8 8 8 · 7 7 5 6 |
+| mediu | 701-1000px | 2 | 1 1 · 2 2 · 3 4 · 8 8 · 5 6 · 7 7 |
+| mic | până la 700px | 1 | 1 · 2 · 3 · 4 · 8 · 5 · 6 · 7 |
+
+Rolul zonelor:
+1. **Prezentare** - textul despre ceai, imaginea și tipurile de ceai (`#despre-ceai`)
+2. **Tabel** - ghidul de infuzare (`#infuzare`)
+3. **Calendar de evenimente** - degustările și atelierele (`#evenimente`)
+4. **Anunțuri** - placeholder
+5. **Utilizatori online** - placeholder
+6. **Statistici** - placeholder
+7. **Date despre site și server** - placeholder
+8. **Conținut divers** - formula de calcul, ghidul PDF, videoclipurile și întrebările frecvente (`#zona-diverse`)
+
+Scrisul scade odată cu ecranul (18px / 17px / 16px pe `html`, restul în `rem`), cu o tranziție de 0.5s.
+Pe ecranul mic animațiile sunt dezactivate. Nu apare scrollbar orizontal: zonele au `min-width: 0`,
+iar imaginile, iframe-urile și PDF-ul au `max-width: 100%`.
+
+### 7.2 Principii aplicate
+
+- **F-pattern (zona 1):** prezentarea conține mai ales text, deci ochiul o parcurge în formă de F:
+  titlul pe toată lățimea, apoi începuturile de rând din stânga. Titlurile și cuvintele-cheie
+  (marcate cu `b`) sunt la începutul rândurilor, aliniate la stânga.
+- **Ierarhie vizuală:** cel mai important conținut (prezentarea) ocupă primul rând, pe toată lățimea;
+  informațiile practice (tabel, evenimente) urmează; zonele secundare (placeholder) sunt la final.
+- **Proximitate:** elementele legate între ele sunt grupate în aceeași zonă (de exemplu formula,
+  PDF-ul și videoclipurile despre infuzare, în zona 8).
+- **Delimitare și spațiere:** fiecare zonă are chenar cu colțuri rotunjite, padding și spațiu între
+  zone (`gap`), ca ideile diferite să fie separate și pagina să nu pară aglomerată.
+- **Aliniere:** gridul face ca marginile zonelor să cadă pe aceleași linii verticale, deci pagina pare ordonată.
 
 ## 8. Bibliografie
 

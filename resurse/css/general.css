@@ -17,3 +17,88 @@ h1, h2, h3 {
 a {
     color: var(--culoare-border);
 }
+
+/* [E2-layout-responsive] ecran mare: scris mai mare, cu tranzitie */
+html {
+    font-size: 18px;
+    transition: font-size 0.5s ease;
+}
+
+/* [E2-layout-responsive] gridul din main, ecran mare (harta din cerinte) */
+main {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-areas:
+        "prezentare prezentare prezentare prezentare"
+        "calendar   tabel      tabel      anunturi"
+        "diverse    diverse    diverse    diverse"
+        "server     server     online     statistici";
+    gap: 1.5rem;
+}
+
+main > * {
+    min-width: 0;
+    padding: 1rem;
+    border: 1px solid var(--culoare-border);
+    border-radius: 0.5rem;
+}
+
+#despre-ceai  { grid-area: prezentare; } /* zona 1 */
+#infuzare     { grid-area: tabel; }      /* zona 2 */
+#evenimente   { grid-area: calendar; }   /* zona 3 */
+#anunturi     { grid-area: anunturi; }   /* zona 4 */
+#online       { grid-area: online; }     /* zona 5 */
+#statistici   { grid-area: statistici; } /* zona 6 */
+#info-site    { grid-area: server; }     /* zona 7 */
+#zona-diverse { grid-area: diverse; }    /* zona 8 */
+
+/* fara scroll orizontal: elementele media nu depasesc containerul */
+img, iframe, object {
+    max-width: 100%;
+}
+
+img {
+    height: auto;
+}
+
+/* [E2-layout-responsive] ecran mediu: 2 coloane */
+@media screen and (max-width: 1000px) {
+    html {
+        font-size: 17px;
+    }
+
+    main {
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-areas:
+            "prezentare prezentare"
+            "tabel      tabel"
+            "calendar   anunturi"
+            "diverse    diverse"
+            "online     statistici"
+            "server     server";
+    }
+}
+
+/* [E2-layout-responsive] ecran mic: o coloana, fara animatii */
+@media screen and (max-width: 700px) {
+    html {
+        font-size: 16px;
+    }
+
+    main {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "prezentare"
+            "tabel"
+            "calendar"
+            "anunturi"
+            "diverse"
+            "online"
+            "statistici"
+            "server";
+    }
+
+    * {
+        animation: none !important;
+    }
+}

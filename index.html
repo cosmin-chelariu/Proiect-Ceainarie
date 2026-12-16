@@ -226,100 +226,132 @@
                     </tr>
                 </tfoot>
             </table>
-
-            <!-- [E1-bonus] formula MathML -->
-            <p>Pentru un ceainic mai mare, cantitatea de ceai se calculeaza astfel:</p>
-            <math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
-                <mrow>
-                    <msub><mi>m</mi><mtext>ceai</mtext></msub>
-                    <mo>=</mo>
-                    <mfrac>
-                        <msub><mi>V</mi><mtext>apa</mtext></msub>
-                        <mn>250</mn>
-                    </mfrac>
-                    <mo>&#x22C5;</mo>
-                    <mi>c</mi>
-                </mrow>
-            </math>
-            <p>unde V<sub>apa</sub> este volumul de apa in ml, iar c este cantitatea din tabel pentru o cana de 250 ml.
-            De exemplu, pentru un ceainic de 750 ml de <b>ceai verde</b>, cu 2 g la cana:</p>
-            <math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
-                <mrow>
-                    <msub><mi>m</mi><mtext>ceai</mtext></msub>
-                    <mo>=</mo>
-                    <mfrac><mn>750</mn><mn>250</mn></mfrac>
-                    <mo>&#x22C5;</mo>
-                    <mn>2</mn>
-                    <mo>=</mo>
-                    <mn>6</mn>
-                    <mspace width="0.3em"/>
-                    <mtext>g</mtext>
-                </mrow>
-            </math>
-
-            <!-- [E1-bonus] PDF afisat cu object -->
-            <p>Ghidul complet de infuzare, gata de printat:</p>
-            <object data="resurse/pdf/ghid-infuzare.pdf" type="application/pdf"
-                    width="800" height="600">
-                <p>Browserul nu poate afisa PDF-ul in pagina.
-                <a href="resurse/pdf/ghid-infuzare.pdf">Deschideti ghidul de infuzare (PDF)</a>.</p>
-            </object>
-
-            <!-- [E1-linkuri] 2 extern cu #id + wbr -->
-            <p>Istoria plicurilor de ceai o gasiti la adresa
-            <a href="https://en.wikipedia.org/wiki/Tea#Tea_bags">https://en<wbr>.wikipedia<wbr>.org<wbr>/wiki<wbr>/Tea<wbr>#Tea_bags</a>.</p>
-
-            <!-- [E1-iframe] -->
-            <div>
-                <a href="https://www.youtube.com/embed/ExtFskrOHUQ" target="video-ceai">Ceai verde</a>
-                <a href="https://www.youtube.com/embed/DJrFBgZuNBc" target="video-ceai">Matcha</a>
-                <a href="https://www.youtube.com/embed/mf6dLRO8zs0" target="video-ceai">Ceai negru</a>
-            </div>
-            <iframe name="video-ceai"
-                    src="https://www.youtube.com/embed/ExtFskrOHUQ"
-                    width="560" height="315"
-                    title="Videoclipuri despre prepararea ceaiului"
-                    allowfullscreen></iframe>
-
-            <!-- [E1-bonus] playlist YouTube automat, reluat la final -->
-            <p>Toate cele trei ghiduri video, redate automat unul dupa altul:</p>
-            <iframe src="https://www.youtube.com/embed/ExtFskrOHUQ?playlist=ExtFskrOHUQ,DJrFBgZuNBc,mf6dLRO8zs0&amp;loop=1&amp;autoplay=1&amp;mute=1&amp;controls=1"
-                    width="560" height="315"
-                    title="Playlist cu ghiduri video de preparare a ceaiului"
-                    allow="autoplay"
-                    allowfullscreen></iframe>
-
         </section>
 
-        <section id="intrebari">
-            <h2>Intrebari frecvente</h2>
+        <!-- [E2-layout] zona 4: placeholder -->
+        <section id="anunturi">
+            <h2>Anunturi</h2>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
+            incididunt ut labore et dolore magna aliqua.</p>
+        </section>
 
-            <!-- [E1-details] -->
-            <details open>
-                <summary>Cat timp se pastreaza ceaiul vrac?</summary>
-                <p>Pastrat intr-o cutie inchisa, ferit de lumina si umezeala, ceaiul isi pastreaza
-                aroma intre 12 si 24 de luni. <b>Ceaiul verde</b> e mai sensibil si e bine sa fie
-                consumat in primul an.</p>
-            </details>
+        <!-- [E2-layout] zona 8: continut divers -->
+        <div id="zona-diverse">
+            <section id="resurse">
+                <h2>Resurse pentru infuzare</h2>
 
-            <details>
-                <summary>Ceaiul de plante contine cofeina?</summary>
-                <p>Nu. Un <b>ceai de plante</b> nu contine frunze din planta de ceai, deci este
-                fara cofeina si poate fi baut si seara.</p>
-            </details>
+                <!-- [E1-bonus] formula MathML -->
+                <p>Pentru un ceainic mai mare, cantitatea de ceai se calculeaza astfel:</p>
+                <math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+                    <mrow>
+                        <msub><mi>m</mi><mtext>ceai</mtext></msub>
+                        <mo>=</mo>
+                        <mfrac>
+                            <msub><mi>V</mi><mtext>apa</mtext></msub>
+                            <mn>250</mn>
+                        </mfrac>
+                        <mo>&#x22C5;</mo>
+                        <mi>c</mi>
+                    </mrow>
+                </math>
+                <p>unde V<sub>apa</sub> este volumul de apa in ml, iar c este cantitatea din tabel pentru o cana de 250 ml.
+                De exemplu, pentru un ceainic de 750 ml de <b>ceai verde</b>, cu 2 g la cana:</p>
+                <math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+                    <mrow>
+                        <msub><mi>m</mi><mtext>ceai</mtext></msub>
+                        <mo>=</mo>
+                        <mfrac><mn>750</mn><mn>250</mn></mfrac>
+                        <mo>&#x22C5;</mo>
+                        <mn>2</mn>
+                        <mo>=</mo>
+                        <mn>6</mn>
+                        <mspace width="0.3em"/>
+                        <mtext>g</mtext>
+                    </mrow>
+                </math>
 
-            <details>
-                <summary>Cum comand din magazinul online de ceai?</summary>
-                <p>Fiind un <b>magazin online de ceai</b>, primim comenzi non-stop: alegeti ceaiurile
-                din pagina de produse, adaugati-le in cos si finalizati comanda.
-                Livrarea in toata tara dureaza 2-3 zile lucratoare.</p>
-            </details>
+                <!-- [E1-bonus] PDF afisat cu object -->
+                <p>Ghidul complet de infuzare, gata de printat:</p>
+                <object data="resurse/pdf/ghid-infuzare.pdf" type="application/pdf"
+                        width="800" height="600">
+                    <p>Browserul nu poate afisa PDF-ul in pagina.
+                    <a href="resurse/pdf/ghid-infuzare.pdf">Deschideti ghidul de infuzare (PDF)</a>.</p>
+                </object>
 
-            <details>
-                <summary>Pot participa la degustari daca nu am mai baut ceai de calitate?</summary>
-                <p>Desigur! Degustarile din <b>ceainarie</b> sunt gandite si pentru incepatori:
-                va explicam pas cu pas cum se prepara si cum se recunoaste fiecare tip de ceai.</p>
-            </details>
+                <!-- [E1-linkuri] 2 extern cu #id + wbr -->
+                <p>Istoria plicurilor de ceai o gasiti la adresa
+                <a href="https://en.wikipedia.org/wiki/Tea#Tea_bags">https://en<wbr>.wikipedia<wbr>.org<wbr>/wiki<wbr>/Tea<wbr>#Tea_bags</a>.</p>
+
+                <!-- [E1-iframe] -->
+                <div>
+                    <a href="https://www.youtube.com/embed/ExtFskrOHUQ" target="video-ceai">Ceai verde</a>
+                    <a href="https://www.youtube.com/embed/DJrFBgZuNBc" target="video-ceai">Matcha</a>
+                    <a href="https://www.youtube.com/embed/mf6dLRO8zs0" target="video-ceai">Ceai negru</a>
+                </div>
+                <iframe name="video-ceai"
+                        src="https://www.youtube.com/embed/ExtFskrOHUQ"
+                        width="560" height="315"
+                        title="Videoclipuri despre prepararea ceaiului"
+                        allowfullscreen></iframe>
+
+                <!-- [E1-bonus] playlist YouTube automat, reluat la final -->
+                <p>Toate cele trei ghiduri video, redate automat unul dupa altul:</p>
+                <iframe src="https://www.youtube.com/embed/ExtFskrOHUQ?playlist=ExtFskrOHUQ,DJrFBgZuNBc,mf6dLRO8zs0&amp;loop=1&amp;autoplay=1&amp;mute=1&amp;controls=1"
+                        width="560" height="315"
+                        title="Playlist cu ghiduri video de preparare a ceaiului"
+                        allow="autoplay"
+                        allowfullscreen></iframe>
+
+            </section>
+
+            <section id="intrebari">
+                <h2>Intrebari frecvente</h2>
+
+                <!-- [E1-details] -->
+                <details open>
+                    <summary>Cat timp se pastreaza ceaiul vrac?</summary>
+                    <p>Pastrat intr-o cutie inchisa, ferit de lumina si umezeala, ceaiul isi pastreaza
+                    aroma intre 12 si 24 de luni. <b>Ceaiul verde</b> e mai sensibil si e bine sa fie
+                    consumat in primul an.</p>
+                </details>
+
+                <details>
+                    <summary>Ceaiul de plante contine cofeina?</summary>
+                    <p>Nu. Un <b>ceai de plante</b> nu contine frunze din planta de ceai, deci este
+                    fara cofeina si poate fi baut si seara.</p>
+                </details>
+
+                <details>
+                    <summary>Cum comand din magazinul online de ceai?</summary>
+                    <p>Fiind un <b>magazin online de ceai</b>, primim comenzi non-stop: alegeti ceaiurile
+                    din pagina de produse, adaugati-le in cos si finalizati comanda.
+                    Livrarea in toata tara dureaza 2-3 zile lucratoare.</p>
+                </details>
+
+                <details>
+                    <summary>Pot participa la degustari daca nu am mai baut ceai de calitate?</summary>
+                    <p>Desigur! Degustarile din <b>ceainarie</b> sunt gandite si pentru incepatori:
+                    va explicam pas cu pas cum se prepara si cum se recunoaste fiecare tip de ceai.</p>
+                </details>
+            </section>
+        </div>
+
+        <!-- [E2-layout] zona 5: placeholder -->
+        <section id="online">
+            <h2>Utilizatori online</h2>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+        </section>
+
+        <!-- [E2-layout] zona 6: placeholder -->
+        <section id="statistici">
+            <h2>Statistici</h2>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+        </section>
+
+        <!-- [E2-layout] zona 7: placeholder -->
+        <section id="info-site">
+            <h2>Despre site si server</h2>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
         </section>
 
     </main>
