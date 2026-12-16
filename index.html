@@ -224,6 +224,44 @@
                 </tfoot>
             </table>
 
+            <!-- [E1-bonus] formula MathML -->
+            <p>Pentru un ceainic mai mare, cantitatea de ceai se calculeaza astfel:</p>
+            <math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+                <mrow>
+                    <msub><mi>m</mi><mtext>ceai</mtext></msub>
+                    <mo>=</mo>
+                    <mfrac>
+                        <msub><mi>V</mi><mtext>apa</mtext></msub>
+                        <mn>250</mn>
+                    </mfrac>
+                    <mo>&#x22C5;</mo>
+                    <mi>c</mi>
+                </mrow>
+            </math>
+            <p>unde V<sub>apa</sub> este volumul de apa in ml, iar c este cantitatea din tabel pentru o cana de 250 ml.
+            De exemplu, pentru un ceainic de 750 ml de <b>ceai verde</b>, cu 2 g la cana:</p>
+            <math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+                <mrow>
+                    <msub><mi>m</mi><mtext>ceai</mtext></msub>
+                    <mo>=</mo>
+                    <mfrac><mn>750</mn><mn>250</mn></mfrac>
+                    <mo>&#x22C5;</mo>
+                    <mn>2</mn>
+                    <mo>=</mo>
+                    <mn>6</mn>
+                    <mspace width="0.3em"/>
+                    <mtext>g</mtext>
+                </mrow>
+            </math>
+
+            <!-- [E1-bonus] PDF afisat cu object -->
+            <p>Ghidul complet de infuzare, gata de printat:</p>
+            <object data="resurse/pdf/ghid-infuzare.pdf" type="application/pdf"
+                    width="800" height="600">
+                <p>Browserul nu poate afisa PDF-ul in pagina.
+                <a href="resurse/pdf/ghid-infuzare.pdf">Deschideti ghidul de infuzare (PDF)</a>.</p>
+            </object>
+
             <!-- [E1-linkuri] 2 extern cu #id + wbr -->
             <p>Istoria plicurilor de ceai o gasiti la adresa
             <a href="https://en.wikipedia.org/wiki/Tea#Tea_bags">https://en<wbr>.wikipedia<wbr>.org<wbr>/wiki<wbr>/Tea<wbr>#Tea_bags</a>.</p>

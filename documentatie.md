@@ -152,3 +152,7 @@ cele 5+ culori și motivul alegerii, cu referire la tema site-ului și psihologi
 5. Videoclip „Stop Ruining Green Tea! Brew It Properly With These Tips” - Nio Teas TV: https://www.youtube.com/watch?v=ExtFskrOHUQ
 6. Videoclip „How to Make Traditional Matcha”: https://www.youtube.com/watch?v=DJrFBgZuNBc
 7. Videoclip „How to steep loose leaf Black Tea the right way” - Udyan Tea: https://www.youtube.com/watch?v=mf6dLRO8zs0
+8. Wikipedia: „Earl Grey tea”, „Rooibos”, „Herbal tea”, „Tea bag” (linkurile din harta de imagini): https://en.wikipedia.org/wiki/Earl_Grey_tea, https://en.wikipedia.org/wiki/Rooibos, https://en.wikipedia.org/wiki/Herbal_tea, https://en.wikipedia.org/wiki/Tea_bag
+9. Cursul de Tehnici Web, Irina Ciocan: „MathML si CSS” (formula pentru cantitatea de ceai)
+10. Documentația parametrilor YouTube: https://developers.google.com/youtube/player_parameters
+11. Ghidul de infuzare în PDF (resurse/pdf/ghid-infuzare.pdf): document realizat pentru proiect, cu datele din tabelul de infuzare al site-ului
