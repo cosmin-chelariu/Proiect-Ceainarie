@@ -31,42 +31,48 @@ Scrisa in `documentatie.md` (sectiunile 1-5). Ramane de copiat intr-un Google Do
 | [x] | E1-doctype-lang | doctype + `lang` pe html | index.html : 1-2 |
 | [x] | E1-meta / E1-title | title + 4 meta: charset, author, keywords, description | index.html : 5-13 |
 | [x] | E1-favicon | folder `resurse/ico` + favicon (realfavicongenerator) + `msapplication-TileColor` | index.html : 15-22 · resurse/ico/ (fisierele generate) |
-| [x] | E1-header-main-footer | body impartit in header, main, footer | index.html : 29 (header), 51 (main), 324 (footer) |
-| [x] | E1-nav | nav cu ul, submeniu pentru „Acasa” cu linkuri spre sectiuni, h1 in header | index.html : 33-48 |
-| [x] | E1-sectiuni | section in section, headinguri pe nivel (h2 -> h3) | index.html : 54-134 (section), 85-121 (section imbricat) |
-| [x] | E1-hgroup | heading + subtitlu in hgroup | index.html : 56-59 |
-| [x] | E1-grupare | minim 2 dintre p, blockquote, dl (le avem pe toate 3) | index.html : 62 (p), 88 (dl), 124 (blockquote) |
-| [x] | E1-evenimente | lista cu `time datetime` (data + ora), nume in `b` | index.html : 136-168 |
-| [x] | E1-figure | figure + figcaption, title, picture cu 3 variante | index.html : 68-81 |
-| [x] | E1-text-semantic | 3 dintre: b, i, strong, em, s/ins, abbr, dfn, q, cite (avem b, i, q, strong) | index.html : 91 (i), 129 (q), 174 (strong), b peste tot |
-| [x] | E1-linkuri | 1 extern tab nou · 2 extern #id + wbr · 3 sus · 4 imagine · 5 download | index.html : 133 (1), 267 (2), 346 (3), 71 (4), 83 (5) |
-| [x] | E1-iframe | iframe YouTube + div deasupra cu 3 linkuri care se deschid in iframe (`name` + `target`) | index.html : 269-279 |
-| [x] | E1-tabel | thead/tbody/tfoot, th (si `scope="row"`), 5x4, colspan, caption | index.html : 177-225 |
-| [x] | E1-details | mai multe zone details/summary (4 intrebari, prima cu `open`) | index.html : 294-319 |
-| [x] | E1-meter | 2x meter cu min/max/low/high/optimum: unul peste high, unul sub low | index.html : 145-147 (valoare mare, verde), 153-155 (valoare mica, rosu) |
-| [x] | E1-address | in footer: telefon (tel:), adresa -> Google Maps (FMI) cu br, e-mail (mailto:), WhatsApp | index.html : 325-335 |
-| [x] | E1-copyright | small + `&copy;` + data crearii in `time datetime` (doar data) | index.html : 342-343 |
+| [x] | E1-header-main-footer | body impartit in header, main, footer | index.html : 32 (header), 54 (main), 327 (footer) |
+| [x] | E1-nav | nav cu ul, submeniu pentru „Acasa” cu linkuri spre sectiuni, h1 in header | index.html : 36-51 |
+| [x] | E1-sectiuni | section in section, headinguri pe nivel (h2 -> h3) | index.html : 57-137 (section), 88-124 (section imbricat) |
+| [x] | E1-hgroup | heading + subtitlu in hgroup | index.html : 59-62 |
+| [x] | E1-grupare | minim 2 dintre p, blockquote, dl (le avem pe toate 3) | index.html : 65 (p), 91 (dl), 127 (blockquote) |
+| [x] | E1-evenimente | lista cu `time datetime` (data + ora), nume in `b` | index.html : 139-171 |
+| [x] | E1-figure | figure + figcaption, title, picture cu 3 variante | index.html : 71-84 |
+| [x] | E1-text-semantic | 3 dintre: b, i, strong, em, s/ins, abbr, dfn, q, cite (avem b, i, q, strong) | index.html : 94 (i), 132 (q), 177 (strong), b peste tot |
+| [x] | E1-linkuri | 1 extern tab nou · 2 extern #id + wbr · 3 sus · 4 imagine · 5 download | index.html : 136 (1), 270 (2), 349 (3), 74 (4), 86 (5) |
+| [x] | E1-iframe | iframe YouTube + div deasupra cu 3 linkuri care se deschid in iframe (`name` + `target`) | index.html : 272-282 |
+| [x] | E1-tabel | thead/tbody/tfoot, th (si `scope="row"`), 5x4, colspan, caption | index.html : 180-228 |
+| [x] | E1-details | mai multe zone details/summary (4 intrebari, prima cu `open`) | index.html : 297-322 |
+| [x] | E1-meter | 2x meter cu min/max/low/high/optimum: unul peste high, unul sub low | index.html : 148-150 (valoare mare, verde), 156-158 (valoare mica, rosu) |
+| [x] | E1-address | in footer: telefon (tel:), adresa -> Google Maps (FMI) cu br, e-mail (mailto:), WhatsApp | index.html : 328-338 |
+| [x] | E1-copyright | small + `&copy;` + data crearii in `time datetime` (doar data) | index.html : 345-346 |
 | [x] | E1-cuvinte-cheie | toate cuvintele din meta keywords apar de mai multe ori in text, in taguri relevante | index.html : 8 (meta) · in text cu `b`: ceainarie x3, ceai verde x6, ceai negru x6, ceai de plante x5, magazin online de ceai x2 |
 | [x] | E1-validare | pagina trece validatorul W3C (obligatoriu, se arata la inceputul prezentarii) | validator.w3.org: „No errors or warnings to show” (16.12.2026, revalidat dupa bonusuri) |
 
 **Bonusuri etapa 1 (optionale):**
-- [x] formula MathML cu sens in site (cantitatea de ceai: mfrac, msub, mi, mn, mo, mtext, mspace) - index.html : 227-255
-- [x] PDF afisat cu `object` (data, type, continut de rezerva) - index.html : 257-263 · resurse/pdf/ghid-infuzare.pdf
-- [x] harta de imagini (`map` + 5 `area`: 3 poly, 2 rect) - index.html : 98-119
-- [x] iframe Google Maps cu adresa facultatii (`output=embed`) - index.html : 337-340
-- [x] iframe cu playlist YouTube care se reia automat (playlist, loop, autoplay, mute, controls) - index.html : 281-287
+- [x] formula MathML cu sens in site (cantitatea de ceai: mfrac, msub, mi, mn, mo, mtext, mspace) - index.html : 230-258
+- [x] PDF afisat cu `object` (data, type, continut de rezerva) - index.html : 260-266 · resurse/pdf/ghid-infuzare.pdf
+- [x] harta de imagini (`map` + 5 `area`: 3 poly, 2 rect) - index.html : 101-122
+- [x] iframe Google Maps cu adresa facultatii (`output=embed`) - index.html : 340-343
+- [x] iframe cu playlist YouTube care se reia automat (playlist, loop, autoplay, mute, controls) - index.html : 284-290
 
 ---
 
-## Etapa 2 - CSS (cerinte custom)
+## Etapa 2 - CSS (cerinte custom + generale)
 
 | Gata | ID | Cerinta | Fisier : linii |
 |:---:|---|---|---|
-| [ ] | schema-cromatica | 5+ culori din Adobe Color, variabile CSS in body, explicatie in documentatie | |
+| [x] | schema-cromatica | 5+ culori din Adobe Color, variabile CSS in body, explicatie in documentatie | resurse/css/general.css : 1-19 (variabile in body: 3-7) · index.html : 24-25 (link) · documentatie.md : sectiunea 6 + schema-cromatica.png |
 | [ ] | layout-responsive | grid cu grid-template-areas (zonele 1-8), font cu tranzitie, fara scroll orizontal, fara animatii pe mobil | |
 | [ ] | stilizare-taburi | linkurile iframe-ului stilizate ca taburi, cu flexbox | |
 | [ ] | stilizare-tabel 🎤 | caption jos, coloane alternate, hover rand/celula, colturi rotunjite, scroll pe mobil | |
 | [ ] | link-top | buton rotund fix cu ↑, gradient, dashed, rotire la hover, tooltip, opacity | |
+| [ ] | design-rudimentar | variabile pentru spatiere stanga/dreapta, grid-gap, zone izolate (min 3 efecte), padding egal, media cu latime in % + min/max | |
+| [ ] | iconuri-font | font extern Google Fonts + icon Font Awesome static + icon animat | |
+
+**Bonusuri etapa 2 (optionale):**
+- [ ] reset CSS (unitati relative peste tot in afara de html/body, variabile pentru valori dependente)
+- [ ] stilizarea formulei MathML (parti diferite cu stil diferit)
 
 ## Etapa 3
 

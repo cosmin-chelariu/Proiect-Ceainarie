@@ -136,8 +136,34 @@ Magazin românesc de cafea și ceai, cu un blog de ghiduri de preparare.
 
 ## 6. Schema cromatică
 
-*(se completează la etapa 2: culoarea de bază, tipul de schemă din Adobe Color,
-cele 5+ culori și motivul alegerii, cu referire la tema site-ului și psihologia culorilor)*
+![Schema cromatică](schema-cromatica.png)
+
+**Culoarea de bază:** `#4E7D32`, un verde de frunză de ceai (HSL 98°, 43%, 34%), pusă ca
+culoare principală (din mijloc) în Adobe Color (https://color.adobe.com/create/color-wheel).
+
+**Tipul schemei:** analogă (*Analogous*), adică culori vecine pe roata culorilor, de la
+verde-gălbui la verde-albastru (nuanțe între 72° și 150°).
+
+| Variabilă CSS | Culoare | Rol în site |
+|---|---|---|
+| `--culoare-fundal` | `#F1F5E5` | fundalul paginii (verde foarte deschis, aproape alb) |
+| `--culoare-highlight` | `#BECF77` | evidențieri: hover, rânduri alternate, fundaluri de zone |
+| `--culoare-principala` | `#4E7D32` | titluri, header, butoane, elemente importante |
+| `--culoare-border` | `#317252` | borduri, linkuri, linii de separare |
+| `--culoare-text` | `#192E20` | textul paginii (verde foarte închis în loc de negru) |
+
+**De ce această schemă:**
+- **Verdele** este asociat cu natura, plantele, prospețimea și sănătatea; în psihologia
+  culorilor transmite calm și echilibru, adică exact starea pe care o oferă o ceașcă de ceai.
+  Se leagă direct de numele site-ului („Frunza Verde”) și de favicon (o frunză verde).
+- O schemă **analogă** este armonioasă și liniștitoare, fără contraste agresive, potrivită
+  unui magazin care vinde relaxare. Nuanța verde-gălbuie amintește de ceaiul verde infuzat,
+  iar verdele închis de frunzele de ceai uscate.
+- **Lizibilitate:** textul (`#192E20`) pe fundal (`#F1F5E5`) are un contrast de 13:1, mult peste
+  minimul recomandat de 4.5:1. Culoarea principală are contrast 4.4:1 cu fundalul, de aceea o
+  folosim pentru titluri (text mare) și fundaluri, nu pentru textul obișnuit.
+- Textul este verde foarte închis, nu negru: contrastul rămâne mare, dar pagina e mai „caldă”
+  și unitară (cum recomandă cursul: fundal cu contrast ușor pentru ochi, fără să obosească privirea).
 
 ## 7. Principii de design și ierarhie vizuală
 

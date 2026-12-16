@@ -1,0 +1,19 @@
+/* [E2-schema-cromatica] schema analoga, culoarea de baza #4E7D32 */
+body {
+    --culoare-fundal: #F1F5E5;
+    --culoare-highlight: #BECF77;
+    --culoare-principala: #4E7D32;
+    --culoare-border: #317252;
+    --culoare-text: #192E20;
+
+    background-color: var(--culoare-fundal);
+    color: var(--culoare-text);
+}
+
+h1, h2, h3 {
+    color: var(--culoare-principala);
+}
+
+a {
+    color: var(--culoare-border);
+}
