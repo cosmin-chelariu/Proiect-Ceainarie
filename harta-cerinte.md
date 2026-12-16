@@ -31,7 +31,7 @@ Scrisa in `documentatie.md` (sectiunile 1-5). Ramane de copiat intr-un Google Do
 | [x] | E1-doctype-lang | doctype + `lang` pe html | index.html : 1-2 |
 | [x] | E1-meta / E1-title | title + 4 meta: charset, author, keywords, description | index.html : 5-13 |
 | [x] | E1-favicon | folder `resurse/ico` + favicon (realfavicongenerator) + `msapplication-TileColor` | index.html : 15-22 · resurse/ico/ (fisierele generate) |
-| [x] | E1-header-main-footer | body impartit in header, main, footer | index.html : 38 (header), 61 (main), 367 (footer) |
+| [x] | E1-header-main-footer | body impartit in header, main, footer | index.html : 38 (header), 61 (main), 369 (footer) |
 | [x] | E1-nav | nav cu ul, submeniu pentru „Acasa” cu linkuri spre sectiuni, h1 in header | index.html : 43-58 |
 | [x] | E1-sectiuni | section in section, headinguri pe nivel (h2 -> h3) | index.html : 64-144 (section), 95-131 (section imbricat) |
 | [x] | E1-hgroup | heading + subtitlu in hgroup | index.html : 66-69 |
@@ -39,13 +39,13 @@ Scrisa in `documentatie.md` (sectiunile 1-5). Ramane de copiat intr-un Google Do
 | [x] | E1-evenimente | lista cu `time datetime` (data + ora), nume in `b` | index.html : 146-179 |
 | [x] | E1-figure | figure + figcaption, title, picture cu 3 variante | index.html : 78-91 |
 | [x] | E1-text-semantic | 3 dintre: b, i, strong, em, s/ins, abbr, dfn, q, cite (avem b, i, q, strong) | index.html : 101 (i), 139 (q), 185 (strong), b peste tot |
-| [x] | E1-linkuri | 1 extern tab nou · 2 extern #id + wbr · 3 sus · 4 imagine · 5 download | index.html : 143 (1), 291 (2), 389 (3), 81 (4), 93 (5) |
-| [x] | E1-iframe | iframe YouTube + div deasupra cu 3 linkuri care se deschid in iframe (`name` + `target`) | index.html : 293-303 |
+| [x] | E1-linkuri | 1 extern tab nou · 2 extern #id + wbr · 3 sus · 4 imagine · 5 download | index.html : 143 (1), 291 (2), 391 (3), 81 (4), 93 (5) |
+| [x] | E1-iframe | iframe YouTube + div deasupra cu 3 linkuri care se deschid in iframe (`name` + `target`) | index.html : 293-305 |
 | [x] | E1-tabel | thead/tbody/tfoot, th (si `scope="row"`), 5x4, colspan, caption | index.html : 188-236 |
-| [x] | E1-details | mai multe zone details/summary (4 intrebari, prima cu `open`) | index.html : 318-343 |
+| [x] | E1-details | mai multe zone details/summary (4 intrebari, prima cu `open`) | index.html : 320-345 |
 | [x] | E1-meter | 2x meter cu min/max/low/high/optimum: unul peste high, unul sub low | index.html : 156-158 (valoare mare, verde), 164-166 (valoare mica, rosu) |
-| [x] | E1-address | in footer: telefon (tel:), adresa -> Google Maps (FMI) cu br, e-mail (mailto:), WhatsApp | index.html : 368-378 |
-| [x] | E1-copyright | small + `&copy;` + data crearii in `time datetime` (doar data) | index.html : 385-386 |
+| [x] | E1-address | in footer: telefon (tel:), adresa -> Google Maps (FMI) cu br, e-mail (mailto:), WhatsApp | index.html : 370-380 |
+| [x] | E1-copyright | small + `&copy;` + data crearii in `time datetime` (doar data) | index.html : 387-388 |
 | [x] | E1-cuvinte-cheie | toate cuvintele din meta keywords apar de mai multe ori in text, in taguri relevante | index.html : 8 (meta) · in text cu `b`: ceainarie x3, ceai verde x6, ceai negru x6, ceai de plante x5, magazin online de ceai x2 |
 | [x] | E1-validare | pagina trece validatorul W3C (obligatoriu, se arata la inceputul prezentarii) | validator.w3.org: „No errors or warnings to show” (16.12.2026, revalidat dupa bonusuri) |
 
@@ -53,8 +53,8 @@ Scrisa in `documentatie.md` (sectiunile 1-5). Ramane de copiat intr-un Google Do
 - [x] formula MathML cu sens in site (cantitatea de ceai: mfrac, msub, mi, mn, mo, mtext, mspace) - index.html : 251-279
 - [x] PDF afisat cu `object` (data, type, continut de rezerva) - index.html : 281-287 · resurse/pdf/ghid-infuzare.pdf
 - [x] harta de imagini (`map` + 5 `area`: 3 poly, 2 rect) - index.html : 108-129
-- [x] iframe Google Maps cu adresa facultatii (`output=embed`) - index.html : 380-383
-- [x] iframe cu playlist YouTube care se reia automat (playlist, loop, autoplay, mute, controls) - index.html : 305-311
+- [x] iframe Google Maps cu adresa facultatii (`output=embed`) - index.html : 382-385
+- [x] iframe cu playlist YouTube care se reia automat (playlist, loop, autoplay, mute, controls) - index.html : 307-313
 
 ---
 
@@ -63,11 +63,11 @@ Scrisa in `documentatie.md` (sectiunile 1-5). Ramane de copiat intr-un Google Do
 | Gata | ID | Cerinta | Fisier : linii |
 |:---:|---|---|---|
 | [x] | schema-cromatica | 5+ culori din Adobe Color, variabile CSS in body, explicatie in documentatie | resurse/css/general.css : 1-30 (variabilele de culoare in body: 3-9) · index.html : 30-31 (link) · documentatie.md : sectiunea 6 + schema-cromatica.png |
-| [x] | layout-responsive | grid cu grid-template-areas (zonele 1-8), font cu tranzitie, fara scroll orizontal, fara animatii pe mobil | resurse/css/general.css : 41-45 (font + tranzitie), 47-58 (grid mare, 4 coloane), 81-88 (zonele 1-8), 68-70 si 90-104 (fara scroll orizontal), 106-128 (mediu, 2 coloane), 130-158 (mic, 1 coloana + animatii oprite) · index.html : 64 (zona 1), 181 (zona 2), 147 (zona 3), 239-244 (zona 4), 246-345 (zona 8), 347-363 (zonele 5-7) |
-| [ ] | stilizare-taburi | linkurile iframe-ului stilizate ca taburi, cu flexbox | |
+| [x] | layout-responsive | grid cu grid-template-areas (zonele 1-8), font cu tranzitie, fara scroll orizontal, fara animatii pe mobil | resurse/css/general.css : 41-45 (font + tranzitie), 47-58 (grid mare, 4 coloane), 81-88 (zonele 1-8), 68-70 si 90-104 (fara scroll orizontal), 147-169 (mediu, 2 coloane), 171-199 (mic, 1 coloana + animatii oprite) · index.html : 64 (zona 1), 181 (zona 2), 147 (zona 3), 239-244 (zona 4), 246-347 (zona 8), 349-365 (zonele 5-7) |
+| [x] | stilizare-taburi | linkurile iframe-ului stilizate ca taburi, cu flexbox | index.html : 293-305 (container-iframe, taburi-iframe) · resurse/css/general.css : 106-112 (flexbox row-reverse, taburi in dreapta, jos), 118-123 (flexbox pe coloana), 125-138 (forma taburilor), 140-145 (hover cu tranzitie) |
 | [ ] | stilizare-tabel 🎤 | caption jos, coloane alternate, hover rand/celula, colturi rotunjite, scroll pe mobil | |
 | [ ] | link-top | buton rotund fix cu ↑, gradient, dashed, rotire la hover, tooltip, opacity | |
-| [x] | design-rudimentar | variabile pentru spatiere stanga/dreapta, grid-gap, zone izolate (min 3 efecte), padding egal, media cu latime in % + min/max | resurse/css/general.css : 11-14 (variabile spatiere), 19-21 (spatiere stanga/dreapta), 56-57 (grid-gap), 60-66 (border, colturi rotunjite, box-shadow, padding egal), 72-79 (background diferit header/footer), 90-104 (media in % cu min/max), 109-112 si 133-136 (spatieri mai mici pe mediu/mic) |
+| [x] | design-rudimentar | variabile pentru spatiere stanga/dreapta, grid-gap, zone izolate (min 3 efecte), padding egal, media cu latime in % + min/max | resurse/css/general.css : 11-14 (variabile spatiere), 19-21 (spatiere stanga/dreapta), 56-57 (grid-gap), 60-66 (border, colturi rotunjite, box-shadow, padding egal), 72-79 (background diferit header/footer), 90-104 (media in % cu min/max), 150-153 si 174-177 (spatieri mai mici pe mediu/mic) |
 | [x] | iconuri-font | font extern Google Fonts + icon Font Awesome static + icon animat | index.html : 24-25 (Google Fonts), 27-28 (Font Awesome), 39-40 (icon static fa-leaf), 148-149 (icon animat fa-mug-hot fa-bounce) · resurse/css/general.css : 32-39 (font-family) |
 
 **Bonusuri etapa 2 (optionale):**

@@ -226,6 +226,13 @@ au lățimea 100% din zonă, limitată de o lățime minimă (12rem) și una max
 - **Icon animat:** cana aburindă care sare (`fa-mug-hot fa-bounce`) lângă titlul „Evenimente”, ca să atragă atenția
   asupra degustărilor. Pe ecranul mic animația este oprită.
 
+### 7.5 Taburile pentru videoclipuri
+
+Linkurile care schimbă videoclipul din iframe sunt stilizate ca niște file de dosar, după modelul din cerințe:
+stau în dreapta iframe-ului, una sub alta, aliniate jos și lipite de chenarul lui (flexbox). Au colțul dreapta-sus
+rotunjit, umbră interioară și, la hover, se închid la culoare treptat, cu text deschis la culoare și o linie în stânga.
+Forma de filă arată clar că sunt opțiuni ale aceluiași player (principiul proximității).
+
 ## 8. Bibliografie
 
 1. Imagine „Plicuri de ceai” - Pixabay: https://pixabay.com/photos/tea-teabags-herbs-herbal-1132529/

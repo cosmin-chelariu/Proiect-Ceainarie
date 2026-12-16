@@ -103,6 +103,47 @@ iframe {
     aspect-ratio: 16 / 9;
 }
 
+/* [E2-stilizare-taburi] taburile din dreapta iframe-ului, cu flexbox */
+#container-iframe {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    align-items: flex-end;
+}
+
+#container-iframe iframe {
+    border: 2px solid var(--culoare-border);
+}
+
+#taburi-iframe {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    flex-shrink: 0;
+}
+
+#taburi-iframe a {
+    width: 6rem;
+    padding: 0.4rem 0.6rem;
+    text-align: center;
+    font-weight: bold;
+    text-decoration: none;
+    color: var(--culoare-text);
+    background-color: var(--culoare-highlight);
+    border: 2px solid var(--culoare-border);
+    border-left: none;
+    border-top-right-radius: 1.5rem;
+    box-shadow: inset 0 0 0.5rem var(--culoare-border);
+    transition: all 0.5s ease;
+}
+
+#taburi-iframe a:hover {
+    color: var(--culoare-fundal);
+    background-color: var(--culoare-principala);
+    text-shadow: 0 0 0.3rem var(--culoare-fundal);
+    box-shadow: inset 0.25rem 0 0 var(--culoare-highlight), inset 0 0 0.5rem var(--culoare-text);
+}
+
 /* [E2-layout-responsive] ecran mediu: 2 coloane */
 @media screen and (max-width: 1000px) {
 
