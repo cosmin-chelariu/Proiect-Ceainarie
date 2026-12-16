@@ -1,0 +1,154 @@
+# Ceainăria Frunza Verde - documentație
+
+**Autor:** Cosmin Chelariu
+**Proiect:** Tehnici Web, Învățământ la Distanță, anul 1, 2025-2026
+**Repository:** https://github.com/cosmin-chelariu/Proiect-Ceainarie
+
+> Varianta pentru predare se copiază într-un Google Doc. Etapa 0 cere ½-1 pagină;
+> secțiunile de la etapele următoare se adaugă pe parcurs.
+
+---
+
+## 1. Tema site-ului
+
+**Ceainăria Frunza Verde** este un magazin online de ceaiuri vrac, ceaiuri la plic și
+infuzii de plante, provenite din China, Japonia, India, Sri Lanka și Kenya. Pe lângă
+vânzarea produselor, ceainăria organizează degustări și ateliere de preparare și oferă
+informații despre tipurile de ceai și modul corect de infuzare.
+
+Publicul țintă: iubitorii de ceai care vor să descopere sortimente noi, începătorii
+care vor să învețe cum se prepară corect ceaiul și cei care caută un cadou.
+
+**Entitățile site-ului** (folosite în partea de JavaScript și în baza de date) sunt
+**ceaiurile**. Fiecare ceai are: nume, descriere, imagine, tip de ceai (categoria),
+formă de prezentare (subcategoria), preț, gramaj, data recoltei, țara de origine,
+arome/ingrediente (mai multe valori) și dacă conține cofeină (da/nu).
+
+## 2. Categorii și subcategorii
+
+**Produse**
+- **Tipul de ceai** (categoria principală): ceai verde, ceai negru, ceai alb, oolong,
+  infuzie de plante
+- **Forma de prezentare** (subcategoria): vrac, plicuri, cutie cadou, ediție limitată
+
+**Servicii**
+- Degustări de ceai
+- Ateliere de preparare (de exemplu atelierul de matcha)
+
+**Informații**
+- Despre ceai: istoria și tipurile de ceai
+- Ghid de infuzare: temperatura apei și timpul de infuzare pentru fiecare tip
+- Întrebări frecvente
+- Evenimente
+
+## 3. Paginile site-ului și legăturile dintre ele
+
+| Pagină | Conținut | Subsecțiuni (în aceeași pagină) |
+|---|---|---|
+| **Acasă** | prezentarea ceainăriei, imagine, evenimente, ghid de infuzare, întrebări frecvente | Despre ceai, Evenimente, Ghid de infuzare, Întrebări frecvente |
+| **Produse** | lista ceaiurilor, cu filtrare, sortare și calcule | filtrare după tipul de ceai (din meniu) |
+| **Produs** | o pagină generată pentru fiecare ceai, cu toate detaliile lui | - |
+| **Galerie** | galeria de imagini (statică și animată) | - |
+| **Despre noi** | povestea ceainăriei, date de contact, hartă | - |
+
+**Legături între pagini**
+- Meniul de navigare apare pe fiecare pagină și leagă toate paginile între ele.
+  Opțiunea „Acasă” are un submeniu cu linkuri spre secțiunile primei pagini.
+- Din pagina **Produse** se ajunge la pagina fiecărui **Produs**; din meniu se poate
+  deschide direct lista unei singure categorii de ceai.
+- Footer-ul conține pe fiecare pagină datele de contact, linkul către începutul paginii
+  și (mai târziu) linkurile spre „Termeni și condiții” și „Politica de confidențialitate”.
+- Paginile pentru utilizatori (înregistrare, profil, administrare) se adaugă la etapa 8.
+
+## 4. Cuvinte cheie
+
+**Pentru tot site-ul:** ceainărie, ceai verde, ceai negru, ceai de plante, magazin ceai online
+
+**Pe pagini:**
+- **Acasă:** ceainărie, ceai verde, ceai negru, ceai de plante, degustare ceai,
+  ghid de infuzare, plicuri de ceai
+- **Produse:** ceai vrac, ceai la plic, ceai bio, matcha, oolong, infuzii fără cofeină,
+  preț ceai
+- **Produs:** numele ceaiului, țara de origine, arome, gramaj, timp de infuzare
+- **Galerie:** fotografii ceai, ceremonia ceaiului, plantație de ceai
+- **Despre noi:** ceainărie online, contact ceainărie, degustări și ateliere
+
+## 5. Site-uri similare
+
+### 5.1 Kusmi Tea - https://www.kusmitea.com
+Magazin francez de ceaiuri și infuzii bio, cu meniu orizontal pe categorii
+(Thés & Infusions, Bien-être, Coffrets & Cadeaux, Accessoires, Conseils).
+
+- **Pro:** produsele sunt grupate și după nevoia clientului (secțiunea „Bien-être”),
+  nu doar după tipul de ceai, ceea ce ajută începătorii.
+- **Pro:** are o secțiune de sfaturi („Conseils”) și afișează notele clienților
+  direct lângă produse, ceea ce crește încrederea.
+- **Contra:** prima pagină e încărcată de bannere și oferte de sezon care concurează
+  între ele pentru atenție.
+- **Contra:** un videoclip pornește automat într-o fereastră mică din colț și acoperă
+  o parte din conținut.
+
+**De preluat:** gruparea pe nevoi și secțiunea de sfaturi → la noi „Ghid de infuzare”.
+
+### 5.2 Mariage Frères - https://www.mariagefreres.com/en/
+Casă de ceai franceză din 1854, cu un design elegant, bazat pe fotografii mari.
+
+- **Pro:** identitate vizuală foarte puternică (logo, culori, fotografii de calitate),
+  care transmite tradiție și calitate.
+- **Pro:** fiecare slide din prezentarea principală are un titlu și o descriere scurtă
+  a ceaiului, nu doar o imagine.
+- **Contra:** la intrare apare o fereastră de tip pop-up (informații despre livrare)
+  care blochează pagina până e închisă.
+- **Contra:** meniul e ascuns în spatele unui buton „Menu” chiar și pe ecranul mare,
+  deci utilizatorul nu vede direct ce categorii există.
+
+**De preluat:** fotografii mari cu descriere; meniul nostru va fi vizibil pe ecran mare
+și se va transforma în hamburger doar pe ecran mic.
+
+### 5.3 Adagio Teas - https://www.adagio.com
+Magazin american de ceaiuri vrac, organizat clar pe tipuri de produse.
+
+- **Pro:** meniul principal e vizibil și simplu (teas, iced teas, teaware, blends,
+  gifts), iar o singură culoare dominantă (portocaliu) face site-ul ușor de recunoscut.
+- **Pro:** oferă mostre la preț mic, ca utilizatorul să încerce mai multe ceaiuri
+  înainte să cumpere o cantitate mare.
+- **Contra:** bara de sus are linkuri către alte magazine ale firmei (cafea, condimente,
+  miere), care distrag atenția de la ceai.
+- **Contra:** elementele flotante (fereastra de chat, insigna Google) se suprapun peste
+  conținut în colțurile ecranului.
+
+**De preluat:** meniu clar pe categorii și o culoare principală care se repetă
+(la noi: verdele din schema cromatică).
+
+### 5.4 CafeaGourmet - https://www.cafeagourmet.ro/ro/blog/prepararea-ceaiului/prepararea-ceaiului-negru
+Magazin românesc de cafea și ceai, cu un blog de ghiduri de preparare.
+
+- **Pro:** articolele de ghid sunt în limba română și au la final produse recomandate,
+  legând informația de magazin.
+- **Pro:** ghidul e împărțit în pași clari, cu titluri, ușor de urmărit.
+- **Contra:** titlurile secțiunilor nu au `id`, deci nu se poate trimite un link direct
+  către o anumită secțiune a ghidului și nu există un cuprins.
+- **Contra:** site-ul e axat în principal pe cafea; ceaiul este o categorie secundară,
+  iar pagina se încarcă greu.
+
+**De preluat:** ghidul de preparare legat de produse; la noi fiecare secțiune are `id`
+și poate fi accesată din submeniu.
+
+## 6. Schema cromatică
+
+*(se completează la etapa 2: culoarea de bază, tipul de schemă din Adobe Color,
+cele 5+ culori și motivul alegerii, cu referire la tema site-ului și psihologia culorilor)*
+
+## 7. Principii de design și ierarhie vizuală
+
+*(se completează la etapa 2, la layout-ul responsive)*
+
+## 8. Bibliografie
+
+1. Imagine „Plicuri de ceai” - Pixabay: https://pixabay.com/photos/tea-teabags-herbs-herbal-1132529/
+2. Wikipedia, „Ceai”: https://ro.wikipedia.org/wiki/Ceai
+3. Wikipedia, „Tea” (secțiunea Tea bags): https://en.wikipedia.org/wiki/Tea#Tea_bags
+4. Cursul de Tehnici Web, Irina Ciocan: „Introducere & HTML”
+5. Videoclip „Stop Ruining Green Tea! Brew It Properly With These Tips” - Nio Teas TV: https://www.youtube.com/watch?v=ExtFskrOHUQ
+6. Videoclip „How to Make Traditional Matcha”: https://www.youtube.com/watch?v=DJrFBgZuNBc
+7. Videoclip „How to steep loose leaf Black Tea the right way” - Udyan Tea: https://www.youtube.com/watch?v=mf6dLRO8zs0
