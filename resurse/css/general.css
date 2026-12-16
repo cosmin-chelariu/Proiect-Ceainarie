@@ -29,6 +29,15 @@ a {
     color: var(--culoare-border);
 }
 
+/* [E2-iconuri-font] fonturile externe din Google Fonts */
+body {
+    font-family: "Nunito", Arial, sans-serif;
+}
+
+h1, h2, h3 {
+    font-family: "Lora", Georgia, serif;
+}
+
 /* [E2-layout-responsive] ecran mare: scris mai mare, cu tranzitie */
 html {
     font-size: 18px;

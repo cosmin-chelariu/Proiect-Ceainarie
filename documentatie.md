@@ -217,6 +217,15 @@ colțuri rotunjite, umbră semi-transparentă (`--culoare-umbra`) și background
 pe `--culoare-highlight`, zonele din `main` pe fundalul paginii). Imaginile, PDF-ul și videoclipurile
 au lățimea 100% din zonă, limitată de o lățime minimă (12rem) și una maximă (lățimea originală).
 
+### 7.4 Tipografie și iconuri
+
+- **Titluri:** fontul **Lora** (serif, Google Fonts) - elegant, potrivit cu atmosfera unei ceainării.
+- **Text:** fontul **Nunito** (sans-serif, Google Fonts) - rotunjit, prietenos, ușor de citit pe ecran.
+- Combinația serif (titluri) + sans-serif (text) creează contrast tipografic și întărește ierarhia vizuală.
+- **Icon static:** frunza (`fa-leaf`, Font Awesome) lângă numele ceainăriei, ca un mic logo legat de numele „Frunza Verde”.
+- **Icon animat:** cana aburindă care sare (`fa-mug-hot fa-bounce`) lângă titlul „Evenimente”, ca să atragă atenția
+  asupra degustărilor. Pe ecranul mic animația este oprită.
+
 ## 8. Bibliografie
 
 1. Imagine „Plicuri de ceai” - Pixabay: https://pixabay.com/photos/tea-teabags-herbs-herbal-1132529/
@@ -230,3 +239,5 @@ au lățimea 100% din zonă, limitată de o lățime minimă (12rem) și una max
 9. Cursul de Tehnici Web, Irina Ciocan: „MathML si CSS” (formula pentru cantitatea de ceai)
 10. Documentația parametrilor YouTube: https://developers.google.com/youtube/player_parameters
 11. Ghidul de infuzare în PDF (resurse/pdf/ghid-infuzare.pdf): document realizat pentru proiect, cu datele din tabelul de infuzare al site-ului
+12. Google Fonts - fonturile Lora și Nunito: https://fonts.google.com/specimen/Lora, https://fonts.google.com/specimen/Nunito
+13. Font Awesome (iconurile fa-leaf și fa-mug-hot): https://fontawesome.com/icons
