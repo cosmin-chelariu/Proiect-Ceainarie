@@ -1,0 +1,12 @@
+# pachetele instalate cu npm (se refac cu "npm install")
+node_modules/
+
+# foldere generate automat de server (ca in exemplul de la curs)
+temp/
+temp1/
+backup/
+poze_uploadate/
+
+# fisiere de sistem
+.DS_Store
+Thumbs.db
