@@ -233,6 +233,16 @@ stau în dreapta iframe-ului, una sub alta, aliniate jos și lipite de chenarul 
 rotunjit, umbră interioară și, la hover, se închid la culoare treptat, cu text deschis la culoare și o linie în stânga.
 Forma de filă arată clar că sunt opțiuni ale aceluiași player (principiul proximității).
 
+### 7.6 Stilizarea tabelului
+
+- Tabelul este pus într-un `div` (`#container-tabel`) cu colțuri rotunjite și `overflow-x: auto`: containerul taie
+  colțurile tabelului și, pe ecranul mic, are propriul scrollbar orizontal (pagina rămâne fără scroll).
+- Chenarele celulelor sunt comasate (`border-collapse: collapse`), iar caption-ul este mutat sub tabel (`caption-side: bottom`).
+- Coloanele au fundal alternat (`:nth-child(odd/even)` pe celulele din `tbody`): deschis și verde-gălbui.
+- La hover, tot rândul se închide treptat la culoare (`--culoare-border`), iar celula de sub cursor primește o culoare
+  și mai închisă (`--culoare-text`), ambele cu tranziție de 0.5s.
+- Capul tabelului are culoarea principală, ca să se distingă clar de date (ierarhie vizuală).
+
 ## 8. Bibliografie
 
 1. Imagine „Plicuri de ceai” - Pixabay: https://pixabay.com/photos/tea-teabags-herbs-herbal-1132529/

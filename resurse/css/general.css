@@ -144,6 +144,60 @@ iframe {
     box-shadow: inset 0.25rem 0 0 var(--culoare-highlight), inset 0 0 0.5rem var(--culoare-text);
 }
 
+/* [E2-stilizare-tabel] container: colturi rotunjite + scroll orizontal doar pentru tabel */
+#container-tabel {
+    overflow-x: auto;
+    border: 2px solid var(--culoare-border);
+    border-radius: 0.75rem;
+}
+
+#container-tabel table {
+    width: 100%;
+    border-collapse: collapse;
+    border-style: hidden;
+}
+
+#container-tabel caption {
+    caption-side: bottom;
+    padding: 0.5rem;
+    font-style: italic;
+}
+
+#container-tabel th,
+#container-tabel td {
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--culoare-border);
+    text-align: center;
+    transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+/* coloane alternate: pare / impare (doar in randurile cu date) */
+#container-tabel tbody tr > *:nth-child(odd) {
+    background-color: var(--culoare-fundal);
+}
+
+#container-tabel tbody tr > *:nth-child(even) {
+    background-color: var(--culoare-highlight);
+}
+
+/* capul de tabel */
+#container-tabel thead th {
+    background-color: var(--culoare-principala);
+    color: var(--culoare-fundal);
+}
+
+/* hover pe rand: toate celulele randului */
+#container-tabel tbody tr:hover > * {
+    background-color: var(--culoare-border);
+    color: var(--culoare-fundal);
+}
+
+/* hover pe celula: alta culoare decat randul */
+#container-tabel tbody tr > *:hover {
+    background-color: var(--culoare-text);
+    color: var(--culoare-fundal);
+}
+
 /* [E2-layout-responsive] ecran mediu: 2 coloane */
 @media screen and (max-width: 1000px) {
 
@@ -191,6 +245,11 @@ iframe {
             "online"
             "statistici"
             "server";
+    }
+
+    /* [E2-stilizare-tabel] pe ecran mic tabelul e mai lat decat ecranul: apare scroll doar in container */
+    #container-tabel table {
+        min-width: 30rem;
     }
 
     * {
