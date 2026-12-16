@@ -16,7 +16,7 @@
 <body>
 
     <!-- [E1-header-main-footer] -->
-    <header>
+    <header id="sus">
         <h1>Ceainaria Frunza Verde</h1>
 
         <!-- [E1-nav] -->
@@ -57,22 +57,28 @@
 
             <!-- [E1-figure] -->
             <figure>
-                <picture>
-                    <source srcset="resurse/imagini/ceai-mic.jpg" media="(max-width:700px)">
-                    <source srcset="resurse/imagini/ceai-mediu.jpg" media="(max-width:1000px)">
-                    <img src="resurse/imagini/ceai-mare.jpg"
-                         alt="Cinci plicuri de ceai cu ceai negru si infuzii de plante, atarnate pe fundal negru"
-                         title="Plicuri de ceai si infuzii">
-                </picture>
+                <!-- [E1-linkuri] 4 link cu imagine -->
+                <a href="resurse/imagini/original.jpg">
+                    <picture>
+                        <source srcset="resurse/imagini/ceai-mic.jpg" media="(max-width:700px)">
+                        <source srcset="resurse/imagini/ceai-mediu.jpg" media="(max-width:1000px)">
+                        <img src="resurse/imagini/ceai-mare.jpg"
+                             alt="Cinci plicuri de ceai cu ceai negru si infuzii de plante, atarnate pe fundal negru"
+                             title="Plicuri de ceai si infuzii">
+                    </picture>
+                </a>
                 <figcaption>Pe langa ceaiul vrac, gasiti in <b>ceainarie</b> si plicuri cu <b>ceai negru</b> sau <b>ceai de plante</b>, potrivite pentru birou si calatorii.</figcaption>
             </figure>
+            <!-- [E1-linkuri] 5 download cu alt nume -->
+            <p><a href="resurse/imagini/ceai-mare.jpg" download="plicuri-ceai-frunza-verde.jpg">Descarcati fotografia cu plicurile de ceai</a></p>
 
             <section id="tipuri-ceai">
                 <h3>Tipuri de ceai</h3>
                 <!-- [E1-grupare] dl -->
                 <dl>
                     <dt>Ceai verde</dt>
-                    <dd><b>Ceaiul verde</b> nu este oxidat, are gust proaspat si putina cofeina.</dd>
+                    <dd><b>Ceaiul verde</b> nu este oxidat, are gust proaspat si putina cofeina.
+                    Cele mai cunoscute soiuri sunt <i lang="ja">sencha</i> si <i lang="ja">matcha</i>, din Japonia.</dd>
                     <dt>Ceai negru</dt>
                     <dd><b>Ceaiul negru</b> este complet oxidat, are gust puternic si este perfect dimineata.</dd>
                     <dt>Ceai de plante</dt>
@@ -84,6 +90,13 @@
             <blockquote cite="https://ro.wikipedia.org/wiki/Ceai">
                 <p>Ceaiul este, dupa apa, cea mai consumata bautura din lume.</p>
             </blockquote>
+
+            <!-- [E1-text-semantic] q -->
+            <p>Un vechi proverb chinezesc spune ca <q>e mai bine sa nu ai mancare trei zile decat ceai o zi</q>.</p>
+
+            <!-- [E1-linkuri] 1 extern, tab nou -->
+            <p>Puteti citi mai multe despre istoria ceaiului pe
+            <a href="https://ro.wikipedia.org/wiki/Ceai" target="_blank">pagina de Wikipedia despre ceai</a>.</p>
         </section>
 
         <!-- [E1-evenimente] -->
@@ -116,6 +129,15 @@
 
         <section id="infuzare">
             <h2>Ghid de infuzare</h2>
+
+            <!-- [E1-text-semantic] strong -->
+            <p><strong>Atentie!</strong> Nu turnati apa clocotita peste <b>ceaiul verde</b>:
+            frunzele se ard si ceaiul devine amar.</p>
+
+            <!-- [E1-linkuri] 2 extern cu #id + wbr -->
+            <p>Istoria plicurilor de ceai o gasiti la adresa
+            <a href="https://en.wikipedia.org/wiki/Tea#Tea_bags">https://en<wbr>.wikipedia<wbr>.org<wbr>/wiki<wbr>/Tea<wbr>#Tea_bags</a>.</p>
+
         </section>
 
         <section id="intrebari">
@@ -125,7 +147,8 @@
     </main>
 
     <footer>
-
+        <!-- [E1-linkuri] 3 link catre inceputul paginii -->
+        <p><a href="#sus">Inapoi sus</a></p>
     </footer>
 </body>
 
