@@ -62,7 +62,7 @@ arome/ingrediente (mai multe valori) și dacă conține cofeină (da/nu).
 
 ## 4. Cuvinte cheie
 
-**Pentru tot site-ul:** ceainărie, ceai verde, ceai negru, ceai de plante, magazin ceai online
+**Pentru tot site-ul:** ceainărie, ceai verde, ceai negru, ceai de plante, magazin online de ceai
 
 **Pe pagini:**
 - **Acasă:** ceainărie, ceai verde, ceai negru, ceai de plante, degustare ceai,

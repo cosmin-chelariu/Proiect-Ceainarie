@@ -31,7 +31,7 @@ Scrisa in `documentatie.md` (sectiunile 1-5). Ramane de copiat intr-un Google Do
 | [x] | E1-doctype-lang | doctype + `lang` pe html | index.html : 1-2 |
 | [x] | E1-meta / E1-title | title + 4 meta: charset, author, keywords, description | index.html : 5-13 |
 | [x] | E1-favicon | folder `resurse/ico` + favicon (realfavicongenerator) + `msapplication-TileColor` | index.html : 15-22 · resurse/ico/ (fisierele generate) |
-| [x] | E1-header-main-footer | body impartit in header, main, footer | index.html : 29 (header), 51 (main), 253 (footer) |
+| [x] | E1-header-main-footer | body impartit in header, main, footer | index.html : 29 (header), 51 (main), 262 (footer) |
 | [x] | E1-nav | nav cu ul, submeniu pentru „Acasa” cu linkuri spre sectiuni, h1 in header | index.html : 33-48 |
 | [x] | E1-sectiuni | section in section, headinguri pe nivel (h2 -> h3) | index.html : 54-110 (section), 85-97 (section imbricat) |
 | [x] | E1-hgroup | heading + subtitlu in hgroup | index.html : 56-59 |
@@ -39,22 +39,22 @@ Scrisa in `documentatie.md` (sectiunile 1-5). Ramane de copiat intr-un Google Do
 | [x] | E1-evenimente | lista cu `time datetime` (data + ora), nume in `b` | index.html : 112-144 |
 | [x] | E1-figure | figure + figcaption, title, picture cu 3 variante | index.html : 68-81 |
 | [x] | E1-text-semantic | 3 dintre: b, i, strong, em, s/ins, abbr, dfn, q, cite (avem b, i, q, strong) | index.html : 91 (i), 105 (q), 150 (strong), b peste tot |
-| [x] | E1-linkuri | 1 extern tab nou · 2 extern #id + wbr · 3 sus · 4 imagine · 5 download | index.html : 109 (1), 205 (2), 270 (3), 71 (4), 83 (5) |
+| [x] | E1-linkuri | 1 extern tab nou · 2 extern #id + wbr · 3 sus · 4 imagine · 5 download | index.html : 109 (1), 205 (2), 284 (3), 71 (4), 83 (5) |
 | [x] | E1-iframe | iframe YouTube + div deasupra cu 3 linkuri care se deschid in iframe (`name` + `target`) | index.html : 207-217 |
 | [x] | E1-tabel | thead/tbody/tfoot, th (si `scope="row"`), 5x4, colspan, caption | index.html : 153-201 |
-| [x] | E1-details | mai multe zone details/summary (4 intrebari, prima cu `open`) | index.html : 224-248 |
+| [x] | E1-details | mai multe zone details/summary (4 intrebari, prima cu `open`) | index.html : 232-257 |
 | [x] | E1-meter | 2x meter cu min/max/low/high/optimum: unul peste high, unul sub low | index.html : 121-123 (valoare mare, verde), 129-131 (valoare mica, rosu) |
-| [x] | E1-address | in footer: telefon (tel:), adresa -> Google Maps (FMI) cu br, e-mail (mailto:), WhatsApp | index.html : 254-264 |
-| [x] | E1-copyright | small + `&copy;` + data crearii in `time datetime` (doar data) | index.html : 266-267 |
-| [ ] | E1-cuvinte-cheie | toate cuvintele din meta keywords apar de mai multe ori in text | partial |
-| [ ] | E1-validare | pagina trece validatorul W3C (obligatoriu, se arata la inceputul prezentarii) | |
+| [x] | E1-address | in footer: telefon (tel:), adresa -> Google Maps (FMI) cu br, e-mail (mailto:), WhatsApp | index.html : 263-273 |
+| [x] | E1-copyright | small + `&copy;` + data crearii in `time datetime` (doar data) | index.html : 280-281 |
+| [x] | E1-cuvinte-cheie | toate cuvintele din meta keywords apar de mai multe ori in text, in taguri relevante | index.html : 8 (meta) · in text cu `b`: ceainarie x3, ceai verde x5, ceai negru x6, ceai de plante x5, magazin online de ceai x2 |
+| [x] | E1-validare | pagina trece validatorul W3C (obligatoriu, se arata la inceputul prezentarii) | validator.w3.org: „No errors or warnings to show” (16.12.2026) |
 
 **Bonusuri etapa 1 (optionale):**
 - [ ] formula MathML cu sens in site
 - [ ] PDF afisat cu `embed` / `object`
 - [ ] harta de imagini (`map`, `area`)
-- [ ] iframe Google Maps cu adresa facultatii
-- [ ] iframe cu playlist YouTube care se reia automat
+- [x] iframe Google Maps cu adresa facultatii (`output=embed`) - index.html : 275-278
+- [x] iframe cu playlist YouTube care se reia automat (playlist, loop, autoplay, mute, controls) - index.html : 219-225
 
 ---
 
