@@ -62,12 +62,12 @@ Scrisa in `documentatie.md` (sectiunile 1-5). Ramane de copiat intr-un Google Do
 
 | Gata | ID | Cerinta | Fisier : linii |
 |:---:|---|---|---|
-| [x] | schema-cromatica | 5+ culori din Adobe Color, variabile CSS in body, explicatie in documentatie | resurse/css/general.css : 1-19 (variabile in body: 3-7) · index.html : 24-25 (link) · documentatie.md : sectiunea 6 + schema-cromatica.png |
-| [x] | layout-responsive | grid cu grid-template-areas (zonele 1-8), font cu tranzitie, fara scroll orizontal, fara animatii pe mobil | resurse/css/general.css : 21-25 (font + tranzitie), 27-37 (grid mare, 4 coloane), 46-53 (zonele 1-8), 55-62 (fara scroll orizontal), 64-80 (mediu, 2 coloane), 82-104 (mic, 1 coloana + animatii oprite) · index.html : 57 (zona 1), 173 (zona 2), 140 (zona 3), 231-236 (zona 4), 238-337 (zona 8), 339-355 (zonele 5-7) |
+| [x] | schema-cromatica | 5+ culori din Adobe Color, variabile CSS in body, explicatie in documentatie | resurse/css/general.css : 1-30 (variabilele de culoare in body: 3-9) · index.html : 24-25 (link) · documentatie.md : sectiunea 6 + schema-cromatica.png |
+| [x] | layout-responsive | grid cu grid-template-areas (zonele 1-8), font cu tranzitie, fara scroll orizontal, fara animatii pe mobil | resurse/css/general.css : 32-36 (font + tranzitie), 38-49 (grid mare, 4 coloane), 72-79 (zonele 1-8), 59-61 si 81-95 (fara scroll orizontal), 97-119 (mediu, 2 coloane), 121-149 (mic, 1 coloana + animatii oprite) · index.html : 57 (zona 1), 173 (zona 2), 140 (zona 3), 231-236 (zona 4), 238-337 (zona 8), 339-355 (zonele 5-7) |
 | [ ] | stilizare-taburi | linkurile iframe-ului stilizate ca taburi, cu flexbox | |
 | [ ] | stilizare-tabel 🎤 | caption jos, coloane alternate, hover rand/celula, colturi rotunjite, scroll pe mobil | |
 | [ ] | link-top | buton rotund fix cu ↑, gradient, dashed, rotire la hover, tooltip, opacity | |
-| [ ] | design-rudimentar | variabile pentru spatiere stanga/dreapta, grid-gap, zone izolate (min 3 efecte), padding egal, media cu latime in % + min/max | |
+| [x] | design-rudimentar | variabile pentru spatiere stanga/dreapta, grid-gap, zone izolate (min 3 efecte), padding egal, media cu latime in % + min/max | resurse/css/general.css : 11-14 (variabile spatiere), 19-21 (spatiere stanga/dreapta), 47-48 (grid-gap), 51-57 (border, colturi rotunjite, box-shadow, padding egal), 63-70 (background diferit header/footer), 81-95 (media in % cu min/max), 100-103 si 124-127 (spatieri mai mici pe mediu/mic) |
 | [ ] | iconuri-font | font extern Google Fonts + icon Font Awesome static + icon animat | |
 
 **Bonusuri etapa 2 (optionale):**

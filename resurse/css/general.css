@@ -6,8 +6,19 @@ body {
     --culoare-border: #317252;
     --culoare-text: #192E20;
 
+    --culoare-umbra: #192E2040;
+
+    /* [E2-design-rudimentar] spatieri */
+    --spatiere-pagina: 3rem;
+    --spatiu-grid: 1.5rem;
+    --padding-zona: 1rem;
+
     background-color: var(--culoare-fundal);
     color: var(--culoare-text);
+
+    margin: 0;
+    padding-left: var(--spatiere-pagina);
+    padding-right: var(--spatiere-pagina);
 }
 
 h1, h2, h3 {
@@ -33,14 +44,29 @@ main {
         "calendar   tabel      tabel      anunturi"
         "diverse    diverse    diverse    diverse"
         "server     server     online     statistici";
-    gap: 1.5rem;
+    gap: var(--spatiu-grid);
+    margin: var(--spatiu-grid) 0;
+}
+
+/* [E2-design-rudimentar] zone izolate vizual: border, colturi rotunjite, umbra, padding egal */
+header, footer, main > * {
+    padding: var(--padding-zona);
+    border: 1px solid var(--culoare-border);
+    border-radius: 0.5rem;
+    box-shadow: 0 0.2rem 0.6rem var(--culoare-umbra);
 }
 
 main > * {
     min-width: 0;
-    padding: 1rem;
-    border: 1px solid var(--culoare-border);
-    border-radius: 0.5rem;
+}
+
+/* header si footer au alt background decat zonele din main */
+header, footer {
+    background-color: var(--culoare-highlight);
+}
+
+header h1, header a, footer a {
+    color: var(--culoare-text);
 }
 
 #despre-ceai  { grid-area: prezentare; } /* zona 1 */
@@ -52,17 +78,30 @@ main > * {
 #info-site    { grid-area: server; }     /* zona 7 */
 #zona-diverse { grid-area: diverse; }    /* zona 8 */
 
-/* fara scroll orizontal: elementele media nu depasesc containerul */
-img, iframe, object {
-    max-width: 100%;
+/* [E2-design-rudimentar] elementele media: latime in procente, cu minim si maxim */
+img, object {
+    width: 100%;
+    min-width: 12rem;
+    max-width: 800px;
+    height: auto;
 }
 
-img {
+iframe {
+    width: 100%;
+    min-width: 12rem;
+    max-width: 560px;
     height: auto;
+    aspect-ratio: 16 / 9;
 }
 
 /* [E2-layout-responsive] ecran mediu: 2 coloane */
 @media screen and (max-width: 1000px) {
+
+    body {
+        --spatiere-pagina: 1.5rem;
+        --spatiu-grid: 1rem;
+    }
+
     html {
         font-size: 17px;
     }
@@ -81,6 +120,12 @@ img {
 
 /* [E2-layout-responsive] ecran mic: o coloana, fara animatii */
 @media screen and (max-width: 700px) {
+
+    body {
+        --spatiere-pagina: 0.5rem;
+        --spatiu-grid: 0.6rem;
+    }
+
     html {
         font-size: 16px;
     }

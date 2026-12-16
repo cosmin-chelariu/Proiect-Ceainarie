@@ -204,6 +204,19 @@ iar imaginile, iframe-urile și PDF-ul au `max-width: 100%`.
   zone (`gap`), ca ideile diferite să fie separate și pagina să nu pară aglomerată.
 - **Aliniere:** gridul face ca marginile zonelor să cadă pe aceleași linii verticale, deci pagina pare ordonată.
 
+### 7.3 Spațieri și izolarea zonelor
+
+| | Ecran mare | Ecran mediu | Ecran mic |
+|---|---|---|---|
+| spațiere stânga/dreapta (`--spatiere-pagina`) | 3rem | 1.5rem | 0.5rem |
+| spațiu între zone (`--spatiu-grid`) | 1.5rem | 1rem | 0.6rem |
+| padding în zone (`--padding-zona`) | 1rem | 1rem | 1rem |
+
+Header-ul, footer-ul și zonele gridului sunt izolate vizual prin 4 efecte: chenar (`--culoare-border`),
+colțuri rotunjite, umbră semi-transparentă (`--culoare-umbra`) și background diferit (header și footer
+pe `--culoare-highlight`, zonele din `main` pe fundalul paginii). Imaginile, PDF-ul și videoclipurile
+au lățimea 100% din zonă, limitată de o lățime minimă (12rem) și una maximă (lățimea originală).
+
 ## 8. Bibliografie
 
 1. Imagine „Plicuri de ceai” - Pixabay: https://pixabay.com/photos/tea-teabags-herbs-herbal-1132529/
