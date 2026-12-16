@@ -1,9 +1,11 @@
 # Checklist proiect - Ceainaria Frunza Verde
 
-Bifeaza cu `[x]` ce e gata. Coloana „Unde” e lista ceruta la prezentare
-(fisier : linii). Liniile se schimba cand adaugam cod, asa ca le actualizam
-la finalul fiecarei etape. In cod, fiecare cerinta are un comentariu
-`<!-- [ID] -->`, deci o gasesti si cu Ctrl+F dupa ID.
+Lista ceruta la prezentare: pentru fiecare cerinta, **fisierul si liniile**
+unde e implementata. La prezentare: deschide fisierul, Ctrl+G, numarul liniei.
+
+- Liniile se actualizeaza la fiecare pas; inainte de fiecare prezentare le
+  reverificam pe toate dupa comentariile `<!-- [ID] -->` din cod.
+- O cerinta poate avea cod in mai multe fisiere: `fisier1 : linii · fisier2 : linii`.
 
 🎤 = cerinta care necesita prezentare separata
 
@@ -24,22 +26,22 @@ Scrisa in `documentatie.md` (sectiunile 1-5). Ramane de copiat intr-un Google Do
 
 ## Etapa 1 - prima pagina, doar HTML
 
-| Gata | ID | Cerinta | Unde (index.html) |
+| Gata | ID | Cerinta | Fisier : linii |
 |:---:|---|---|---|
-| [x] | E1-doctype-lang | doctype + `lang` pe html | 1-2 |
-| [x] | E1-meta / E1-title | title + 4 meta: charset, author, keywords, description | 5-13 |
+| [x] | E1-doctype-lang | doctype + `lang` pe html | index.html : 1-2 |
+| [x] | E1-meta / E1-title | title + 4 meta: charset, author, keywords, description | index.html : 5-13 |
 | [ ] | E1-favicon | folder `resurse/ico` + favicon + `msapplication-TileColor` | |
-| [x] | E1-header-main-footer | body impartit in header, main, footer | 19, 41, 149 |
-| [x] | E1-nav | nav cu ul, submeniu pentru „Acasa” cu linkuri spre sectiuni, h1 in header | 20-38 |
-| [x] | E1-sectiuni | section in section, headinguri pe nivel (h2 -> h3) | 44, 76 |
-| [x] | E1-hgroup | heading + subtitlu in hgroup | 46-49 |
-| [x] | E1-grupare | minim 2 dintre p, blockquote, dl (le avem pe toate 3) | 52, 78, 90 |
-| [x] | E1-evenimente | lista cu `time datetime` (data + ora), nume in `b` | 102-128 |
-| [x] | E1-figure | figure + figcaption, title, picture cu 3 variante | 58-71 |
-| [x] | E1-text-semantic | 3 dintre: b, i, strong, em, s/ins, abbr, dfn, q, cite (avem b, i, q, strong) | 81, 95, 134 |
-| [x] | E1-linkuri | 1 extern tab nou · 2 extern #id + wbr · 3 sus · 4 imagine · 5 download | 97, 137, 150, 60, 72 |
-| [x] | E1-iframe | iframe YouTube + div deasupra cu 3 linkuri care se deschid in iframe (`name` + `target`) | 141-151 |
-| [ ] | E1-tabel | thead/tbody/tfoot, th, minim 5x4, rowspan/colspan, caption | |
+| [x] | E1-header-main-footer | body impartit in header, main, footer | index.html : 19 (header), 41 (main), 211 (footer) |
+| [x] | E1-nav | nav cu ul, submeniu pentru „Acasa” cu linkuri spre sectiuni, h1 in header | index.html : 23-38 |
+| [x] | E1-sectiuni | section in section, headinguri pe nivel (h2 -> h3) | index.html : 44-100 (section), 75-87 (section imbricat) |
+| [x] | E1-hgroup | heading + subtitlu in hgroup | index.html : 46-49 |
+| [x] | E1-grupare | minim 2 dintre p, blockquote, dl (le avem pe toate 3) | index.html : 52 (p), 78 (dl), 90 (blockquote) |
+| [x] | E1-evenimente | lista cu `time datetime` (data + ora), nume in `b` | index.html : 102-128 |
+| [x] | E1-figure | figure + figcaption, title, picture cu 3 variante | index.html : 58-71 |
+| [x] | E1-text-semantic | 3 dintre: b, i, strong, em, s/ins, abbr, dfn, q, cite (avem b, i, q, strong) | index.html : 81 (i), 95 (q), 134 (strong), b peste tot |
+| [x] | E1-linkuri | 1 extern tab nou · 2 extern #id + wbr · 3 sus · 4 imagine · 5 download | index.html : 99 (1), 189 (2), 213 (3), 61 (4), 73 (5) |
+| [x] | E1-iframe | iframe YouTube + div deasupra cu 3 linkuri care se deschid in iframe (`name` + `target`) | index.html : 191-201 |
+| [x] | E1-tabel | thead/tbody/tfoot, th (si `scope="row"`), 5x4, colspan, caption | index.html : 137-185 |
 | [ ] | E1-details | mai multe zone details/summary | |
 | [ ] | E1-meter | 2x meter (unul sub low, unul peste high), cu min/max/low/high/optimum | |
 | [ ] | E1-address | in footer: telefon (tel:), adresa -> Google Maps (FMI) cu br, e-mail (mailto:), WhatsApp | |
@@ -58,42 +60,56 @@ Scrisa in `documentatie.md` (sectiunile 1-5). Ramane de copiat intr-un Google Do
 
 ## Etapa 2 - CSS (cerinte custom)
 
-- [ ] **schema-cromatica** - 5+ culori din Adobe Color, variabile CSS in body, explicatie in documentatie
-- [ ] **layout-responsive** - grid cu grid-template-areas (zonele 1-8), font cu tranzitie, fara scroll orizontal, fara animatii pe mobil
-- [ ] **stilizare-taburi** - linkurile iframe-ului stilizate ca taburi, cu flexbox
-- [ ] **stilizare-tabel** 🎤 - caption jos, coloane alternate, hover rand/celula, colturi rotunjite, scroll pe mobil
-- [ ] **link-top** - buton rotund fix cu ↑, gradient, dashed, rotire la hover, tooltip, opacity
+| Gata | ID | Cerinta | Fisier : linii |
+|:---:|---|---|---|
+| [ ] | schema-cromatica | 5+ culori din Adobe Color, variabile CSS in body, explicatie in documentatie | |
+| [ ] | layout-responsive | grid cu grid-template-areas (zonele 1-8), font cu tranzitie, fara scroll orizontal, fara animatii pe mobil | |
+| [ ] | stilizare-taburi | linkurile iframe-ului stilizate ca taburi, cu flexbox | |
+| [ ] | stilizare-tabel 🎤 | caption jos, coloane alternate, hover rand/celula, colturi rotunjite, scroll pe mobil | |
+| [ ] | link-top | buton rotund fix cu ↑, gradient, dashed, rotire la hover, tooltip, opacity | |
 
 ## Etapa 3
 
-- [ ] **variante-meniu** 🎤 - meniu in SASS, ::before la hover, submeniu scalat, iconuri Font Awesome, hamburger pe mobil
-- [ ] **css-printare** 🎤 - banner sus, media ascunsa, page break, watermark, margini stanga/dreapta
+| Gata | ID | Cerinta | Fisier : linii |
+|:---:|---|---|---|
+| [ ] | variante-meniu 🎤 | meniu in SASS, ::before la hover, submeniu scalat, iconuri Font Awesome, hamburger pe mobil | |
+| [ ] | css-printare 🎤 | banner sus, media ascunsa, page break, watermark, margini stanga/dreapta | |
 
 ## Etapa 4
 
-- [ ] **video-vtt** 🎤 - poster, controale, preload, 2 surse, 2 trackuri VTT stilizate
-- [ ] **stilizare-linkuri** - vizitate, ⮳ la externe, pata radiala la hover, border la :active
+| Gata | ID | Cerinta | Fisier : linii |
+|:---:|---|---|---|
+| [ ] | video-vtt 🎤 | poster, controale, preload, 2 surse, 2 trackuri VTT stilizate | |
+| [ ] | stilizare-linkuri | vizitate, ⮳ la externe, pata radiala la hover, border la :active | |
 
 ## Etapa 5
 
-- [ ] **efect-css-stilizare-hr** - hr cu steluta in mijloc
-- [ ] **efect-css-duotone** - duotone cu before/after + mix-blend-mode
-- [ ] **efect-css-reflexie-text** - reflexie blurata care se alungeste la hover
-- [ ] **galerie-statica** 🎤 - JSON, filtrare dupa ora, sharp, grid, counter A/B/C, rotire 360°, imagine CC-BY
-- [ ] **galerie-animata** - 2/4/8/16 imagini, clip-path, SASS compilat din Node
+| Gata | ID | Cerinta | Fisier : linii |
+|:---:|---|---|---|
+| [ ] | efect-css-stilizare-hr | hr cu steluta in mijloc | |
+| [ ] | efect-css-duotone | duotone cu before/after + mix-blend-mode | |
+| [ ] | efect-css-reflexie-text | reflexie blurata care se alungeste la hover | |
+| [ ] | galerie-statica 🎤 | JSON, filtrare dupa ora, sharp, grid, counter A/B/C, rotire 360°, imagine CC-BY | |
+| [ ] | galerie-animata | 2/4/8/16 imagini, clip-path, SASS compilat din Node | |
 
 ## Etapa 6
 
-- [ ] **format-entitati** - produse din PostgreSQL, pagina produs, meniu din enum, filtre, sortare, calcul, resetare, validare
+| Gata | ID | Cerinta | Fisier : linii |
+|:---:|---|---|---|
+| [ ] | format-entitati | produse din PostgreSQL, pagina produs, meniu din enum, filtre, sortare, calcul, resetare, validare | |
 
 ## Etapa 7
 
-- [ ] **bootstrap_js_** - acordeon Bootstrap cu starea salvata
-- [ ] **animatie-banner** 🎤 - banner animat + cookie-uri (deleteCookie, deleteAllCookies)
+| Gata | ID | Cerinta | Fisier : linii |
+|:---:|---|---|---|
+| [ ] | bootstrap_js_ | acordeon Bootstrap cu starea salvata | |
+| [ ] | animatie-banner 🎤 | banner animat + cookie-uri (deleteCookie, deleteAllCookies) | |
 
 ## Etapa 8
 
-- [ ] **sistem_utilizatori** - inregistrare, mail de confirmare, login, profil, admin, utilizatori online, stergere cont
+| Gata | ID | Cerinta | Fisier : linii |
+|:---:|---|---|---|
+| [ ] | sistem_utilizatori | inregistrare, mail de confirmare, login, profil, admin, utilizatori online, stergere cont | |
 
 ---
 
