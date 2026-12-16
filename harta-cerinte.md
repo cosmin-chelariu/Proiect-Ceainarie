@@ -31,7 +31,7 @@ Scrisa in `documentatie.md` (sectiunile 1-5). Ramane de copiat intr-un Google Do
 | [x] | E1-doctype-lang | doctype + `lang` pe html | index.html : 1-2 |
 | [x] | E1-meta / E1-title | title + 4 meta: charset, author, keywords, description | index.html : 5-13 |
 | [ ] | E1-favicon | folder `resurse/ico` + favicon + `msapplication-TileColor` | |
-| [x] | E1-header-main-footer | body impartit in header, main, footer | index.html : 19 (header), 41 (main), 211 (footer) |
+| [x] | E1-header-main-footer | body impartit in header, main, footer | index.html : 19 (header), 41 (main), 237 (footer) |
 | [x] | E1-nav | nav cu ul, submeniu pentru „Acasa” cu linkuri spre sectiuni, h1 in header | index.html : 23-38 |
 | [x] | E1-sectiuni | section in section, headinguri pe nivel (h2 -> h3) | index.html : 44-100 (section), 75-87 (section imbricat) |
 | [x] | E1-hgroup | heading + subtitlu in hgroup | index.html : 46-49 |
@@ -39,10 +39,10 @@ Scrisa in `documentatie.md` (sectiunile 1-5). Ramane de copiat intr-un Google Do
 | [x] | E1-evenimente | lista cu `time datetime` (data + ora), nume in `b` | index.html : 102-128 |
 | [x] | E1-figure | figure + figcaption, title, picture cu 3 variante | index.html : 58-71 |
 | [x] | E1-text-semantic | 3 dintre: b, i, strong, em, s/ins, abbr, dfn, q, cite (avem b, i, q, strong) | index.html : 81 (i), 95 (q), 134 (strong), b peste tot |
-| [x] | E1-linkuri | 1 extern tab nou · 2 extern #id + wbr · 3 sus · 4 imagine · 5 download | index.html : 99 (1), 189 (2), 213 (3), 61 (4), 73 (5) |
+| [x] | E1-linkuri | 1 extern tab nou · 2 extern #id + wbr · 3 sus · 4 imagine · 5 download | index.html : 99 (1), 189 (2), 239 (3), 61 (4), 73 (5) |
 | [x] | E1-iframe | iframe YouTube + div deasupra cu 3 linkuri care se deschid in iframe (`name` + `target`) | index.html : 191-201 |
 | [x] | E1-tabel | thead/tbody/tfoot, th (si `scope="row"`), 5x4, colspan, caption | index.html : 137-185 |
-| [ ] | E1-details | mai multe zone details/summary | |
+| [x] | E1-details | mai multe zone details/summary (4 intrebari, prima cu `open`) | index.html : 208-232 |
 | [ ] | E1-meter | 2x meter (unul sub low, unul peste high), cu min/max/low/high/optimum | |
 | [ ] | E1-address | in footer: telefon (tel:), adresa -> Google Maps (FMI) cu br, e-mail (mailto:), WhatsApp | |
 | [ ] | E1-copyright | small + `&copy;` + data crearii in `time datetime` (doar data) | |
