@@ -39,13 +39,13 @@ Scrisa in `documentatie.md` (sectiunile 1-5). Ramane de copiat intr-un Google Do
 | [x] | E1-evenimente | lista cu `time datetime` (data + ora), nume in `b` | index.html : 102-134 |
 | [x] | E1-figure | figure + figcaption, title, picture cu 3 variante | index.html : 58-71 |
 | [x] | E1-text-semantic | 3 dintre: b, i, strong, em, s/ins, abbr, dfn, q, cite (avem b, i, q, strong) | index.html : 81 (i), 95 (q), 140 (strong), b peste tot |
-| [x] | E1-linkuri | 1 extern tab nou · 2 extern #id + wbr · 3 sus · 4 imagine · 5 download | index.html : 99 (1), 195 (2), 245 (3), 61 (4), 73 (5) |
+| [x] | E1-linkuri | 1 extern tab nou · 2 extern #id + wbr · 3 sus · 4 imagine · 5 download | index.html : 99 (1), 195 (2), 260 (3), 61 (4), 73 (5) |
 | [x] | E1-iframe | iframe YouTube + div deasupra cu 3 linkuri care se deschid in iframe (`name` + `target`) | index.html : 197-207 |
 | [x] | E1-tabel | thead/tbody/tfoot, th (si `scope="row"`), 5x4, colspan, caption | index.html : 143-191 |
 | [x] | E1-details | mai multe zone details/summary (4 intrebari, prima cu `open`) | index.html : 214-238 |
 | [x] | E1-meter | 2x meter cu min/max/low/high/optimum: unul peste high, unul sub low | index.html : 111-113 (valoare mare, verde), 119-121 (valoare mica, rosu) |
-| [ ] | E1-address | in footer: telefon (tel:), adresa -> Google Maps (FMI) cu br, e-mail (mailto:), WhatsApp | |
-| [ ] | E1-copyright | small + `&copy;` + data crearii in `time datetime` (doar data) | |
+| [x] | E1-address | in footer: telefon (tel:), adresa -> Google Maps (FMI) cu br, e-mail (mailto:), WhatsApp | index.html : 244-254 |
+| [x] | E1-copyright | small + `&copy;` + data crearii in `time datetime` (doar data) | index.html : 256-257 |
 | [ ] | E1-cuvinte-cheie | toate cuvintele din meta keywords apar de mai multe ori in text | partial |
 | [ ] | E1-validare | pagina trece validatorul W3C (obligatoriu, se arata la inceputul prezentarii) | |
 
