@@ -1,0 +1,33 @@
+/* [E2-bonus-reset] reset CSS, dupa modelul lui Eric Meyer (meyerweb.com/eric/tools/css/reset):
+   anulam stilurile implicite ale browserului, ca sa le redefinim noi in general.css */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html, body, div, span, header, nav, main, section, footer, address, hgroup,
+h1, h2, h3, p, blockquote, q, a, b, i, strong, small, time,
+dl, dt, dd, ul, ol, li, figure, figcaption, picture, img, iframe, object,
+table, caption, thead, tbody, tfoot, tr, th, td, details, summary {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font: inherit;
+    vertical-align: baseline;
+}
+
+ul, ol {
+    list-style: none;
+}
+
+table {
+    border-collapse: collapse;
+    border-spacing: 0;
+}
+
+q {
+    quotes: none;
+}
+
+img, iframe, object {
+    display: block;
+}

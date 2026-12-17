@@ -272,6 +272,19 @@ să se citească ușor:
 | indicii și unitățile (ceai, apa, g) | `mtext` | italic, 0.8em |
 | rezultatul (6 g) | `mrow.rezultat` | fundal `--culoare-highlight`, colțuri rotunjite |
 
+### 7.9 Reset CSS (bonus)
+
+- Fișierul `resurse/css/reset.css` (după modelul lui Eric Meyer) anulează stilurile implicite ale browserului:
+  margini, padding, chenare, mărimi de font, bold/italic, bulinele listelor, ghilimelele și spațiile din tabel.
+  Este legat înaintea lui `general.css`, ca stilurile site-ului să îl poată suprascrie.
+- În `general.css` stilurile de bază sunt redefinite: mărimile titlurilor, spațiul de sub paragrafe și blocuri,
+  bold pentru `b`/`strong`/`dt`/`th`/`summary`, italic pentru `i`, buline pătrate în culoarea principală,
+  citatul cu bară în stânga și ghilimele românești „ ” pentru `q`.
+- Unități fixe (px) au doar `html` (mărimea fontului pe cele 3 ecrane); restul folosesc rem, em și procente.
+- Valorile care se repetă sunt variabile care depind unele de altele: mărimile titlurilor se calculează din
+  mărimea textului și un raport (`--raport-titluri: 1.25`), bordura groasă e dublul celei subțiri, colțurile
+  tabelului și ale taburilor sunt multipli ai `--raza`, iar toate tranzițiile folosesc `--durata-tranzitie`.
+
 ## 8. Bibliografie
 
 1. Imagine „Plicuri de ceai” (harta de imagini) - Pixabay: https://pixabay.com/photos/tea-teabags-herbs-herbal-1132529/
@@ -288,3 +301,4 @@ să se citească ușor:
 12. Google Fonts - fonturile Lora și Nunito: https://fonts.google.com/specimen/Lora, https://fonts.google.com/specimen/Nunito
 13. Font Awesome (iconurile fa-leaf și fa-mug-hot): https://fontawesome.com/icons
 14. Imagine „Bowl of amber liquid in foliage” (fotografia din figure, cu variantele mic/mediu/mare) - Unsplash: https://unsplash.com/photos/bowl-of-amber-liquid-in-foliage-Qaor6nxikUM
+15. Eric Meyer, „CSS Reset” (modelul pentru reset.css): https://meyerweb.com/eric/tools/css/reset/

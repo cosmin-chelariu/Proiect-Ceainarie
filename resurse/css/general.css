@@ -13,12 +13,110 @@ body {
     --spatiu-grid: 1.5rem;
     --padding-zona: 1rem;
 
+    /* [E2-bonus-reset] variabile pentru valorile care se repeta si depind unele de altele */
+    --font-text: 1rem;
+    --raport-titluri: 1.25;
+    --font-h3: calc(var(--font-text) * var(--raport-titluri));
+    --font-h2: calc(var(--font-h3) * var(--raport-titluri));
+    --font-h1: calc(var(--font-h2) * var(--raport-titluri));
+    --font-mic: calc(var(--font-text) / var(--raport-titluri));
+
+    --spatiu-text: 1rem;
+    --indentare: calc(1.5 * var(--spatiu-text));
+
+    --grosime-border: 0.1rem;
+    --grosime-border-groasa: calc(2 * var(--grosime-border));
+    --raza: 0.5rem;
+
+    --latime-min-media: 12rem;
+    --latime-max-imagine: 45rem;
+    --latime-max-video: 31rem;
+
+    --durata-tranzitie: 0.5s;
+
     background-color: var(--culoare-fundal);
     color: var(--culoare-text);
 
     margin: 0;
     padding-left: var(--spatiere-pagina);
     padding-right: var(--spatiere-pagina);
+}
+
+/* [E2-bonus-reset] redefinirea stilurilor de baza, cu unitati relative */
+body {
+    font-size: var(--font-text);
+    line-height: 1.5;
+}
+
+h1, h2, h3 {
+    font-weight: bold;
+    line-height: 1.2;
+    margin-bottom: calc(var(--spatiu-text) / 2);
+}
+
+h1 { font-size: var(--font-h1); }
+h2 { font-size: var(--font-h2); }
+h3 { font-size: var(--font-h3); }
+
+p, ul, dl, blockquote, figure, details, address, math, object, iframe,
+#container-harta, #container-iframe, #container-tabel {
+    margin-bottom: var(--spatiu-text);
+}
+
+#container-iframe iframe {
+    margin-bottom: 0;
+}
+
+b, strong, dt, th, summary {
+    font-weight: bold;
+}
+
+i {
+    font-style: italic;
+}
+
+small {
+    font-size: var(--font-mic);
+}
+
+ul {
+    padding-left: var(--indentare);
+    list-style-type: square;
+}
+
+li > ul {
+    margin-bottom: 0;
+}
+
+li::marker {
+    color: var(--culoare-principala);
+}
+
+dd {
+    margin-left: var(--indentare);
+    margin-bottom: calc(var(--spatiu-text) / 2);
+}
+
+blockquote {
+    padding-left: var(--spatiu-text);
+    border-left: var(--grosime-border-groasa) solid var(--culoare-highlight);
+    font-style: italic;
+}
+
+q {
+    quotes: "\201E" "\201D";
+}
+
+q::before {
+    content: open-quote;
+}
+
+q::after {
+    content: close-quote;
+}
+
+summary {
+    cursor: pointer;
 }
 
 h1, h2, h3 {
@@ -60,8 +158,8 @@ main {
 /* [E2-design-rudimentar] zone izolate vizual: border, colturi rotunjite, umbra, padding egal */
 header, footer, main > * {
     padding: var(--padding-zona);
-    border: 1px solid var(--culoare-border);
-    border-radius: 0.5rem;
+    border: var(--grosime-border) solid var(--culoare-border);
+    border-radius: var(--raza);
     box-shadow: 0 0.2rem 0.6rem var(--culoare-umbra);
 }
 
@@ -90,15 +188,20 @@ header h1, header a, footer a {
 /* [E2-design-rudimentar] elementele media: latime in procente, cu minim si maxim */
 img, object {
     width: 100%;
-    min-width: 12rem;
-    max-width: 800px;
+    min-width: var(--latime-min-media);
+    max-width: var(--latime-max-imagine);
     height: auto;
+}
+
+/* PDF-ul pastreaza proportiile paginii (800x600), altfel ar avea doar 150px inaltime */
+object {
+    aspect-ratio: 4 / 3;
 }
 
 iframe {
     width: 100%;
-    min-width: 12rem;
-    max-width: 560px;
+    min-width: var(--latime-min-media);
+    max-width: var(--latime-max-video);
     height: auto;
     aspect-ratio: 16 / 9;
 }
@@ -110,7 +213,7 @@ iframe {
 }
 
 #container-harta img {
-    width: 800px;
+    width: auto;
     min-width: 0;
     max-width: none;
 }
@@ -124,7 +227,7 @@ iframe {
 }
 
 #container-iframe iframe {
-    border: 2px solid var(--culoare-border);
+    border: var(--grosime-border-groasa) solid var(--culoare-border);
 }
 
 #taburi-iframe {
@@ -135,18 +238,18 @@ iframe {
 }
 
 #taburi-iframe a {
-    width: 6rem;
+    width: 7.5rem;
     padding: 0.4rem 0.6rem;
     text-align: center;
     font-weight: bold;
     text-decoration: none;
     color: var(--culoare-text);
     background-color: var(--culoare-highlight);
-    border: 2px solid var(--culoare-border);
+    border: var(--grosime-border-groasa) solid var(--culoare-border);
     border-left: none;
-    border-top-right-radius: 1.5rem;
+    border-top-right-radius: calc(3 * var(--raza));
     box-shadow: inset 0 0 0.5rem var(--culoare-border);
-    transition: all 0.5s ease;
+    transition: all var(--durata-tranzitie) ease;
 }
 
 #taburi-iframe a:hover {
@@ -159,8 +262,8 @@ iframe {
 /* [E2-stilizare-tabel] container: colturi rotunjite + scroll orizontal doar pentru tabel */
 #container-tabel {
     overflow-x: auto;
-    border: 2px solid var(--culoare-border);
-    border-radius: 0.75rem;
+    border: var(--grosime-border-groasa) solid var(--culoare-border);
+    border-radius: calc(1.5 * var(--raza));
 }
 
 #container-tabel table {
@@ -178,9 +281,9 @@ iframe {
 #container-tabel th,
 #container-tabel td {
     padding: 0.5rem 0.75rem;
-    border: 1px solid var(--culoare-border);
+    border: var(--grosime-border) solid var(--culoare-border);
     text-align: center;
-    transition: background-color 0.5s ease, color 0.5s ease;
+    transition: background-color var(--durata-tranzitie) ease, color var(--durata-tranzitie) ease;
 }
 
 /* coloane alternate: pare / impare (doar in randurile cu date) */
@@ -219,7 +322,7 @@ iframe {
     height: 3rem;
     opacity: 0.5;
     text-decoration: none;
-    transition: opacity 0.5s ease;
+    transition: opacity var(--durata-tranzitie) ease;
 }
 
 /* cercul: chenar punctat, fundal in gradient inchis-deschis-inchis */
@@ -227,11 +330,10 @@ iframe {
     display: block;
     width: 100%;
     height: 100%;
-    box-sizing: border-box;
-    border: 3px dashed var(--culoare-highlight);
+    border: var(--grosime-border-groasa) dashed var(--culoare-highlight);
     border-radius: 50%;
     background: linear-gradient(var(--culoare-text), var(--culoare-principala), var(--culoare-text));
-    transition: transform 0.5s ease;
+    transition: transform var(--durata-tranzitie) ease;
 }
 
 /* sageata: asezata peste cerc, centrata, nu se roteste */
