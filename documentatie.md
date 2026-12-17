@@ -217,6 +217,11 @@ colțuri rotunjite, umbră semi-transparentă (`--culoare-umbra`) și background
 pe `--culoare-highlight`, zonele din `main` pe fundalul paginii). Imaginile, PDF-ul și videoclipurile
 au lățimea 100% din zonă, limitată de o lățime minimă (12rem) și una maximă (lățimea originală).
 
+Excepție: imaginea cu harta de plicuri rămâne mereu la 800px. Coordonatele din `<area>` sunt în
+pixeli pentru imaginea de 800×530 și nu se scalează odată cu imaginea, așa că o imagine micșorată
+ar muta zonele de click pe lângă plicuri. Pe ecranele înguste apare scroll orizontal doar în
+containerul imaginii (`overflow-x: auto`), nu pe toată pagina.
+
 ### 7.4 Tipografie și iconuri
 
 - **Titluri:** fontul **Lora** (serif, Google Fonts) - elegant, potrivit cu atmosfera unei ceainării.
@@ -245,7 +250,7 @@ Forma de filă arată clar că sunt opțiuni ale aceluiași player (principiul p
 
 ## 8. Bibliografie
 
-1. Imagine „Plicuri de ceai” - Pixabay: https://pixabay.com/photos/tea-teabags-herbs-herbal-1132529/
+1. Imagine „Plicuri de ceai” (harta de imagini) - Pixabay: https://pixabay.com/photos/tea-teabags-herbs-herbal-1132529/
 2. Wikipedia, „Ceai”: https://ro.wikipedia.org/wiki/Ceai
 3. Wikipedia, „Tea” (secțiunea Tea bags): https://en.wikipedia.org/wiki/Tea#Tea_bags
 4. Cursul de Tehnici Web, Irina Ciocan: „Introducere & HTML”
@@ -258,3 +263,4 @@ Forma de filă arată clar că sunt opțiuni ale aceluiași player (principiul p
 11. Ghidul de infuzare în PDF (resurse/pdf/ghid-infuzare.pdf): document realizat pentru proiect, cu datele din tabelul de infuzare al site-ului
 12. Google Fonts - fonturile Lora și Nunito: https://fonts.google.com/specimen/Lora, https://fonts.google.com/specimen/Nunito
 13. Font Awesome (iconurile fa-leaf și fa-mug-hot): https://fontawesome.com/icons
+14. Imagine „Bowl of amber liquid in foliage” (fotografia din figure, cu variantele mic/mediu/mare) - Unsplash: https://unsplash.com/photos/bowl-of-amber-liquid-in-foliage-Qaor6nxikUM

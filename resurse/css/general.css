@@ -103,6 +103,18 @@ iframe {
     aspect-ratio: 16 / 9;
 }
 
+/* [E1-bonus] harta de imagini: coordonatele area sunt in pixeli pentru 800x530,
+   deci imaginea ramane la marimea ei; pe ecran mic apare scroll doar in container */
+#container-harta {
+    overflow-x: auto;
+}
+
+#container-harta img {
+    width: 800px;
+    min-width: 0;
+    max-width: none;
+}
+
 /* [E2-stilizare-taburi] taburile din dreapta iframe-ului, cu flexbox */
 #container-iframe {
     display: flex;
