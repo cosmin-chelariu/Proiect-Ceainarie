@@ -259,6 +259,19 @@ Forma de filă arată clar că sunt opțiuni ale aceluiași player (principiul p
 - La hover se rotește doar cercul (`transform: rotate(180deg)`, tranziție de 0.5s), săgeata rămâne nemișcată; la
   ieșirea cursorului cercul revine prin rotire inversă. Tooltip-ul („Inapoi la inceputul paginii”) vine din `title`.
 
+### 7.8 Stilizarea formulei MathML (bonus)
+
+Formulele pentru cantitatea de ceai sunt mărite (1.3rem), iar fiecare tip de piesă are alt stil, ca formula
+să se citească ușor:
+
+| Piesa | Tag | Stil |
+|---|---|---|
+| variabilele (m, V, c) | `mi` | culoarea principală, bold |
+| numerele | `mn` | culoarea textului |
+| operatorii (=, ⋅) | `mo` | culoarea chenarelor, bold |
+| indicii și unitățile (ceai, apa, g) | `mtext` | italic, 0.8em |
+| rezultatul (6 g) | `mrow.rezultat` | fundal `--culoare-highlight`, colțuri rotunjite |
+
 ## 8. Bibliografie
 
 1. Imagine „Plicuri de ceai” (harta de imagini) - Pixabay: https://pixabay.com/photos/tea-teabags-herbs-herbal-1132529/

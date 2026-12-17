@@ -255,6 +255,37 @@ iframe {
     transform: rotate(180deg);
 }
 
+/* [E2-bonus-mathml] parti diferite din formula, cu stil diferit */
+math {
+    font-size: 1.3rem;
+    color: var(--culoare-text);
+}
+
+/* variabilele */
+math mi {
+    color: var(--culoare-principala);
+    font-weight: bold;
+}
+
+/* operatorii */
+math mo {
+    color: var(--culoare-border);
+    font-weight: bold;
+}
+
+/* indicii si unitatile de masura */
+math mtext {
+    font-style: italic;
+    font-size: 0.8em;
+}
+
+/* rezultatul final */
+math .rezultat {
+    padding: 0.1em 0.3em;
+    border-radius: 0.3em;
+    background-color: var(--culoare-highlight);
+}
+
 /* [E2-layout-responsive] ecran mediu: 2 coloane */
 @media screen and (max-width: 1000px) {
 
