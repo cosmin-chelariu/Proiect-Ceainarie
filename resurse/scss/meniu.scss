@@ -16,6 +16,7 @@ body {
     --submeniu-hover-fundal: var(--culoare-border);
     --submeniu-hover-text: var(--culoare-fundal);
     --meniu-umbra: var(--culoare-umbra);
+    --submeniu-sageata-fundal: var(--culoare-highlight);
 }
 
 // stilul comun al tuturor butoanelor din meniu (preluat cu @extend)
@@ -107,5 +108,115 @@ body {
 
     li:hover > ul {
         transform: scale(1);
+    }
+}
+
+// [E3-variante-meniu] ecran mediu: textul mai mic, la optiunile principale raman doar iconurile
+@media screen and (max-width: 1000px) {
+    .meniu {
+        font-size: 0.9rem;
+
+        > li > a {
+            width: 4rem;
+        }
+
+        .text-meniu {
+            display: none;
+        }
+    }
+}
+
+// [E3-variante-meniu] ecran mic: meniul se ascunde intr-un hamburger
+$nr-bare: 3;
+$pas-bara: 0.75rem;
+$intarziere-bara: 300ms;
+$varf-sageata: 1rem;
+
+@media screen and (max-width: 700px) {
+
+    // [E3-bonus-hamburger] iconul din 3 bare pozitionate absolut in label
+    #hamburger {
+        display: block;
+        position: relative;
+        width: 2.5rem;
+        height: 1.9rem;
+        margin-bottom: 0.5rem;
+        cursor: pointer;
+
+        span {
+            position: absolute;
+            left: 0;
+            width: 100%;
+            height: 0.4rem;
+            border-radius: 0.2rem;
+            background-color: var(--meniu-fundal);
+            // [E3-bonus-animatie] aparitia barelor
+            animation: aparitie-bara 1s ease both;
+        }
+
+        // [E3-bonus-delay] pozitia si intarzierea fiecarei bare, generate cu @for
+        @for $i from 1 through $nr-bare {
+            span:nth-child(#{$i}) {
+                top: ($i - 1) * $pas-bara;
+                animation-delay: ($i - 1) * $intarziere-bara;
+            }
+        }
+    }
+
+    .meniu {
+        display: none;
+        flex-direction: column;
+        font-size: 1rem;
+
+        > li > a {
+            width: 100%;
+            text-align: left;
+        }
+
+        .text-meniu {
+            display: inline;
+        }
+
+        // optiunea pentru prima pagina ramane doar cu icon-casuta
+        > li:first-child .text-meniu {
+            display: none;
+        }
+
+        // submeniul apare cu clip-path in forma de sageata, in loc de scalare
+        ul {
+            padding-bottom: $varf-sageata;
+            background-color: var(--submeniu-sageata-fundal);
+            transform: none;
+            clip-path: polygon(0 0, 100% 0, 100% 0, 50% 0, 0 0);
+            transition: clip-path $durata-meniu ease;
+        }
+
+        li:hover > ul {
+            clip-path: polygon(0 0, 100% 0, 100% calc(100% - #{$varf-sageata}), 50% 100%, 0 calc(100% - #{$varf-sageata}));
+        }
+    }
+
+    // la bifarea checkbox-ului (click pe hamburger) meniul apare
+    #ch-meniu:checked + .meniu {
+        display: flex;
+    }
+}
+
+// [E3-bonus-animatie] 3 cadre cheie: culoare, transformare geometrica si opacitate
+@keyframes aparitie-bara {
+    0% {
+        opacity: 0;
+        transform: scaleX(0);
+        background-color: var(--culoare-highlight);
+    }
+    50% {
+        opacity: 0.6;
+        transform: scaleX(1.3);
+        background-color: var(--culoare-text);
+    }
+    100% {
+        opacity: 1;
+        transform: scaleX(1);
+        background-color: var(--meniu-fundal);
     }
 }

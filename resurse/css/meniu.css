@@ -7,6 +7,7 @@ body {
   --submeniu-hover-fundal: var(--culoare-border);
   --submeniu-hover-text: var(--culoare-fundal);
   --meniu-umbra: var(--culoare-umbra);
+  --submeniu-sageata-fundal: var(--culoare-highlight);
 }
 
 .meniu ul a, .meniu > li > a {
@@ -81,4 +82,92 @@ body {
 }
 .meniu li:hover > ul {
   transform: scale(1);
+}
+
+@media screen and (max-width: 1000px) {
+  .meniu {
+    font-size: 0.9rem;
+  }
+  .meniu > li > a {
+    width: 4rem;
+  }
+  .meniu .text-meniu {
+    display: none;
+  }
+}
+@media screen and (max-width: 700px) {
+  #hamburger {
+    display: block;
+    position: relative;
+    width: 2.5rem;
+    height: 1.9rem;
+    margin-bottom: 0.5rem;
+    cursor: pointer;
+  }
+  #hamburger span {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 0.4rem;
+    border-radius: 0.2rem;
+    background-color: var(--meniu-fundal);
+    animation: aparitie-bara 1s ease both;
+  }
+  #hamburger span:nth-child(1) {
+    top: 0rem;
+    animation-delay: 0ms;
+  }
+  #hamburger span:nth-child(2) {
+    top: 0.75rem;
+    animation-delay: 300ms;
+  }
+  #hamburger span:nth-child(3) {
+    top: 1.5rem;
+    animation-delay: 600ms;
+  }
+  .meniu {
+    display: none;
+    flex-direction: column;
+    font-size: 1rem;
+  }
+  .meniu > li > a {
+    width: 100%;
+    text-align: left;
+  }
+  .meniu .text-meniu {
+    display: inline;
+  }
+  .meniu > li:first-child .text-meniu {
+    display: none;
+  }
+  .meniu ul {
+    padding-bottom: 1rem;
+    background-color: var(--submeniu-sageata-fundal);
+    transform: none;
+    clip-path: polygon(0 0, 100% 0, 100% 0, 50% 0, 0 0);
+    transition: clip-path 0.4s ease;
+  }
+  .meniu li:hover > ul {
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 1rem), 50% 100%, 0 calc(100% - 1rem));
+  }
+  #ch-meniu:checked + .meniu {
+    display: flex;
+  }
+}
+@keyframes aparitie-bara {
+  0% {
+    opacity: 0;
+    transform: scaleX(0);
+    background-color: var(--culoare-highlight);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scaleX(1.3);
+    background-color: var(--culoare-text);
+  }
+  100% {
+    opacity: 1;
+    transform: scaleX(1);
+    background-color: var(--meniu-fundal);
+  }
 }

@@ -442,7 +442,7 @@ math .rezultat {
         min-width: 30rem;
     }
 
-    * {
+    *:not(#hamburger > span) {
         animation: none !important;
     }
 }

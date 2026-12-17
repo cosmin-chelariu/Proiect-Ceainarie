@@ -78,8 +78,13 @@ Scrisa in `documentatie.md` (sectiunile 1-5). Ramane de copiat intr-un Google Do
 
 | Gata | ID | Cerinta | Fisier : linii |
 |:---:|---|---|---|
-| [ ] | variante-meniu 🎤 | meniu in SASS, ::before la hover, submeniu scalat, iconuri Font Awesome, hamburger pe mobil | in lucru · index.html : 48-82 (nav cu ul.meniu), 60/69/72/79 (iconuri fa-house, fa-bag-shopping, fa-images, fa-users), 61-66 (submeniu cu sectiuni din pagina Acasa), 73-76 (submeniu cu pagini: Galerie statica / animata), 51-56 (label hamburger + checkbox), 36-37 (link spre meniu.css) · resurse/scss/meniu.scss : 4-7 (variabile SASS), 10-19 (variabile CSS pentru tema, in body), 22-30 (placeholder %buton-meniu, preluat cu @extend la 52 si 96), 38-111 (imbricare), 59-74 (a. ::before scalat din centru), 78-93 (b. submeniu scalat din coltul stanga-sus), 99-104 (c. hover cu fundal, culoare si text-shadow) · resurse/css/meniu.css (generat cu sass) |
+| [ ] | variante-meniu 🎤 | meniu in SASS, ::before la hover, submeniu scalat, iconuri Font Awesome, hamburger pe mobil | in lucru · index.html : 48-82 (nav cu ul.meniu), 60/69/72/79 (iconuri fa-house, fa-bag-shopping, fa-images, fa-users), 61-66 (submeniu cu sectiuni din pagina Acasa), 73-76 (submeniu cu pagini: Galerie statica / animata), 51-56 (label hamburger + checkbox), 36-37 (link spre meniu.css) · resurse/scss/meniu.scss : 4-7 si 130-133 (variabile SASS), 10-20 (variabile CSS pentru tema, in body), 23-31 (placeholder %buton-meniu, preluat cu @extend la 53 si 97), 39-112 (imbricare), 60-75 (a. ::before scalat din centru), 79-94 (b. submeniu scalat din coltul stanga-sus), 100-105 (c. hover cu fundal, culoare si text-shadow), 115-127 (ecran mediu: font mai mic, doar iconuri), 135-203 (ecran mic: hamburger), 181-183 (prima optiune doar cu icon-casuta), 185-196 (submeniu cu clip-path in forma de sageata), 200-202 (meniul apare la bifarea checkbox-ului) · resurse/css/meniu.css (generat cu sass) |
 | [ ] | css-printare 🎤 | banner sus, media ascunsa, page break, watermark, margini stanga/dreapta | |
+
+**Bonusuri etapa 3 (optionale):**
+- [x] hamburger din 3 span-uri pozitionate absolut (background, width, height) - index.html : 51-55 · resurse/scss/meniu.scss : 137-164
+- [x] animatie de aparitie a barelor cu 3 cadre cheie: culoare, transformare (scaleX), opacitate - resurse/scss/meniu.scss : 153-154, 205-222 · resurse/css/general.css : 445 (animatia hamburgerului e exceptata de la oprirea animatiilor pe ecran mic)
+- [x] fiecare bara porneste cu 300ms mai tarziu, delay generat cu @for in SASS - resurse/scss/meniu.scss : 157-163
 
 ## Etapa 4
 
