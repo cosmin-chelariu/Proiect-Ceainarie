@@ -248,6 +248,17 @@ Forma de filă arată clar că sunt opțiuni ale aceluiași player (principiul p
   și mai închisă (`--culoare-text`), ambele cu tranziție de 0.5s.
 - Capul tabelului are culoarea principală, ca să se distingă clar de date (ierarhie vizuală).
 
+### 7.7 Butonul de întoarcere sus
+
+- Link-ul către începutul paginii (`#link-top`) are poziție fixă în dreapta-jos, deci e mereu la îndemână,
+  oricât de jos ar fi derulată pagina. Este realizat fără imagini, doar din HTML și CSS.
+- E format din două elemente suprapuse: un cerc cu chenar punctat (`dashed`, `--culoare-highlight`) și fundal
+  în gradient închis-deschis-închis (`--culoare-text`, `--culoare-principala`, `--culoare-text`), plus săgeata ↑ (`&#8593;`),
+  centrată peste cerc.
+- Butonul este semi-transparent (`opacity: 0.5`), ca să nu ascundă conținutul, și devine opac la hover.
+- La hover se rotește doar cercul (`transform: rotate(180deg)`, tranziție de 0.5s), săgeata rămâne nemișcată; la
+  ieșirea cursorului cercul revine prin rotire inversă. Tooltip-ul („Inapoi la inceputul paginii”) vine din `title`.
+
 ## 8. Bibliografie
 
 1. Imagine „Plicuri de ceai” (harta de imagini) - Pixabay: https://pixabay.com/photos/tea-teabags-herbs-herbal-1132529/
