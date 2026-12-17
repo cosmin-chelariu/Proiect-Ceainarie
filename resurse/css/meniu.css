@@ -1,0 +1,84 @@
+body {
+  --meniu-fundal: var(--culoare-principala);
+  --meniu-text: var(--culoare-fundal);
+  --meniu-pata: #192E2080;
+  --submeniu-fundal: var(--culoare-fundal);
+  --submeniu-text: var(--culoare-text);
+  --submeniu-hover-fundal: var(--culoare-border);
+  --submeniu-hover-text: var(--culoare-fundal);
+  --meniu-umbra: var(--culoare-umbra);
+}
+
+.meniu ul a, .meniu > li > a {
+  display: block;
+  height: 2.5rem;
+  line-height: 2.5rem;
+  padding: 0 1rem;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: all 0.4s ease;
+}
+
+#hamburger,
+#ch-meniu {
+  display: none;
+}
+
+.meniu {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background-color: var(--meniu-fundal);
+}
+.meniu li {
+  position: relative;
+  list-style: none;
+}
+.meniu > li > a {
+  position: relative;
+  width: 9rem;
+  text-align: center;
+  font-weight: bold;
+  color: var(--meniu-text);
+}
+.meniu > li > a::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--meniu-pata);
+  transform: scale(0);
+  transition: transform 0.4s ease;
+}
+.meniu > li > a:hover::before {
+  transform: scale(1);
+}
+.meniu ul {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 10;
+  min-width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background-color: var(--submeniu-fundal);
+  box-shadow: 0 0.2rem 0.6rem var(--meniu-umbra);
+  transform: scale(0);
+  transform-origin: top left;
+  transition: transform 0.4s ease;
+}
+.meniu ul a {
+  color: var(--submeniu-text);
+}
+.meniu ul a:hover {
+  background-color: var(--submeniu-hover-fundal);
+  color: var(--submeniu-hover-text);
+  text-shadow: 0 0 0.1rem var(--submeniu-text), 0 0 0.2rem var(--submeniu-text);
+}
+.meniu li:hover > ul {
+  transform: scale(1);
+}

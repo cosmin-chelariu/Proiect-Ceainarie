@@ -1,0 +1,111 @@
+// [E3-variante-meniu] stilul meniului, scris in SASS (se compileaza in resurse/css/meniu.css)
+
+// variabile SASS: dimensiuni si durate care se repeta
+$inaltime-buton: 2.5rem;
+$latime-buton: 9rem;
+$spatiu-buton: 1rem;
+$durata-meniu: 0.4s;
+
+// variabile CSS in body: culorile meniului, care depind de tema cromatica
+body {
+    --meniu-fundal: var(--culoare-principala);
+    --meniu-text: var(--culoare-fundal);
+    --meniu-pata: #192E2080;
+    --submeniu-fundal: var(--culoare-fundal);
+    --submeniu-text: var(--culoare-text);
+    --submeniu-hover-fundal: var(--culoare-border);
+    --submeniu-hover-text: var(--culoare-fundal);
+    --meniu-umbra: var(--culoare-umbra);
+}
+
+// stilul comun al tuturor butoanelor din meniu (preluat cu @extend)
+%buton-meniu {
+    display: block;
+    height: $inaltime-buton;
+    line-height: $inaltime-buton;
+    padding: 0 $spatiu-buton;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: all $durata-meniu ease;
+}
+
+// hamburgerul si checkbox-ul apar doar pe ecran mic
+#hamburger,
+#ch-meniu {
+    display: none;
+}
+
+.meniu {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    background-color: var(--meniu-fundal);
+
+    li {
+        position: relative;
+        list-style: none;
+    }
+
+    // optiunile principale
+    > li > a {
+        @extend %buton-meniu;
+        position: relative;
+        width: $latime-buton;
+        text-align: center;
+        font-weight: bold;
+        color: var(--meniu-text);
+
+        // a. dreptunghi semitransparent, centrat, care creste de la 0 pana acopera butonul
+        &::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--meniu-pata);
+            transform: scale(0);
+            transition: transform $durata-meniu ease;
+        }
+
+        &:hover::before {
+            transform: scale(1);
+        }
+    }
+
+    // submeniurile
+    ul {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        z-index: 10;
+        min-width: 100%;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        background-color: var(--submeniu-fundal);
+        box-shadow: 0 0.2rem 0.6rem var(--meniu-umbra);
+
+        // b. submeniul se scaleaza din coltul stanga-sus, pe orizontala si verticala
+        transform: scale(0);
+        transform-origin: top left;
+        transition: transform $durata-meniu ease;
+
+        a {
+            @extend %buton-meniu;
+            color: var(--submeniu-text);
+
+            // c. alt fundal, alta culoare a textului si un contur subtil din umbre
+            &:hover {
+                background-color: var(--submeniu-hover-fundal);
+                color: var(--submeniu-hover-text);
+                text-shadow: 0 0 0.1rem var(--submeniu-text), 0 0 0.2rem var(--submeniu-text);
+            }
+        }
+    }
+
+    li:hover > ul {
+        transform: scale(1);
+    }
+}
