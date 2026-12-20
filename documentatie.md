@@ -398,3 +398,25 @@ Fișierul `resurse/css/efecte.css` conține efectele alese (0.25 puncte) și dou
 16. Cursul de Tehnici Web, Irina Ciocan: „SASS” (imbricare, @extend, @for, compilare cu pachetul sass)
 17. Videoclip „Two people drinking tea” - Yaroslav Shuraev, Pexels: https://www.pexels.com/video/two-people-on-swimwear-drinking-tea-5977443/
 18. Bootstrap 5 - documentatia pentru customizare cu Sass: https://getbootstrap.com/docs/5.3/customize/sass/
+19. Imaginile din galerie (resurse/imagini/galerie), toate de pe Wikimedia Commons:
+    - dimineata-1.jpg: „Black tea.jpg” - patrick george from cochin, india, CC BY 2.0: https://commons.wikimedia.org/wiki/File:Black_tea.jpg
+    - dimineata-2.jpg: „BlackTeaWithLemon.jpg” - Pastorius, CC BY 3.0: https://commons.wikimedia.org/wiki/File:BlackTeaWithLemon.jpg
+    - dimineata-3.jpg: „Classic Tea at the Disneyland Hotel - 28239299271.jpg” - HarshLight, CC BY 2.0: https://commons.wikimedia.org/wiki/File:Classic_Tea_at_the_Disneyland_Hotel_-_28239299271.jpg
+    - dimineata-4.jpg: „In touch with the outside - Flickr - aloshbennett.jpg” - Alosh Bennett from Hyderabad, India, CC BY 2.0: https://commons.wikimedia.org/wiki/File:In_touch_with_the_outside_-_Flickr_-_aloshbennett.jpg
+    - dimineata-5.jpg: „2016-03-24 04-03 Nordsee 255 Juist.jpg” - Allie_Caulfield, CC BY 2.0: https://commons.wikimedia.org/wiki/File:2016-03-24_04-03_Nordsee_255_Juist.jpg
+    - dimineata-6.jpg: „Masala Chai.JPG” - Miansari66, Public domain: https://commons.wikimedia.org/wiki/File:Masala_Chai.JPG
+    - dimineata-7.jpg: „阿里巴巴印度餐廳 - panoramio (36).jpg” - Tianmu peter, CC BY 3.0: https://commons.wikimedia.org/wiki/File:%E9%98%BF%E9%87%8C%E5%B7%B4%E5%B7%B4%E5%8D%B0%E5%BA%A6%E9%A4%90%E5%BB%B3_-_panoramio_(36).jpg
+    - zi-1.jpg: „Boseong - Boseong3032.jpg” - lumoplank, CC0: https://commons.wikimedia.org/wiki/File:Boseong_-_Boseong3032.jpg
+    - zi-2.jpg: „Green plantation (Unsplash).jpg” - McDobbie Hu hjx518756, CC0: https://commons.wikimedia.org/wiki/File:Green_plantation_(Unsplash).jpg
+    - zi-3.jpg: „O'Sulloc Tea Fields, Jeju - Osulloc2565.jpg” - lumoplank, CC0: https://commons.wikimedia.org/wiki/File:O%27Sulloc_Tea_Fields,_Jeju_-_Osulloc2565.jpg
+    - zi-4.jpg: „Clean weeds from tea garden - Flickr - Son Hoa Nguyen.jpg” - Oliver Nguyen from Viet Nam, CC0: https://commons.wikimedia.org/wiki/File:Clean_weeds_from_tea_garden_-_Flickr_-_Son_Hoa_Nguyen.jpg
+    - zi-5.jpg: „Iced Tea.jpg” - Markus Spiske, CC0: https://commons.wikimedia.org/wiki/File:Iced_Tea.jpg
+    - zi-6.jpg: „GlassTeaPot(withYellowRoses).jpg” - Vee-O, CC0: https://commons.wikimedia.org/wiki/File:GlassTeaPot(withYellowRoses).jpg
+    - zi-7.jpg: „Funmatsucha.jpg” - Kaminix, CC0: https://commons.wikimedia.org/wiki/File:Funmatsucha.jpg
+    - noapte-1.jpg: „A glass of hibiscus tea 02.jpg” - claralieu, CC BY 2.0: https://commons.wikimedia.org/wiki/File:A_glass_of_hibiscus_tea_02.jpg
+    - noapte-2.jpg: „El Dorado Kitchen - December 2025 - Sarah Stierch 01.jpg” - Missvain, CC0: https://commons.wikimedia.org/wiki/File:El_Dorado_Kitchen_-_December_2025_-_Sarah_Stierch_01.jpg
+    - noapte-3.jpg: „Peppermint tea 2.jpg” - congerdesign, CC0: https://commons.wikimedia.org/wiki/File:Peppermint_tea_2.jpg
+    - noapte-4.jpg: „Peppermint tea Cafe Drechsler.jpg” - https://www.flickr.com/photos/heidarewitsch/, CC BY 2.0: https://commons.wikimedia.org/wiki/File:Peppermint_tea_Cafe_Drechsler.jpg
+    - noapte-5.jpg: „Leh Old Town 25 (Friar's Balsam Flickr).jpg” - Christopher John  SSF from Stroud, NSW, Australia, CC BY 2.0: https://commons.wikimedia.org/wiki/File:Leh_Old_Town_25_(Friar%27s_Balsam_Flickr).jpg
+    - noapte-6.jpg: „Green tea, Pu'er tea, Tea from China, Rostov-on-Don, Russia.jpg” - Vyacheslav Argenberg, CC BY 4.0: https://commons.wikimedia.org/wiki/File:Green_tea,_Pu%27er_tea,_Tea_from_China,_Rostov-on-Don,_Russia.jpg
+    - noapte-7.jpg: „Blackened tea leaves (Unsplash).jpg” - Oleg Guijinsky og, CC0: https://commons.wikimedia.org/wiki/File:Blackened_tea_leaves_(Unsplash).jpg
