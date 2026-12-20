@@ -76,3 +76,53 @@ hr::after {
         column-count: 1;
     }
 }
+
+/* [E5-efect-css-duotone] imagine ca background, cu doua straturi de culoare (c1 inchisa, c2 deschisa) ascunse in stanga si in dreapta */
+.duotone {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    max-width: 40rem;
+    aspect-ratio: 3 / 2;
+    margin: 1rem auto 0;
+    border-radius: var(--raza);
+    background-image: url("/resurse/imagini/galerie/zi-1.jpg");
+    background-size: cover;
+    background-position: center;
+    /* la hover, imaginea devine alb-negru: fundalul gri ii da saturatia 0 prin luminosity */
+    background-color: transparent;
+    background-blend-mode: luminosity;
+    transition: background-color 0.8s ease-in-out;
+}
+
+.duotone:hover {
+    background-color: gray;
+}
+
+.duotone::before,
+.duotone::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transition: transform 0.8s ease-in-out;
+}
+
+/* c1, culoarea inchisa: cu lighten, nicio zona a imaginii nu ramane mai inchisa decat ea */
+.duotone::before {
+    background-color: var(--culoare-text);
+    mix-blend-mode: lighten;
+    transform: translateX(-100%);
+}
+
+/* c2, culoarea deschisa: cu darken, nicio zona a imaginii nu ramane mai deschisa decat ea */
+.duotone::after {
+    background-color: var(--culoare-highlight);
+    mix-blend-mode: darken;
+    transform: translateX(100%);
+}
+
+/* la hover, straturile vin din parti si se suprapun peste imagine: imaginea devine duotone */
+.duotone:hover::before,
+.duotone:hover::after {
+    transform: translateX(0);
+}

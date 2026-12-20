@@ -378,6 +378,19 @@ Fișierul `resurse/css/efecte.css` conține efectele alese (0.25 puncte) și dou
 - **bonus:** textul selectat are fundalul și culoarea din schema cromatică (`::selection`), iar istoricul din
   „Despre noi” e scris pe două coloane, cu o linie despărțitoare, pe ecran mare (`column-count`).
 
+### 7.17.1 Duotone (bonus)
+
+- **Unde:** pe pagina „Despre noi” apare o poză cu plantația Boseong. Este un `div` cu poza ca fundal (`background-image`).
+- **Cum arată:** inițial, poza apare normală. Când treci cu cursorul peste ea, devine **duotone**, adică desenată doar în două culori din schema cromatică:
+  - zonele închise iau verdele închis (c1, `--culoare-text`);
+  - zonele luminoase iau verdele-gălbui (c2, `--culoare-highlight`).
+- **Cum funcționează:**
+  - **Cele două culori** sunt pseudoelementele `::before` și `::after`. La început stau ascunse, unul în stânga (`translateX(-100%)`) și unul în dreapta (`translateX(100%)`). La hover, alunecă peste poză (`translateX(0)`).
+  - **Culoarea închisă** e amestecată cu `mix-blend-mode: lighten`: nicio parte a pozei nu rămâne mai închisă decât ea.
+  - **Culoarea deschisă** e amestecată cu `mix-blend-mode: darken`: nicio parte nu rămâne mai deschisă decât ea.
+  - **Alb-negru înainte de colorare:** tot la hover, poza devine treptat alb-negru, cu `background-blend-mode: luminosity` peste un fundal gri. Astfel, culorile originale (de exemplu florile roșii) nu se mai văd prin efect.
+- **Când iei cursorul de pe poză**, straturile se retrag și poza revine la normal.
+
 ### 7.18 Galeria statică
 
 - **Datele** sunt în `resurse/json/galerie.json`: folderul pozelor (`cale_galerie`) și, pentru fiecare poză, numele, descrierea, momentul zilei (`dimineata`, `zi` sau `noapte`), textul alternativ și datele de atribuire (autor, licență, sursă).
