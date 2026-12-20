@@ -1,0 +1,89 @@
+/* [E3-css-printare] stilul pentru printare */
+
+/* 7. paginile din stanga: margine mare in stanga; paginile din dreapta: margine mare in dreapta */
+@page :left {
+    margin-left: 2.5cm;
+    margin-right: 0.5cm;
+}
+
+@page :right {
+    margin-left: 0.5cm;
+    margin-right: 2.5cm;
+}
+
+@media print {
+
+    /* 1. bannerul: sus pe prima pagina, centrat, pe 80% din latime, cu chenar negru punctat */
+    #banner {
+        position: absolute;
+        top: 0;
+        left: 10%;
+        width: 80%;
+        padding: 0.5rem;
+        border: 0.15rem dotted black;
+        text-align: center;
+    }
+
+    /* 2. elementele media, descrierile lor si linkul catre inceputul paginii sunt ascunse */
+    img, picture, figure, video, iframe, object,
+    #container-harta, #container-iframe, .descriere-media, #link-top {
+        display: none;
+    }
+
+    /* 3. gridul este afisat ca block, ca zonele sa nu fie taiate intre pagini */
+    main {
+        display: block;
+    }
+
+    #container-tabel {
+        overflow: visible;
+    }
+
+    /* 4. linkurile apar ca text normal */
+    body a {
+        color: inherit;
+        text-decoration: none;
+    }
+
+    /* 5. meniul ascuns; titlul singur pe prima pagina, centrat, subliniat, de 2.5 ori fontul html */
+    nav {
+        display: none;
+    }
+
+    header {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 95vh;
+        border: none;
+        box-shadow: none;
+        background: none;
+        break-after: page;
+    }
+
+    header h1 {
+        font-size: 2.5rem;
+        text-decoration: underline;
+    }
+
+    /* page break inainte de footer */
+    footer {
+        break-before: page;
+    }
+
+    /* 6. watermark cu numele, pe fiecare pagina */
+    body::after {
+        content: "Cosmin Chelariu";
+        position: fixed;
+        right: 0;
+        bottom: 0;
+        width: 100px;
+        height: 2cm;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        border: 4px double black;
+        opacity: 0.65;
+    }
+}

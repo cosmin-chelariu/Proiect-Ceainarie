@@ -285,6 +285,33 @@ să se citească ușor:
   mărimea textului și un raport (`--raport-titluri: 1.25`), bordura groasă e dublul celei subțiri, colțurile
   tabelului și ale taburilor sunt multipli ai `--raza`, iar toate tranzițiile folosesc `--durata-tranzitie`.
 
+### 7.10 Meniul (SASS)
+
+- Meniul este un `nav` cu o listă `ul.meniu`. Fiecare opțiune principală are un icon Font Awesome (casă, sacoșă,
+  imagini, persoane). Opțiunea „Acasa” are submeniul cu secțiunile primei pagini, iar „Galerie” grupează paginile
+  „Galerie statica” și „Galerie animata”.
+- Stilul este scris în `resurse/scss/meniu.scss` și compilat cu pachetul `sass` în `resurse/css/meniu.css`.
+  Folosește imbricare, un placeholder (`%buton-meniu`) preluat cu `@extend`, variabile SASS pentru dimensiuni și
+  durate, variabile CSS în `body` pentru culorile care depind de tema cromatică și `@for` pentru barele hamburgerului.
+- **Ecran mare:** la hover, un dreptunghi semitransparent (`::before`) crește din centrul butonului; submeniul se
+  deschide scalându-se din colțul stânga-sus; opțiunile din submeniu își schimbă fundalul și culoarea textului și
+  primesc un contur subtil din umbre (`text-shadow`).
+- **Ecran mediu:** textul e mai mic, iar la opțiunile principale rămân doar iconurile (cu tooltip din `title`).
+- **Ecran mic:** meniul se ascunde într-un hamburger din 3 bare (`span`-uri poziționate absolut) și se deschide
+  fără JavaScript, printr-un checkbox ascuns legat de `label`. Prima opțiune rămâne doar cu icon-căsuța, iar
+  submeniul apare cu `clip-path` în formă de săgeată. Barele apar cu o animație în 3 cadre cheie (culoare,
+  scalare, opacitate), fiecare cu 300ms mai târziu decât precedenta.
+
+### 7.11 Stilul pentru printare
+
+Fișierul `resurse/css/printare.css` (în `@media print`) pregătește pagina pentru hârtie:
+- prima pagină conține doar titlul site-ului, centrat, subliniat și mărit, iar sus bannerul „Acesta este un
+  proiect scolar!” într-un chenar punctat; după titlu și înainte de footer există page break;
+- meniul, imaginile, videoclipurile, iframe-urile, PDF-ul, harta și textele care le descriu sunt ascunse, iar
+  linkurile apar ca text normal; gridul devine block;
+- pe fiecare pagină apare un watermark cu numele autorului (`position: fixed`, chenar dublu, opacitate 0.65);
+- paginile din stânga au margine mare în stânga, iar cele din dreapta margine mare în dreapta (`@page :left / :right`).
+
 ## 8. Bibliografie
 
 1. Imagine „Plicuri de ceai” (harta de imagini) - Pixabay: https://pixabay.com/photos/tea-teabags-herbs-herbal-1132529/
@@ -302,3 +329,4 @@ să se citească ușor:
 13. Font Awesome (iconurile fa-leaf și fa-mug-hot): https://fontawesome.com/icons
 14. Imagine „Bowl of amber liquid in foliage” (fotografia din figure, cu variantele mic/mediu/mare) - Unsplash: https://unsplash.com/photos/bowl-of-amber-liquid-in-foliage-Qaor6nxikUM
 15. Eric Meyer, „CSS Reset” (modelul pentru reset.css): https://meyerweb.com/eric/tools/css/reset/
+16. Cursul de Tehnici Web, Irina Ciocan: „SASS” (imbricare, @extend, @for, compilare cu pachetul sass)
