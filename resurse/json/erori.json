@@ -1,0 +1,31 @@
+{
+    "cale_baza": "/resurse/imagini/erori",
+    "eroare_default": {
+        "titlu": "Eroare",
+        "text": "A aparut o problema neprevazuta. Va rugam sa incercati din nou mai tarziu.",
+        "imagine": "eroare.svg"
+    },
+    "info_erori": [
+        {
+            "identificator": 404,
+            "status": true,
+            "titlu": "404 - Pagina nu a fost gasita",
+            "text": "Ceaiul cautat s-a terminat de pe raft: pagina ceruta nu exista. Va invitam inapoi la prima pagina.",
+            "imagine": "404.svg"
+        },
+        {
+            "identificator": 403,
+            "status": true,
+            "titlu": "403 - Acces interzis",
+            "text": "Aceasta camara a ceainariei este doar pentru personal. Nu aveti voie sa vedeti continutul folderului.",
+            "imagine": "403.svg"
+        },
+        {
+            "identificator": 400,
+            "status": true,
+            "titlu": "400 - Cerere gresita",
+            "text": "Reteta cererii nu este corecta: fisierele sursa ale paginilor nu pot fi cerute direct.",
+            "imagine": "400.svg"
+        }
+    ]
+}

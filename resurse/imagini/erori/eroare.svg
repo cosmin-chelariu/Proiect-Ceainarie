@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <!-- eroare generica: ceainic cu semnul exclamarii -->
+  <circle cx="100" cy="100" r="96" fill="#F1F5E5" stroke="#BECF77" stroke-width="6"/>
+  <ellipse cx="100" cy="162" rx="60" ry="9" fill="#BECF77"/>
+  <ellipse cx="100" cy="118" rx="48" ry="40" fill="#4E7D32"/>
+  <path d="M60 110 L30 82" stroke="#4E7D32" stroke-width="10" stroke-linecap="round"/>
+  <path d="M146 100 a20 22 0 0 1 0 40" fill="none" stroke="#4E7D32" stroke-width="8"/>
+  <rect x="72" y="74" width="56" height="8" rx="4" fill="#317252"/>
+  <circle cx="100" cy="68" r="7" fill="#317252"/>
+  <rect x="95" y="96" width="10" height="30" rx="4" fill="#F1F5E5"/>
+  <circle cx="100" cy="138" r="6" fill="#F1F5E5"/>
+</svg>

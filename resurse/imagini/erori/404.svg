@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <!-- 404: ceasca goala si semn de intrebare -->
+  <circle cx="100" cy="100" r="96" fill="#F1F5E5" stroke="#BECF77" stroke-width="6"/>
+  <ellipse cx="95" cy="160" rx="62" ry="10" fill="#BECF77"/>
+  <path d="M45 95 H145 V120 A50 38 0 0 1 45 120 Z" fill="#4E7D32"/>
+  <ellipse cx="95" cy="95" rx="50" ry="9" fill="#317252"/>
+  <path d="M145 104 h10 a14 14 0 0 1 0 28 h-14" fill="none" stroke="#4E7D32" stroke-width="7"/>
+  <text x="95" y="76" font-family="Georgia, serif" font-size="58" font-weight="bold" fill="#192E20" text-anchor="middle">?</text>
+</svg>

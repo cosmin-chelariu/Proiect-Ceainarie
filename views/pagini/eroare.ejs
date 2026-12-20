@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ro">
+
+<head>
+    <%- include("../fragmente/head"); %>
+
+    <meta name="keywords" content="ceainarie, eroare">
+    <meta name="description" content="Ceainaria Frunza Verde - pagina de eroare.">
+    <!-- [E4-node] stilul paginii de eroare -->
+    <link rel="stylesheet" href="/resurse/css/eroare.css">
+
+    <title>
+        Ceainaria Frunza Verde - <%= locals.titlu %>
+    </title>
+</head>
+
+<body>
+
+    <%- include("../fragmente/header"); %>
+
+    <main>
+        <!-- [E4-node] datele erorii vin din locals -->
+        <div id="eroare">
+            <img src="<%= locals.imagine %>" alt="Imagine pentru eroare">
+            <section>
+                <h2><%= locals.titlu %></h2>
+                <p><%= locals.text %></p>
+                <p><a href="/">Inapoi la prima pagina</a></p>
+            </section>
+        </div>
+    </main>
+
+    <%- include("../fragmente/footer"); %>
+</body>
+
+</html>

@@ -312,6 +312,21 @@ Fișierul `resurse/css/printare.css` (în `@media print`) pregătește pagina pe
 - pe fiecare pagină apare un watermark cu numele autorului (`position: fixed`, chenar dublu, opacitate 0.65);
 - paginile din stânga au margine mare în stânga, iar cele din dreapta margine mare în dreapta (`@page :left / :right`).
 
+### 7.12 Serverul (Node.js, Express, EJS)
+
+- Site-ul rulează pe un server Node.js cu Express (`index.js`, portul 8080) și se pornește cu `node index.js`.
+  Paginile sunt șabloane EJS în `views/pagini`. Părțile comune (head-ul comun, header-ul cu meniul, footer-ul)
+  sunt în `views/fragmente` și sunt incluse cu `include()`.
+- Folderul `resurse` este static, iar toate căile spre resurse încep cu `/resurse/`. Prima pagină răspunde pe
+  `/`, `/index` și `/home`. Orice altă cale `/pagina` afișează `views/pagini/pagina.ejs`, dacă există.
+- `__dirname` (folderul în care se află `index.js`) și `process.cwd()` (folderul din care a fost pornită comanda
+  `node`) nu sunt mereu egale. Coincid doar când serverul e pornit din folderul proiectului, deci căile spre
+  fișierele proiectului se construiesc cu `__dirname` și `path.join()`.
+- Erorile sunt descrise în `resurse/json/erori.json` și afișate cu același șablon (`eroare.ejs`):
+  404 pentru o pagină inexistentă, 403 pentru un folder din `/resurse`, 400 pentru un fișier `.ejs` cerut direct
+  și o pagină generică pentru orice altă eroare. Imaginile erorilor sunt desene SVG făcute pentru proiect,
+  în culorile schemei cromatice.
+
 ## 8. Bibliografie
 
 1. Imagine „Plicuri de ceai” (harta de imagini) - Pixabay: https://pixabay.com/photos/tea-teabags-herbs-herbal-1132529/
