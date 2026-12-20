@@ -1,89 +1,20 @@
 <!DOCTYPE html>
 <html lang="ro">
-    
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="author" content="Cosmin Chelariu">
+    <%- include("../fragmente/head"); %>
+
     <meta name="keywords" content="ceainarie, ceai verde, ceai negru, ceai de plante, magazin online de ceai">
     <meta name="description" content="Ceainaria Frunza Verde - magazin online de ceaiuri vrac si infuzii, cu degustari si ateliere de preparare.">
 
     <title>
         Ceainaria Frunza Verde - ceaiuri vrac si infuzii
     </title>
-
-    <!-- [E1-favicon] -->
-    <link rel="icon" type="image/png" href="/resurse/ico/favicon-96x96.png" sizes="96x96">
-    <link rel="icon" type="image/svg+xml" href="/resurse/ico/favicon.svg">
-    <link rel="shortcut icon" href="/resurse/ico/favicon.ico">
-    <link rel="apple-touch-icon" sizes="180x180" href="/resurse/ico/apple-touch-icon.png">
-    <meta name="apple-mobile-web-app-title" content="Ceainaria Frunza Verde">
-    <link rel="manifest" href="/resurse/ico/site.webmanifest">
-    <meta name="msapplication-TileColor" content="#e8f5e9">
-
-    <!-- [E2-iconuri-font] font extern din Google Fonts -->
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@600&amp;family=Nunito:wght@400;700&amp;display=swap">
-
-    <!-- [E2-iconuri-font] biblioteca de iconuri Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-
-    <!-- [E2-bonus-reset] resetarea stilurilor implicite, inainte de fisierul de stil -->
-    <link rel="stylesheet" href="/resurse/css/reset.css">
-
-    <!-- [E2-css] fisierul de stil -->
-    <link rel="stylesheet" href="/resurse/css/general.css">
-
-    <!-- [E3-variante-meniu] stilul meniului, compilat din resurse/scss/meniu.scss -->
-    <link rel="stylesheet" href="/resurse/css/meniu.css">
-
-    <!-- [E3-css-printare] stilul pentru printare -->
-    <link rel="stylesheet" href="/resurse/css/printare.css">
-
 </head>
 
 <body>
 
-    <!-- [E1-header-main-footer] -->
-    <header id="sus">
-        <!-- [E2-iconuri-font] icon static -->
-        <h1><span class="fas fa-leaf" aria-hidden="true"></span> Ceainaria Frunza Verde</h1>
-
-        <!-- [E1-nav] [E3-variante-meniu] -->
-        <nav>
-            <!-- [E3-bonus-hamburger] iconul hamburger din 3 bare, vizibil doar pe ecran mic -->
-            <label id="hamburger" for="ch-meniu" title="Deschide meniul">
-                <span></span>
-                <span></span>
-                <span></span>
-            </label>
-            <input id="ch-meniu" type="checkbox">
-
-            <ul class="meniu">
-                <li>
-                    <a href="/" title="Acasa"><span class="fas fa-house" aria-hidden="true"></span> <span class="text-meniu">Acasa</span></a>
-                    <ul>
-                        <li><a href="#despre-ceai">Despre ceai</a></li>
-                        <li><a href="#evenimente">Evenimente</a></li>
-                        <li><a href="#infuzare">Ghid de infuzare</a></li>
-                        <li><a href="#intrebari">Intrebari frecvente</a></li>
-                    </ul>
-                </li>
-                <li>
-                    <a href="/produse" title="Produse"><span class="fas fa-bag-shopping" aria-hidden="true"></span> <span class="text-meniu">Produse</span></a>
-                </li>
-                <li>
-                    <a href="/galerie" title="Galerie"><span class="fas fa-images" aria-hidden="true"></span> <span class="text-meniu">Galerie</span></a>
-                    <ul>
-                        <li><a href="/galerie-statica">Galerie statica</a></li>
-                        <li><a href="/galerie-animata">Galerie animata</a></li>
-                    </ul>
-                </li>
-                <li>
-                    <a href="/despre" title="Despre noi"><span class="fas fa-users" aria-hidden="true"></span> <span class="text-meniu">Despre noi</span></a>
-                </li>
-            </ul>
-        </nav>
-    </header>
+    <%- include("../fragmente/header"); %>
 
     <main>
 
@@ -399,36 +330,7 @@
 
     </main>
 
-    <footer>
-        <!-- [E1-address] -->
-        <address>
-            Telefon: <a href="tel:+40753681388">0753 681 388</a><br>
-            E-mail: <a href="mailto:cosmin.chelariu@s.unibuc.ro">cosmin.chelariu@s.unibuc.ro</a><br>
-            Adresa:
-            <a href="https://www.google.com/maps/search/?api=1&amp;query=Facultatea+de+Matematica+si+Informatica+Bucuresti" target="_blank">
-                Strada Ceaiului nr. 7<br>
-                Sector 1, Bucuresti
-            </a><br>
-            <a href="https://wa.me/40753681388" target="_blank">Scrieti-ne pe WhatsApp</a>
-        </address>
-
-        <!-- [E1-bonus] harta Google Maps -->
-        <iframe src="https://www.google.com/maps?q=Facultatea+de+Matematica+si+Informatica+Bucuresti&amp;output=embed"
-                width="400" height="300"
-                title="Harta - Facultatea de Matematica si Informatica"></iframe>
-
-        <!-- [E3-css-printare] bannerul, afisat la printare sus pe prima pagina -->
-        <p id="banner">Acesta este un proiect scolar!</p>
-
-        <!-- [E1-copyright] -->
-        <p><small>Copyright &copy; <time datetime="2026-12-16">16 decembrie 2026</time> Ceainaria Frunza Verde</small></p>
-
-        <!-- [E1-linkuri] 3 link catre inceputul paginii [E2-link-top] -->
-        <a id="link-top" href="#sus" title="Inapoi la inceputul paginii">
-            <span id="cerc-top"></span>
-            <span id="sageata-top">&#8593;</span>
-        </a>
-    </footer>
+    <%- include("../fragmente/footer"); %>
 </body>
 
 </html>
