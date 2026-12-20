@@ -1,0 +1,50 @@
+/* [E4-stilizare-linkuri] stilul linkurilor */
+
+/* culorile folosite, din schema cromatica */
+body {
+    --culoare-link-vizitat: var(--culoare-text);
+    --culoare-simbol-extern: var(--culoare-principala);
+    --culoare-simbol-extern-hover: var(--culoare-text);
+    --culoare-pata: var(--culoare-highlight);
+}
+
+/* 1. linkurile vizitate din continutul paginii */
+main a:visited {
+    color: var(--culoare-link-vizitat);
+}
+
+/* 2. linkurile externe: simbolul ⮳ in fata, cu 50% mai mare decat textul linkului
+   (fara taburile video: ele deschid videoclipul in iframe-ul din pagina, nu pe alt site) */
+a[href^="http"]:not(#taburi-iframe a)::before {
+    content: "\2BB3"; /* codul simbolului ⮳ */
+    font-size: 1.5em;
+    color: var(--culoare-simbol-extern);
+    transition: color var(--durata-tranzitie);
+}
+
+/* 3. la hover pe un link extern, simbolul isi schimba culoarea */
+a[href^="http"]:not(#taburi-iframe a):hover::before {
+    color: var(--culoare-simbol-extern-hover);
+}
+
+/* 4. linkurile din main (fara taburile video, care au stilul lor):
+   pata de culoare = gradient radial, centrat, de dimensiune 0 */
+main a:not(#taburi-iframe a) {
+    background-image: radial-gradient(var(--culoare-pata) 0%, var(--culoare-pata) 40%,
+                                      transparent 80%, transparent 100%);
+    background-position: center;
+    background-size: 0 0;
+    background-repeat: no-repeat;
+    border: var(--grosime-border) solid transparent;
+    transition: background-size var(--durata-tranzitie);
+}
+
+/* la hover, pata creste pana la 100% din link */
+main a:not(#taburi-iframe a):hover {
+    background-size: 100% 100%;
+}
+
+/* 5. la click, apare un border in jurul linkului */
+main a:not(#taburi-iframe a):active {
+    border-color: var(--culoare-text);
+}

@@ -331,6 +331,15 @@ Fișierul `resurse/css/printare.css` (în `@media print`) pregătește pagina pe
 - În zona 7 a primei pagini apare IP-ul vizitatorului (`req.ip`), pus în `res.locals` de un middleware.
   Local, IP-ul este `::1` (localhost în IPv6).
 
+### 7.13 Stilizarea linkurilor
+
+Fișierul `resurse/css/linkuri.css`, inclus în head-ul comun, stilizează linkurile:
+- linkurile vizitate din conținut au culoarea textului (variabila `--culoare-link-vizitat`);
+- linkurile externe au în față simbolul ⮳, cu 50% mai mare decât textul, care își schimbă culoarea la hover.
+  Taburile video nu îl primesc, pentru că deschid videoclipul în iframe-ul din pagină, nu pe alt site;
+- la hover pe un link din conținut, o pată verde-deschis (gradient radial) crește din centru, iar la click
+  apare un chenar în jurul linkului.
+
 ## 8. Bibliografie
 
 1. Imagine „Plicuri de ceai” (harta de imagini) - Pixabay: https://pixabay.com/photos/tea-teabags-herbs-herbal-1132529/
