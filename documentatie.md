@@ -340,6 +340,14 @@ Fișierul `resurse/css/linkuri.css`, inclus în head-ul comun, stilizează linku
 - la hover pe un link din conținut, o pată verde-deschis (gradient radial) crește din centru, iar la click
   apare un chenar în jurul linkului.
 
+### 7.14 Videoclipul cu subtitrări
+
+În zona „Despre ceai” se află un videoclip de 30 de secunde (sursa: Pexels), cu imagine poster, controale
+afișate, metainformații preîncărcate (`preload="metadata"`) și două surse: același clip în format webm și mp4.
+Are subtitrări în română (implicit) și engleză, câte 4 mesaje, afișate sus, centrat, cu fundal alb și text
+închis. Lățimea videoclipului e în procente, între 12rem și 31rem. Varianta webm și poster-ul au fost
+create din clipul original.
+
 ## 8. Bibliografie
 
 1. Imagine „Plicuri de ceai” (harta de imagini) - Pixabay: https://pixabay.com/photos/tea-teabags-herbs-herbal-1132529/
@@ -358,3 +366,4 @@ Fișierul `resurse/css/linkuri.css`, inclus în head-ul comun, stilizează linku
 14. Imagine „Bowl of amber liquid in foliage” (fotografia din figure, cu variantele mic/mediu/mare) - Unsplash: https://unsplash.com/photos/bowl-of-amber-liquid-in-foliage-Qaor6nxikUM
 15. Eric Meyer, „CSS Reset” (modelul pentru reset.css): https://meyerweb.com/eric/tools/css/reset/
 16. Cursul de Tehnici Web, Irina Ciocan: „SASS” (imbricare, @extend, @for, compilare cu pachetul sass)
+17. Videoclip „Two people drinking tea” - Yaroslav Shuraev, Pexels: https://www.pexels.com/video/two-people-on-swimwear-drinking-tea-5977443/

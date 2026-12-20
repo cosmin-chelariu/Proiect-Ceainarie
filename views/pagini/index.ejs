@@ -50,6 +50,18 @@
             <!-- [E1-linkuri] 5 download cu alt nume -->
             <p class="descriere-media"><a href="/resurse/imagini/ceai-mare.jpg" download="ceasca-ceai-frunza-verde.jpg">Descarcati fotografia cu ceasca de ceai</a></p>
 
+            <!-- [E4-video-vtt] videoclip cu poster, 2 surse si 2 subtitrari -->
+            <p class="descriere-media">Momentul ceaiului, cu subtitrari in romana si engleza:</p>
+            <video controls preload="metadata" poster="/resurse/video/poster-ceai.jpg"
+                   width="960" height="506">
+                <source src="/resurse/video/ceai.webm" type="video/webm">
+                <source src="/resurse/video/ceai.mp4" type="video/mp4">
+                <track src="/resurse/video/ceai-ro.vtt" kind="subtitles" srclang="ro" label="Romana" default>
+                <track src="/resurse/video/ceai-en.vtt" kind="subtitles" srclang="en" label="English">
+                <p>Browserul nu poate reda videoclipul.
+                <a href="/resurse/video/ceai.mp4">Descarcati videoclipul</a>.</p>
+            </video>
+
             <section id="tipuri-ceai">
                 <h3>Tipuri de ceai</h3>
                 <!-- [E1-grupare] dl -->

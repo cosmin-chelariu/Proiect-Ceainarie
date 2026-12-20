@@ -58,7 +58,7 @@ h1 { font-size: var(--font-h1); }
 h2 { font-size: var(--font-h2); }
 h3 { font-size: var(--font-h3); }
 
-p, ul, dl, blockquote, figure, details, address, math, object, iframe,
+p, ul, dl, blockquote, figure, details, address, math, object, iframe, video,
 #container-harta, #container-iframe, #container-tabel {
     margin-bottom: var(--spatiu-text);
 }
@@ -204,6 +204,21 @@ iframe {
     max-width: var(--latime-max-video);
     height: auto;
     aspect-ratio: 16 / 9;
+}
+
+/* [E4-video-vtt] videoclipul: latime in procente, cu minim si maxim */
+video {
+    display: block;
+    width: 100%;
+    min-width: var(--latime-min-media);
+    max-width: var(--latime-max-video);
+    height: auto;
+}
+
+/* subtitrarile: fundal alb, text inchis din schema cromatica */
+::cue {
+    background-color: white;
+    color: var(--culoare-text);
 }
 
 /* [E1-bonus] harta de imagini: coordonatele area sunt in pixeli pentru 800x530,
