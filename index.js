@@ -2,15 +2,19 @@
 const express = require("express");
 const path = require("path");
 const fs = require("fs");
+const sass = require("sass");
 
 const app = express();
 
 // paginile se genereaza din fisiere .ejs aflate in folderul views
 app.set("view engine", "ejs");
 
-// obiectul global, cu datele incarcate in memorie
+// obiectul global, cu datele incarcate in memorie si caile folderelor folosite des
 obGlobal = {
-    obErori: null
+    obErori: null,
+    folderScss: path.join(__dirname, "resurse/scss"),
+    folderCss: path.join(__dirname, "resurse/css"),
+    folderBackup: path.join(__dirname, "backup")
 };
 
 console.log("Folderul fisierului index.js (__dirname):", __dirname);
@@ -18,13 +22,69 @@ console.log("Calea fisierului index.js (__filename):", __filename);
 console.log("Folderul de lucru (process.cwd()):", process.cwd());
 
 // folderele pe care le genereaza aplicatia; daca nu exista, sunt create
-const vect_foldere = ["temp"];
+const vect_foldere = ["temp", "backup"];
 for (let folder of vect_foldere) {
     let caleFolder = path.join(__dirname, folder);
     if (!fs.existsSync(caleFolder)) {
         fs.mkdirSync(caleFolder);
     }
 }
+
+// [E5-compilare-scss] compileaza un fisier scss in css; caile relative se iau fata de folderScss / folderCss
+function compileazaScss(caleScss, caleCss) {
+    if (!caleCss) {
+        // fara nume pentru css: acelasi nume ca scss-ul ("meniu.scss" -> "meniu.css")
+        caleCss = path.basename(caleScss, ".scss") + ".css";
+    }
+    if (!path.isAbsolute(caleScss)) {
+        caleScss = path.join(obGlobal.folderScss, caleScss);
+    }
+    if (!path.isAbsolute(caleCss)) {
+        caleCss = path.join(obGlobal.folderCss, caleCss);
+    }
+
+    // backup: css-ul vechi se copiaza in backup/resurse/css, cu data in nume (meniu_1681124489791.css)
+    let caleBackup = path.join(obGlobal.folderBackup, "resurse/css");
+    if (!fs.existsSync(caleBackup)) {
+        fs.mkdirSync(caleBackup, { recursive: true });
+    }
+    if (fs.existsSync(caleCss)) {
+        let numeBackup = path.basename(caleCss, ".css") + "_" + Date.now() + ".css";
+        try {
+            fs.copyFileSync(caleCss, path.join(caleBackup, numeBackup));
+        }
+        catch (eroare) {
+            console.error("Eroare la copierea in backup a fisierului", caleCss, eroare.message);
+        }
+    }
+
+    // compilarea; o greseala in scss nu opreste serverul
+    try {
+        let rezultat = sass.compile(caleScss);
+        fs.writeFileSync(caleCss, rezultat.css);
+    }
+    catch (eroare) {
+        console.error("Eroare la compilarea fisierului", caleScss, eroare.message);
+    }
+}
+
+// la pornirea serverului: toate fisierele scss se compileaza
+let vFisiereScss = fs.readdirSync(obGlobal.folderScss);
+for (let numeFis of vFisiereScss) {
+    if (path.extname(numeFis) == ".scss" && !numeFis.startsWith("_")) {
+        compileazaScss(numeFis);
+    }
+}
+
+// pe parcurs: la modificarea sau crearea unui scss, acesta se recompileaza
+fs.watch(obGlobal.folderScss, function (eveniment, numeFis) {
+    if (numeFis && path.extname(numeFis) == ".scss" && !numeFis.startsWith("_")) {
+        let caleCompleta = path.join(obGlobal.folderScss, numeFis);
+        if (fs.existsSync(caleCompleta)) {
+            compileazaScss(caleCompleta);
+        }
+    }
+});
 
 // citeste erori.json si pune datele in obGlobal.obErori, cu calea completa a fiecarei imagini
 // (path.posix.join lipeste caile cu "/", ca la URL-uri, si pe Windows)

@@ -348,6 +348,13 @@ Are subtitrări în română (implicit) și engleză, câte 4 mesaje, afișate s
 închis. Lățimea videoclipului e în procente, între 12rem și 31rem. Varianta webm și poster-ul au fost
 create din clipul original.
 
+### 7.15 Compilarea automată SCSS
+
+Serverul compilează singur fișierele `.scss` din `resurse/scss` în `resurse/css`, cu pachetul `sass`:
+toate la pornire, apoi fiecare fișier imediat ce e salvat (`fs.watch`). Înainte de suprascriere, CSS-ul vechi
+e copiat în `backup/resurse/css`, cu data în nume (de exemplu `meniu_1681124489791.css`), deci se păstrează
+toate versiunile. O greșeală într-un fișier SCSS e afișată în terminal și nu oprește serverul.
+
 ## 8. Bibliografie
 
 1. Imagine „Plicuri de ceai” (harta de imagini) - Pixabay: https://pixabay.com/photos/tea-teabags-herbs-herbal-1132529/
