@@ -119,6 +119,19 @@ summary {
     cursor: pointer;
 }
 
+/* [E5-bootstrap] corectare Bootstrap: elementele schimbate de Bootstrap revin la aspectul initial */
+caption {
+    color: inherit;
+    text-align: center;
+}
+
+sub {
+    position: static;
+    vertical-align: sub;
+    font-size: smaller;
+    line-height: inherit;
+}
+
 h1, h2, h3 {
     color: var(--culoare-principala);
 }

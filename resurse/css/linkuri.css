@@ -27,9 +27,9 @@ a[href^="http"]:not(#taburi-iframe a):hover::before {
     color: var(--culoare-simbol-extern-hover);
 }
 
-/* 4. linkurile din main (fara taburile video, care au stilul lor):
+/* 4. linkurile din main (fara taburile video si butoanele Bootstrap, care au stilul lor):
    pata de culoare = gradient radial, centrat, de dimensiune 0 */
-main a:not(#taburi-iframe a) {
+main a:not(#taburi-iframe a, .btn) {
     background-image: radial-gradient(var(--culoare-pata) 0%, var(--culoare-pata) 40%,
                                       transparent 80%, transparent 100%);
     background-position: center;
@@ -40,11 +40,11 @@ main a:not(#taburi-iframe a) {
 }
 
 /* la hover, pata creste pana la 100% din link */
-main a:not(#taburi-iframe a):hover {
+main a:not(#taburi-iframe a, .btn):hover {
     background-size: 100% 100%;
 }
 
 /* 5. la click, apare un border in jurul linkului */
-main a:not(#taburi-iframe a):active {
+main a:not(#taburi-iframe a, .btn):active {
     border-color: var(--culoare-text);
 }

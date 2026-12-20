@@ -355,6 +355,18 @@ toate la pornire, apoi fiecare fișier imediat ce e salvat (`fs.watch`). Înaint
 e copiat în `backup/resurse/css`, cu data în nume (de exemplu `meniu_1681124489791.css`), deci se păstrează
 toate versiunile. O greșeală într-un fișier SCSS e afișată în terminal și nu oprește serverul.
 
+### 7.16 Bootstrap customizat
+
+Bootstrap 5 este preluat din `node_modules` și customizat în `resurse/scss/custom.scss` (`@use ... with`),
+compilat automat de server în `resurse/css/custom.css`. Am schimbat culorile temelor (primary, secondary,
+light, dark, warning) cu cele din schema cromatică, culorile textului, ecranele medii (de la 700px) și mari
+(de la 1000px), ca în restul site-ului, razele de border, mărimile headingurilor, fonturile (Nunito, Lora) și
+câteva variabile în plus (umbre, grosimea fontului pe butoane, fundalul antetului de card). Bootstrap e încărcat
+primul. Am corectat cele două elemente pe care le schimba (textul de sub tabel și indicele din formulă), iar
+pagina arată la fel ca înainte. Temele se văd în zona „Anunțuri” (alerte, etichete, buton) și în cardurile
+din pagina „Despre noi”, care se așază câte 1, 2 sau 4 pe rând, după mărimea ecranului.
+Pachetul `sass` este la versiunea 1.x, pentru că Bootstrap 5 nu se compilează cu sass 2.
+
 ## 8. Bibliografie
 
 1. Imagine „Plicuri de ceai” (harta de imagini) - Pixabay: https://pixabay.com/photos/tea-teabags-herbs-herbal-1132529/
@@ -374,3 +386,4 @@ toate versiunile. O greșeală într-un fișier SCSS e afișată în terminal ș
 15. Eric Meyer, „CSS Reset” (modelul pentru reset.css): https://meyerweb.com/eric/tools/css/reset/
 16. Cursul de Tehnici Web, Irina Ciocan: „SASS” (imbricare, @extend, @for, compilare cu pachetul sass)
 17. Videoclip „Two people drinking tea” - Yaroslav Shuraev, Pexels: https://www.pexels.com/video/two-people-on-swimwear-drinking-tea-5977443/
+18. Bootstrap 5 - documentatia pentru customizare cu Sass: https://getbootstrap.com/docs/5.3/customize/sass/

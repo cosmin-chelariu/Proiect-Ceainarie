@@ -60,7 +60,10 @@ function compileazaScss(caleScss, caleCss) {
 
     // compilarea; o greseala in scss nu opreste serverul
     try {
-        let rezultat = sass.compile(caleScss);
+        let rezultat = sass.compile(caleScss, {
+            quietDeps: true,
+            silenceDeprecations: ["import", "global-builtin", "color-functions", "if-function"]
+        });
         fs.writeFileSync(caleCss, rezultat.css);
     }
     catch (eroare) {

@@ -1,0 +1,47 @@
+// [E5-bootstrap] Bootstrap customizat cu schema cromatica a site-ului
+
+// culorile din schema cromatica (aceleasi ca in general.css)
+$culoare-fundal: #F1F5E5;
+$culoare-highlight: #BECF77;
+$culoare-principala: #4E7D32;
+$culoare-border: #317252;
+$culoare-text: #192E20;
+
+@use "../../node_modules/bootstrap/scss/bootstrap" with (
+    // culorile de background pentru teme (folosite de btn-*, bg-*, alert-*, badge)
+    $primary: $culoare-principala,
+    $secondary: $culoare-border,
+    $light: $culoare-fundal,
+    $dark: $culoare-text,
+    $warning: $culoare-highlight,
+
+    // culori de font
+    $body-color: $culoare-text,
+    $headings-color: $culoare-principala,
+
+    // dimensiuni de ecran: mediu de la 700px, mare de la 1000px (ca in restul site-ului)
+    $grid-breakpoints: (xs: 0, sm: 500px, md: 700px, lg: 1000px, xl: 1200px, xxl: 1400px),
+    $container-max-widths: (sm: 480px, md: 680px, lg: 960px, xl: 1140px, xxl: 1320px),
+
+    // razele de border
+    $border-radius: 0.5rem,
+    $border-radius-sm: 0.25rem,
+    $border-radius-lg: 1rem,
+
+    // dimensiunile headingurilor (raport 1.25 intre niveluri)
+    $h1-font-size: 2.44rem,
+    $h2-font-size: 1.95rem,
+    $h3-font-size: 1.56rem,
+    $h4-font-size: 1.25rem,
+    $h5-font-size: 1rem,
+    $h6-font-size: 0.8rem,
+
+    // familia de font implicita
+    $font-family-base: ("Nunito", Arial, sans-serif),
+    $headings-font-family: ("Lora", Georgia, serif),
+
+    // alte variabile
+    $enable-shadows: true,
+    $btn-font-weight: 700,
+    $card-cap-bg: $culoare-highlight
+);
