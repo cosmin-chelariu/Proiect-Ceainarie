@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ro">
+
+<head>
+    <%- include("../fragmente/head"); %>
+
+    <!-- [E5-galerie-animata] CSS-ul generat de node din _galerie-animata.scss, pentru numarul curent de imagini -->
+    <link rel="stylesheet" href="<%= locals.cssGalerieAnimata %>">
+
+    <meta name="keywords" content="ceainarie, galerie, ceai verde, ceai negru, ceai de plante">
+    <meta name="description" content="Galeria animata a ceainariei Frunza Verde: ceaiuri si plantatii de ceai.">
+
+    <title>
+        Ceainaria Frunza Verde - galerie animata
+    </title>
+</head>
+
+<body>
+
+    <%- include("../fragmente/header"); %>
+
+    <main id="pagina-galerie-animata">
+        <section>
+            <h2>Galeria animata</h2>
+            <p>La fiecare incarcare a paginii, galeria are alt numar de imagini. Acum are <b><%= locals.nrImagini %></b>.
+            Tineti cursorul pe galerie ca sa opriti animatia.</p>
+
+            <!-- [E5-galerie-animata] imaginile cu indice par din galerie.json -->
+            <div id="galerie-animata">
+                <% for (let imag of locals.imaginiAnimate) { %>
+                    <figure>
+                        <img src="<%= imag.fisier %>" width="600" height="400" alt="<%= imag.alt || imag.nume %>">
+                        <figcaption><%= imag.nume %></figcaption>
+                    </figure>
+                <% } %>
+            </div>
+
+            <p id="mesaj-galerie-animata">Galeria animata se vede doar pe ecran mare.</p>
+        </section>
+    </main>
+
+    <%- include("../fragmente/footer"); %>
+</body>
+
+</html>

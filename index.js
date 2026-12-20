@@ -116,8 +116,26 @@ initImagini();
 const dimensiuniGalerie = {
     mare: [450, 300],
     mediu: [360, 240],
-    mic: [300, 200]
+    mic: [300, 200],
+    animata: [600, 400]   // [E5-galerie-animata]
 };
+
+// calea (URL-ul) unei imagini din galerie la o anumita dimensiune; daca fisierul nu exista inca, il genereaza cu sharp
+async function caleImagineGalerie(imag, dimensiune) {
+    let caleGalerie = obGlobal.obImagini.cale_galerie;
+    let numeFis = path.parse(imag.cale_relativa).name;   // "zi-1.jpg" -> "zi-1"
+    let caleRelativa = path.posix.join(caleGalerie, dimensiune, numeFis + ".webp");
+    let caleAbsoluta = path.join(__dirname, caleRelativa);
+    if (!fs.existsSync(caleAbsoluta)) {
+        fs.mkdirSync(path.dirname(caleAbsoluta), { recursive: true });
+        let [latime, inaltime] = dimensiuniGalerie[dimensiune];
+        // decupare si redimensionare: toate imaginile ajung la aceeasi marime
+        await sharp(path.join(__dirname, caleGalerie, imag.cale_relativa))
+            .resize(latime, inaltime, { fit: "cover" })
+            .toFile(caleAbsoluta);
+    }
+    return "/" + caleRelativa;
+}
 
 // imaginile pentru momentul curent al zilei, cu variantele mare / mediu / mic (generate cu sharp daca lipsesc)
 async function imaginiGalerie() {
@@ -140,27 +158,49 @@ async function imaginiGalerie() {
     });
     vImagini = vImagini.slice(0, vImagini.length - vImagini.length % 3);
 
-    let caleGalerie = obGlobal.obImagini.cale_galerie;
     let rezultat = [];
     for (let imag of vImagini) {
-        let numeFis = path.parse(imag.cale_relativa).name;   // "zi-1.jpg" -> "zi-1"
         let imagGalerie = { ...imag };
-        for (let dimensiune in dimensiuniGalerie) {
-            let caleRelativa = path.posix.join(caleGalerie, dimensiune, numeFis + ".webp");
-            let caleAbsoluta = path.join(__dirname, caleRelativa);
-            if (!fs.existsSync(caleAbsoluta)) {
-                fs.mkdirSync(path.dirname(caleAbsoluta), { recursive: true });
-                let [latime, inaltime] = dimensiuniGalerie[dimensiune];
-                // decupare si redimensionare: toate imaginile ajung la aceeasi marime
-                await sharp(path.join(__dirname, caleGalerie, imag.cale_relativa))
-                    .resize(latime, inaltime, { fit: "cover" })
-                    .toFile(caleAbsoluta);
-            }
-            imagGalerie["fisier_" + dimensiune] = "/" + caleRelativa;
+        for (let dimensiune of ["mare", "mediu", "mic"]) {
+            imagGalerie["fisier_" + dimensiune] = await caleImagineGalerie(imag, dimensiune);
         }
         rezultat.push(imagGalerie);
     }
     return { imagini: rezultat, momentZi: timp };
+}
+
+// [E5-galerie-animata] un numar aleator de imagini (2, 4, 8 sau 16) si CSS-ul generat din SASS pentru acel numar
+async function galerieAnimata() {
+    let putere = Math.floor(Math.random() * 4) + 1;   // 1, 2, 3 sau 4
+    let nrImagini = 2 ** putere;                      // 2, 4, 8 sau 16
+
+    // primele nrImagini imagini cu indice par din JSON (0, 2, 4, ...), deci toate distincte
+    let vImagini = obGlobal.obImagini.imagini.filter(function (imag, indice) {
+        return indice % 2 == 0;
+    }).slice(0, nrImagini);
+
+    let imagini = [];
+    for (let imag of vImagini) {
+        let imagGalerie = { ...imag };
+        imagGalerie.fisier = await caleImagineGalerie(imag, "animata");
+        imagini.push(imagGalerie);
+    }
+
+    // SASS-ul galeriei primeste numarul de imagini ca variabila, iar node il compileaza in CSS
+    let continutScss = fs.readFileSync(path.join(obGlobal.folderScss, "_galerie-animata.scss")).toString("utf-8");
+    let rezultat = sass.compileString("$nr-imagini: " + nrImagini + ";\n" + continutScss);
+    let numeCss = "galerie-animata-" + nrImagini + ".css";
+    let folderCssGalerie = path.join(obGlobal.folderCss, "galerie-animata");
+    if (!fs.existsSync(folderCssGalerie)) {
+        fs.mkdirSync(folderCssGalerie, { recursive: true });
+    }
+    fs.writeFileSync(path.join(folderCssGalerie, numeCss), rezultat.css);
+
+    return {
+        imaginiAnimate: imagini,
+        nrImagini: nrImagini,
+        cssGalerieAnimata: "/resurse/css/galerie-animata/" + numeCss
+    };
 }
 
 // afiseaza pagina de eroare; titlul, textul si imaginea date ca argumente au prioritate fata de JSON
@@ -205,6 +245,12 @@ app.get(["/", "/index", "/home"], async function (req, res) {
 app.get("/galerie-statica", async function (req, res) {
     let galerie = await imaginiGalerie();
     res.render("pagini/galerie-statica", galerie);
+});
+
+// [E5-galerie-animata] pagina galeriei animate; la fiecare incarcare, alt numar de imagini
+app.get("/galerie-animata", async function (req, res) {
+    let galerie = await galerieAnimata();
+    res.render("pagini/galerie-animata", galerie);
 });
 
 // orice alta cerere: /pagina -> views/pagini/pagina.ejs (trebuie sa fie ultimul app.get)

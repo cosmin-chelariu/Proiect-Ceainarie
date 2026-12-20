@@ -207,6 +207,115 @@
             "autor": "Oleg Guijinsky",
             "licenta": "CC0",
             "sursa": "https://commons.wikimedia.org/wiki/File:Blackened_tea_leaves_(Unsplash).jpg"
+        },
+        {
+            "cale_relativa": "dimineata-8.jpg",
+            "nume": "Croissant si chai latte",
+            "descriere": "Chai latte cu spuma, langa un croissant cu migdale.",
+            "timp": "dimineata",
+            "alt": "Croissant cu migdale si o ceasca de chai latte pe o masa de lemn",
+            "autor": "Andy Li",
+            "licenta": "CC0",
+            "sursa": "https://commons.wikimedia.org/wiki/File:Almond_croissant_%2B_chai_latte_-_Heene_Road_Coffee_2026-01-20.jpg"
+        },
+        {
+            "cale_relativa": "dimineata-9.jpg",
+            "nume": "Cream tea",
+            "descriere": "Ceai negru cu scones, smantana si gem, in stil englezesc.",
+            "timp": "dimineata",
+            "alt": "Masa cu ceai negru, scones, smantana si gem",
+            "autor": "Andy Li",
+            "licenta": "CC0",
+            "sursa": "https://commons.wikimedia.org/wiki/File:Cream_Tea_-_Leman_Tea_Room_2025-08-07.jpg"
+        },
+        {
+            "cale_relativa": "dimineata-10.jpg",
+            "nume": "Earl Grey",
+            "descriere": "O ceasca de Earl Grey, ceai negru aromat cu bergamota.",
+            "timp": "dimineata",
+            "alt": "Ceasca albastra plina cu ceai Earl Grey",
+            "autor": "David Wilmot",
+            "licenta": "CC BY 2.0",
+            "sursa": "https://commons.wikimedia.org/wiki/File:Cup_of_Earl_Gray.jpg"
+        },
+        {
+            "cale_relativa": "dimineata-11.jpg",
+            "nume": "O ceasca de chai",
+            "descriere": "Chai indian cu lapte, servit cald dimineata.",
+            "timp": "dimineata",
+            "alt": "Ceasca alba cu chai pe o farfurioara",
+            "autor": "Pratheepps (Wikipedia)",
+            "licenta": "Public domain",
+            "sursa": "https://commons.wikimedia.org/wiki/File:A_cup_of_chai.JPG"
+        },
+        {
+            "cale_relativa": "zi-8.jpg",
+            "nume": "Plantatia Maokong",
+            "descriere": "Arbusti de ceai pe dealurile Maokong, langa Taipei.",
+            "timp": "zi",
+            "alt": "Randuri de arbusti de ceai vazute de aproape",
+            "autor": "lumoplank",
+            "licenta": "CC0",
+            "sursa": "https://commons.wikimedia.org/wiki/File:Maokong,_Taipei_-_Maokong5086.jpg"
+        },
+        {
+            "cale_relativa": "zi-9.jpg",
+            "nume": "Campuri de ceai verde",
+            "descriere": "Randuri lungi de ceai verde pe insula Jeju.",
+            "timp": "zi",
+            "alt": "Camp intins cu randuri de ceai verde",
+            "autor": "lumoplank",
+            "licenta": "CC0",
+            "sursa": "https://commons.wikimedia.org/wiki/File:O%27Sulloc_Tea_Fields,_Jeju_-_Osulloc2567.jpg"
+        },
+        {
+            "cale_relativa": "zi-10.jpg",
+            "nume": "Plantatie in munti",
+            "descriere": "Plantatie de ceai printre copaci inalti, in muntii Nilgiri.",
+            "timp": "zi",
+            "autor": "Sandhiya Rangasami",
+            "licenta": "CC BY 4.0",
+            "sursa": "https://commons.wikimedia.org/wiki/File:Lush_tea_plantation.jpg"
+        },
+        {
+            "cale_relativa": "zi-11.jpg",
+            "nume": "Frunza in lumina",
+            "descriere": "O frunza de ceai luminata de soare.",
+            "timp": "zi",
+            "alt": "Frunza verde de ceai in contralumina, pe cer albastru",
+            "autor": "Florin Gorgan",
+            "licenta": "CC BY 2.0",
+            "sursa": "https://commons.wikimedia.org/wiki/File:Backlit_tea_leaf.jpg"
+        },
+        {
+            "cale_relativa": "noapte-8.jpg",
+            "nume": "Seara cu hibiscus",
+            "descriere": "Un pahar de ceai de hibiscus, la o masa cu portelan.",
+            "timp": "noapte",
+            "alt": "Pahar cu ceai rosu de hibiscus langa farfurii de portelan",
+            "autor": "claralieu",
+            "licenta": "CC BY 2.0",
+            "sursa": "https://commons.wikimedia.org/wiki/File:A_glass_of_hibiscus_tea_03.jpg"
+        },
+        {
+            "cale_relativa": "noapte-9.jpg",
+            "nume": "Ceainic cu menta",
+            "descriere": "Ceai de menta intr-un ceainic de sticla, cu pahare.",
+            "timp": "noapte",
+            "alt": "Ceainic si pahare de sticla cu ceai de menta",
+            "autor": "Andy Li",
+            "licenta": "CC0",
+            "sursa": "https://commons.wikimedia.org/wiki/File:Peppermint_Tea_in_a_pot_-_Abyssinia.jpg"
+        },
+        {
+            "cale_relativa": "noapte-10.jpg",
+            "nume": "Frunze de Earl Grey",
+            "descriere": "Frunze de ceai negru cu petale de galbenele.",
+            "timp": "noapte",
+            "alt": "Gramada de frunze de ceai negru cu petale galbene",
+            "autor": "Sebastian Stabinger",
+            "licenta": "CC BY 3.0",
+            "sursa": "https://commons.wikimedia.org/wiki/File:Earl_Grey_Tea.jpg"
         }
     ]
 }

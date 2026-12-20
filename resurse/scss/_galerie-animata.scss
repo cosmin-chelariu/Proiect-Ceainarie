@@ -1,0 +1,121 @@
+/* [E5-galerie-animata] galeria animata; node pune inaintea acestui fisier "$nr-imagini: N;" (2, 4, 8 sau 16) */
+@use "sass:math";
+
+// valoarea de rezerva, folosita doar daca node nu a trimis numarul de imagini
+$nr-imagini: 4 !default;
+
+$latime: 600px;
+$inaltime: 400px;
+$grosime-rama: 30px;
+$timp-imagine: 3s;                                  // cat timp e imaginea "a ei" (stat + decupare)
+$durata-totala: $nr-imagini * $timp-imagine;        // o tura completa prin toate imaginile
+$procent-imagine: math.div(100%, $nr-imagini);      // partea din animatie care revine unei imagini
+
+// clip-path: doua dreptunghiuri, unul de la mijloc in sus si unul de la mijloc in jos
+$imagine-intreaga: polygon(0 0, 100% 0, 100% 50%, 0 50%, 0 50%, 100% 50%, 100% 100%, 0 100%);
+// aceleasi 8 puncte, impinse spre margini: zona vizibila s-a micsorat pana la 0, sus si jos
+$imagine-decupata: polygon(0 0, 100% 0, 100% 0, 0 0, 0 100%, 100% 100%, 100% 100%, 0 100%);
+
+#galerie-animata {
+    position: relative;
+    box-sizing: content-box;
+    width: $latime;
+    height: $inaltime;
+    margin: 1rem auto;
+    border: $grosime-rama solid var(--culoare-border);
+    border-image: url("/resurse/imagini/rama-galerie.svg") 30 round;
+
+    figure {
+        position: absolute;
+        inset: 0;
+        margin: 0;
+        clip-path: $imagine-intreaga;
+        animation-name: galerie-animata;
+        animation-duration: $durata-totala;
+        animation-timing-function: linear;
+        animation-iteration-count: infinite;
+    }
+
+    img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        max-width: none;
+    }
+
+    figcaption {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        padding: 0.5rem 1rem;
+        background-color: #192E20B0;
+        color: #F1F5E5;
+        text-align: center;
+    }
+
+    // fiecare imagine isi incepe tura dupa cea dinaintea ei; la inceput, prima e deasupra, a doua sub ea s.a.m.d.
+    @for $i from 1 through $nr-imagini {
+        figure:nth-child(#{$i}) {
+            z-index: $nr-imagini - $i;
+            animation-delay: ($i - 1) * $timp-imagine;
+        }
+    }
+
+    // cu cursorul pe galerie, animatia se opreste
+    &:hover figure {
+        animation-play-state: paused;
+    }
+}
+
+#mesaj-galerie-animata {
+    display: none;
+}
+
+// galeria animata nu se afiseaza pe ecran mediu si mic
+@media screen and (max-width: 1000px) {
+    #galerie-animata {
+        display: none;
+    }
+
+    #mesaj-galerie-animata {
+        display: block;
+    }
+}
+
+@keyframes galerie-animata {
+    // tura imaginii: e deasupra, intreaga, apoi se decupeaza din centru spre sus si jos
+    0% {
+        z-index: 100;
+        clip-path: $imagine-intreaga;
+    }
+    #{$procent-imagine * 0.7} {
+        z-index: 100;
+        clip-path: $imagine-intreaga;
+    }
+    #{$procent-imagine} {
+        z-index: 100;
+        clip-path: $imagine-decupata;
+    }
+
+    @if $nr-imagini > 2 {
+        // dupa tura ei, imaginea coboara sub toate celelalte si redevine intreaga
+        #{$procent-imagine + 0.01%} {
+            z-index: -1;
+            clip-path: $imagine-intreaga;
+        }
+        #{100% - $procent-imagine} {
+            z-index: -1;
+        }
+    }
+
+    // in tura imaginii de dinaintea ei, sta chiar sub aceasta, ca sa apara cand cealalta se decupeaza
+    #{100% - $procent-imagine + 0.01%} {
+        z-index: 50;
+        clip-path: $imagine-intreaga;
+    }
+    100% {
+        z-index: 50;
+        clip-path: $imagine-intreaga;
+    }
+}

@@ -10,8 +10,9 @@ body {
     overflow-x: clip;
 }
 
-/* pe pagina dedicata galeriei, main are o singura zona, deci nu mai are nevoie de grid */
-#pagina-galerie {
+/* pe paginile dedicate galeriilor, main are o singura zona, deci nu mai are nevoie de grid */
+#pagina-galerie,
+#pagina-galerie-animata {
     display: block;
 }
 

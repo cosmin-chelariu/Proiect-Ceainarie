@@ -381,8 +381,8 @@ Fișierul `resurse/css/efecte.css` conține efectele alese (0.25 puncte) și dou
 ### 7.18 Galeria statică
 
 - **Datele** sunt în `resurse/json/galerie.json`: folderul pozelor (`cale_galerie`) și, pentru fiecare poză, numele, descrierea, momentul zilei (`dimineata`, `zi` sau `noapte`), textul alternativ și datele de atribuire (autor, licență, sursă).
-- **Pozele** sunt de pe Wikimedia Commons (vezi bibliografia, punctul 19), câte 7 pentru fiecare moment al zilei. 12 sunt sub licență CC BY, așa că sub ele apar autorul, licența și link-ul spre sursă.
-- **Filtrarea după oră** se face pe server, în `index.js` (funcția `imaginiGalerie`): dimineața (5-12), ziua (12-20) și noaptea (20-5) se văd alte ceaiuri. Din cele 7 poze ale momentului se afișează 6, pentru că programul trunchiază numărul la un multiplu de 3.
+- **Pozele** sunt de pe Wikimedia Commons (vezi bibliografia, punctul 19), în total 32: 11 pentru dimineață, 11 pentru zi și 10 pentru noapte. 15 sunt sub licență CC BY, așa că sub ele apar autorul, licența și link-ul spre sursă.
+- **Filtrarea după oră** se face pe server, în `index.js` (funcția `imaginiGalerie`): dimineața (5-12), ziua (12-20) și noaptea (20-5) se văd alte ceaiuri. Din cele 11 (sau 10) poze ale momentului se afișează 9, pentru că programul trunchiază numărul la un multiplu de 3.
 - **Mărimile** sunt generate cu pachetul `sharp`, doar atunci când pagina cere o variantă care nu există încă: mare (450x300), mediu (360x240) și mic (300x200), toate decupate la aceeași formă și salvate ca `.webp`. Tagul `picture` alege varianta potrivită ecranului.
 - **Fragmentul** `views/fragmente/galerie-statica.ejs` este inclus și pe prima pagină, și pe pagina `/galerie-statica`, deci codul nu se repetă.
 - **Aspectul:**
@@ -391,6 +391,21 @@ Fișierul `resurse/css/efecte.css` conține efectele alese (0.25 puncte) și dou
   - pe ecran mic, pozele sunt una sub alta.
 - **Indexul A, B, C** din fața descrierii este făcut cu un counter CSS (`upper-alpha`).
 - **La hover**, poza se rotește 360°, crește cu 50% și primește colțuri rotunjite, cu o tranziție de 0.6 secunde.
+
+### 7.19 Galeria animată (bonus)
+
+- **Pagina** `/galerie-animata`, la care duce meniul Galerie → Galerie animata.
+- **Numărul de poze** se alege aleator la fiecare încărcare a paginii: 2, 4, 8 sau 16, adică `2 ** putere`, cu `putere` între 1 și 4.
+- **Pozele** sunt primele cu indice par din `galerie.json` (0, 2, 4, ...), deci sunt mereu distincte. Pentru 16 poze, JSON-ul trebuie să aibă minim 32 de poze.
+- **CSS-ul este generat de node:** fișierul `resurse/scss/_galerie-animata.scss` primește în față linia `$nr-imagini: N;` și este compilat cu `sass.compileString`. Rezultatul se salvează în `resurse/css/galerie-animata/galerie-animata-N.css`, iar pagina îl leagă pe acesta. Underscore-ul din numele fișierului îl ferește de compilarea automată de la pornire, fiindcă fără N nu are sens singur.
+- **Animația:**
+  - pozele stau una peste alta;
+  - fiecare este „a ei” timp de 3 secunde: 70% din timp stă întreagă, apoi este decupată cu `clip-path` din centru spre margini, în sus și în jos, iar dedesubt apare poza următoare;
+  - după ultima poză, galeria o ia de la capăt;
+  - în SASS, un `@for` dă fiecărei poze `z-index` și `animation-delay`, iar procentele din `@keyframes` sunt calculate din numărul de poze.
+- **Cu cursorul pe galerie**, animația se oprește (`animation-play-state: paused`).
+- **Rama** este făcută cu `border-image`, dintr-o imagine SVG desenată pentru proiect (`resurse/imagini/rama-galerie.svg`).
+- **Pe ecran mediu și mic**, galeria nu se afișează. În locul ei apare un mesaj.
 
 ## 8. Bibliografie
 
@@ -434,3 +449,14 @@ Fișierul `resurse/css/efecte.css` conține efectele alese (0.25 puncte) și dou
     - noapte-5.jpg: „Leh Old Town 25 (Friar's Balsam Flickr).jpg” - Christopher John  SSF from Stroud, NSW, Australia, CC BY 2.0: https://commons.wikimedia.org/wiki/File:Leh_Old_Town_25_(Friar%27s_Balsam_Flickr).jpg
     - noapte-6.jpg: „Green tea, Pu'er tea, Tea from China, Rostov-on-Don, Russia.jpg” - Vyacheslav Argenberg, CC BY 4.0: https://commons.wikimedia.org/wiki/File:Green_tea,_Pu%27er_tea,_Tea_from_China,_Rostov-on-Don,_Russia.jpg
     - noapte-7.jpg: „Blackened tea leaves (Unsplash).jpg” - Oleg Guijinsky og, CC0: https://commons.wikimedia.org/wiki/File:Blackened_tea_leaves_(Unsplash).jpg
+    - dimineata-8.jpg: „Almond croissant + chai latte - Heene Road Coffee 2026-01-20.jpg” - Andy Li, CC0: https://commons.wikimedia.org/wiki/File:Almond_croissant_%2B_chai_latte_-_Heene_Road_Coffee_2026-01-20.jpg
+    - dimineata-9.jpg: „Cream Tea - Leman Tea Room 2025-08-07.jpg” - Andy Li, CC0: https://commons.wikimedia.org/wiki/File:Cream_Tea_-_Leman_Tea_Room_2025-08-07.jpg
+    - dimineata-10.jpg: „Cup of Earl Gray.jpg” - David Wilmot, CC BY 2.0: https://commons.wikimedia.org/wiki/File:Cup_of_Earl_Gray.jpg
+    - dimineata-11.jpg: „A cup of chai.JPG” - Pratheepps (Wikipedia), Public domain: https://commons.wikimedia.org/wiki/File:A_cup_of_chai.JPG
+    - zi-8.jpg: „Maokong, Taipei - Maokong5086.jpg” - lumoplank, CC0: https://commons.wikimedia.org/wiki/File:Maokong,_Taipei_-_Maokong5086.jpg
+    - zi-9.jpg: „O'Sulloc Tea Fields, Jeju - Osulloc2567.jpg” - lumoplank, CC0: https://commons.wikimedia.org/wiki/File:O%27Sulloc_Tea_Fields,_Jeju_-_Osulloc2567.jpg
+    - zi-10.jpg: „Lush tea plantation.jpg” - Sandhiya Rangasami, CC BY 4.0: https://commons.wikimedia.org/wiki/File:Lush_tea_plantation.jpg
+    - zi-11.jpg: „Backlit tea leaf.jpg” - Florin Gorgan, CC BY 2.0: https://commons.wikimedia.org/wiki/File:Backlit_tea_leaf.jpg
+    - noapte-8.jpg: „A glass of hibiscus tea 03.jpg” - claralieu, CC BY 2.0: https://commons.wikimedia.org/wiki/File:A_glass_of_hibiscus_tea_03.jpg
+    - noapte-9.jpg: „Peppermint Tea in a pot - Abyssinia.jpg” - Andy Li, CC0: https://commons.wikimedia.org/wiki/File:Peppermint_Tea_in_a_pot_-_Abyssinia.jpg
+    - noapte-10.jpg: „Earl Grey Tea.jpg” - Sebastian Stabinger, CC BY 3.0: https://commons.wikimedia.org/wiki/File:Earl_Grey_Tea.jpg
