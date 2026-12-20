@@ -61,6 +61,12 @@ function afisareEroare(res, identificator, titlu, text, imagine) {
 // folderul static: fisierele din resurse sunt trimise asa cum sunt
 app.use("/resurse", express.static(path.join(__dirname, "resurse")));
 
+// IP-ul utilizatorului, disponibil in toate paginile (res.locals)
+app.use(function (req, res, next) {
+    res.locals.ip = req.ip;
+    next();
+});
+
 // faviconul, cerut uneori de browser direct de la server
 app.get("/favicon.ico", function (req, res) {
     res.sendFile(path.join(__dirname, "resurse/ico/favicon.ico"));

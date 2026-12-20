@@ -326,6 +326,10 @@ Fișierul `resurse/css/printare.css` (în `@media print`) pregătește pagina pe
   404 pentru o pagină inexistentă, 403 pentru un folder din `/resurse`, 400 pentru un fișier `.ejs` cerut direct
   și o pagină generică pentru orice altă eroare. Imaginile erorilor sunt desene SVG făcute pentru proiect,
   în culorile schemei cromatice.
+- Pagina „Despre noi” (`/despre`) prezintă istoricul firmei, valorile și echipa (persoane fictive, ca și firma).
+  Nu are nevoie de o rută proprie: o afișează ruta generală.
+- În zona 7 a primei pagini apare IP-ul vizitatorului (`req.ip`), pus în `res.locals` de un middleware.
+  Local, IP-ul este `::1` (localhost în IPv6).
 
 ## 8. Bibliografie
 

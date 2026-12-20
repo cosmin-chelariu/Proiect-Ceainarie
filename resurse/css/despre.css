@@ -1,0 +1,6 @@
+/* [E4-node] pagina Despre noi: zonele una sub alta, fara gridul primei pagini */
+main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spatiu-grid);
+}
