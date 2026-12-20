@@ -10,3 +10,6 @@ poze_uploadate/
 # fisiere de sistem
 .DS_Store
 Thumbs.db
+resurse/imagini/galerie/mare/
+resurse/imagini/galerie/mediu/
+resurse/imagini/galerie/mic/

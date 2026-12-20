@@ -1,0 +1,24 @@
+<!-- [E5-galerie-statica] galeria statica, inclusa pe prima pagina si in pagina /galerie-statica -->
+<section id="galerie-statica">
+    <h2>Galeria de ceaiuri</h2>
+    <p>Imaginile se schimba dupa momentul zilei. Acum vedeti ceaiurile pentru:
+    <b><%= locals.momentZi == "dimineata" ? "dimineata" : (locals.momentZi == "zi" ? "pranz si dupa-amiaza" : "seara si noaptea") %></b>.</p>
+    <div id="grid-galerie">
+        <% for (let imag of locals.imagini) { %>
+            <figure>
+                <picture>
+                    <source srcset="<%= imag.fisier_mic %>" media="(max-width:700px)">
+                    <source srcset="<%= imag.fisier_mediu %>" media="(max-width:1000px)">
+                    <img src="<%= imag.fisier_mare %>" width="450" height="300"
+                         alt="<%= imag.alt || imag.nume %>" title="<%= imag.descriere %>">
+                </picture>
+                <figcaption>
+                    <b><%= imag.nume %></b> - <%= imag.descriere %>
+                    <% if (imag.licenta && imag.licenta.startsWith("CC BY")) { %>
+                        <small>Foto: <a href="<%= imag.sursa %>"><%= imag.autor %></a>, <%= imag.licenta %></small>
+                    <% } %>
+                </figcaption>
+            </figure>
+        <% } %>
+    </div>
+</section>

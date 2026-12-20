@@ -3,6 +3,7 @@ const express = require("express");
 const path = require("path");
 const fs = require("fs");
 const sass = require("sass");
+const sharp = require("sharp");
 
 const app = express();
 
@@ -12,6 +13,7 @@ app.set("view engine", "ejs");
 // obiectul global, cu datele incarcate in memorie si caile folderelor folosite des
 obGlobal = {
     obErori: null,
+    obImagini: null,
     folderScss: path.join(__dirname, "resurse/scss"),
     folderCss: path.join(__dirname, "resurse/css"),
     folderBackup: path.join(__dirname, "backup")
@@ -103,6 +105,64 @@ function initErori() {
 }
 initErori();
 
+// [E5-galerie-statica] citeste galerie.json si pune datele in obGlobal.obImagini
+function initImagini() {
+    let continut = fs.readFileSync(path.join(__dirname, "resurse/json/galerie.json")).toString("utf-8");
+    obGlobal.obImagini = JSON.parse(continut);
+}
+initImagini();
+
+// dimensiunile imaginilor din galerie (latime, inaltime): toate au aceeasi forma, 3:2
+const dimensiuniGalerie = {
+    mare: [450, 300],
+    mediu: [360, 240],
+    mic: [300, 200]
+};
+
+// imaginile pentru momentul curent al zilei, cu variantele mare / mediu / mic (generate cu sharp daca lipsesc)
+async function imaginiGalerie() {
+    let dataCurenta = new Date();   // pentru test: new Date("2026-12-20T22:00:00")
+    let ora = dataCurenta.getHours();
+    let timp;
+    if (ora >= 5 && ora < 12) {
+        timp = "dimineata";
+    }
+    else if (ora >= 12 && ora < 20) {
+        timp = "zi";
+    }
+    else {
+        timp = "noapte";
+    }
+
+    // doar imaginile momentului curent, trunchiate la un numar divizibil cu 3
+    let vImagini = obGlobal.obImagini.imagini.filter(function (imag) {
+        return imag.timp == timp;
+    });
+    vImagini = vImagini.slice(0, vImagini.length - vImagini.length % 3);
+
+    let caleGalerie = obGlobal.obImagini.cale_galerie;
+    let rezultat = [];
+    for (let imag of vImagini) {
+        let numeFis = path.parse(imag.cale_relativa).name;   // "zi-1.jpg" -> "zi-1"
+        let imagGalerie = { ...imag };
+        for (let dimensiune in dimensiuniGalerie) {
+            let caleRelativa = path.posix.join(caleGalerie, dimensiune, numeFis + ".webp");
+            let caleAbsoluta = path.join(__dirname, caleRelativa);
+            if (!fs.existsSync(caleAbsoluta)) {
+                fs.mkdirSync(path.dirname(caleAbsoluta), { recursive: true });
+                let [latime, inaltime] = dimensiuniGalerie[dimensiune];
+                // decupare si redimensionare: toate imaginile ajung la aceeasi marime
+                await sharp(path.join(__dirname, caleGalerie, imag.cale_relativa))
+                    .resize(latime, inaltime, { fit: "cover" })
+                    .toFile(caleAbsoluta);
+            }
+            imagGalerie["fisier_" + dimensiune] = "/" + caleRelativa;
+        }
+        rezultat.push(imagGalerie);
+    }
+    return { imagini: rezultat, momentZi: timp };
+}
+
 // afiseaza pagina de eroare; titlul, textul si imaginea date ca argumente au prioritate fata de JSON
 function afisareEroare(res, identificator, titlu, text, imagine) {
     let eroare = obGlobal.obErori.info_erori.find(function (elem) {
@@ -136,8 +196,15 @@ app.get("/favicon.ico", function (req, res) {
 });
 
 // prima pagina, accesibila pe 3 cai
-app.get(["/", "/index", "/home"], function (req, res) {
-    res.render("pagini/index");
+app.get(["/", "/index", "/home"], async function (req, res) {
+    let galerie = await imaginiGalerie();
+    res.render("pagini/index", galerie);
+});
+
+// [E5-galerie-statica] pagina dedicata galeriei
+app.get("/galerie-statica", async function (req, res) {
+    let galerie = await imaginiGalerie();
+    res.render("pagini/galerie-statica", galerie);
 });
 
 // orice alta cerere: /pagina -> views/pagini/pagina.ejs (trebuie sa fie ultimul app.get)

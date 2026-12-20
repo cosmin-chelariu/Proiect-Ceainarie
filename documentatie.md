@@ -378,6 +378,20 @@ Fișierul `resurse/css/efecte.css` conține efectele alese (0.25 puncte) și dou
 - **bonus:** textul selectat are fundalul și culoarea din schema cromatică (`::selection`), iar istoricul din
   „Despre noi” e scris pe două coloane, cu o linie despărțitoare, pe ecran mare (`column-count`).
 
+### 7.18 Galeria statică
+
+- **Datele** sunt în `resurse/json/galerie.json`: folderul pozelor (`cale_galerie`) și, pentru fiecare poză, numele, descrierea, momentul zilei (`dimineata`, `zi` sau `noapte`), textul alternativ și datele de atribuire (autor, licență, sursă).
+- **Pozele** sunt de pe Wikimedia Commons (vezi bibliografia, punctul 19), câte 7 pentru fiecare moment al zilei. 12 sunt sub licență CC BY, așa că sub ele apar autorul, licența și link-ul spre sursă.
+- **Filtrarea după oră** se face pe server, în `index.js` (funcția `imaginiGalerie`): dimineața (5-12), ziua (12-20) și noaptea (20-5) se văd alte ceaiuri. Din cele 7 poze ale momentului se afișează 6, pentru că programul trunchiază numărul la un multiplu de 3.
+- **Mărimile** sunt generate cu pachetul `sharp`, doar atunci când pagina cere o variantă care nu există încă: mare (450x300), mediu (360x240) și mic (300x200), toate decupate la aceeași formă și salvate ca `.webp`. Tagul `picture` alege varianta potrivită ecranului.
+- **Fragmentul** `views/fragmente/galerie-statica.ejs` este inclus și pe prima pagină, și pe pagina `/galerie-statica`, deci codul nu se repetă.
+- **Aspectul:**
+  - pe ecran mare, un grid cu 3 coloane;
+  - pe ecran mediu, rânduri alternate de 2 poze și 1 poză centrată, ca în desenul din cerință;
+  - pe ecran mic, pozele sunt una sub alta.
+- **Indexul A, B, C** din fața descrierii este făcut cu un counter CSS (`upper-alpha`).
+- **La hover**, poza se rotește 360°, crește cu 50% și primește colțuri rotunjite, cu o tranziție de 0.6 secunde.
+
 ## 8. Bibliografie
 
 1. Imagine „Plicuri de ceai” (harta de imagini) - Pixabay: https://pixabay.com/photos/tea-teabags-herbs-herbal-1132529/

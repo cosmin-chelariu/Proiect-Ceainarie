@@ -1,0 +1,212 @@
+{
+    "cale_galerie": "resurse/imagini/galerie",
+    "imagini": [
+        {
+            "cale_relativa": "dimineata-1.jpg",
+            "nume": "Ceai negru proaspat",
+            "descriere": "Ceai negru turnat in ceasca, pentru o dimineata energica.",
+            "timp": "dimineata",
+            "alt": "Ceai negru turnat dintr-un ceainic intr-o ceasca alba",
+            "autor": "patrick george",
+            "licenta": "CC BY 2.0",
+            "sursa": "https://commons.wikimedia.org/wiki/File:Black_tea.jpg"
+        },
+        {
+            "cale_relativa": "dimineata-2.jpg",
+            "nume": "Ceai cu lamaie",
+            "descriere": "Ceai negru cu o felie de lamaie si biscuiti, la micul dejun.",
+            "timp": "dimineata",
+            "alt": "Ceasca de ceai negru cu lamaie, langa biscuiti",
+            "autor": "Pastorius",
+            "licenta": "CC BY 3.0",
+            "sursa": "https://commons.wikimedia.org/wiki/File:BlackTeaWithLemon.jpg"
+        },
+        {
+            "cale_relativa": "dimineata-3.jpg",
+            "nume": "Ceaiul de la ora opt",
+            "descriere": "Ceasca si ceainic din portelan alb, pregatite pentru micul dejun.",
+            "timp": "dimineata",
+            "alt": "Ceasca si ceainic alb pe o masa acoperita cu fata de masa",
+            "autor": "HarshLight",
+            "licenta": "CC BY 2.0",
+            "sursa": "https://commons.wikimedia.org/wiki/File:Classic_Tea_at_the_Disneyland_Hotel_-_28239299271.jpg"
+        },
+        {
+            "cale_relativa": "dimineata-4.jpg",
+            "nume": "Ceai si ziar",
+            "descriere": "O ceasca de ceai negru langa ziarul de dimineata.",
+            "timp": "dimineata",
+            "autor": "Alosh Bennett",
+            "licenta": "CC BY 2.0",
+            "sursa": "https://commons.wikimedia.org/wiki/File:In_touch_with_the_outside_-_Flickr_-_aloshbennett.jpg"
+        },
+        {
+            "cale_relativa": "dimineata-5.jpg",
+            "nume": "Ceasca cu flori",
+            "descriere": "Ceai cu lapte intr-o ceasca de portelan pictata cu flori.",
+            "timp": "dimineata",
+            "alt": "Ceasca de portelan cu flori, cu ceai cu lapte",
+            "autor": "Allie_Caulfield",
+            "licenta": "CC BY 2.0",
+            "sursa": "https://commons.wikimedia.org/wiki/File:2016-03-24_04-03_Nordsee_255_Juist.jpg"
+        },
+        {
+            "cale_relativa": "dimineata-6.jpg",
+            "nume": "Masala chai",
+            "descriere": "Ceai negru fiert cu lapte si condimente, servit cu biscuiti.",
+            "timp": "dimineata",
+            "alt": "Ceasca de masala chai pe o farfurie cu biscuiti",
+            "autor": "Miansari66",
+            "licenta": "Public domain",
+            "sursa": "https://commons.wikimedia.org/wiki/File:Masala_Chai.JPG"
+        },
+        {
+            "cale_relativa": "dimineata-7.jpg",
+            "nume": "Ceai cu lapte",
+            "descriere": "Ceai negru cu lapte, dupa reteta englezeasca.",
+            "timp": "dimineata",
+            "alt": "Ceasca alba plina cu ceai cu lapte",
+            "autor": "Tianmu peter",
+            "licenta": "CC BY 3.0",
+            "sursa": "https://commons.wikimedia.org/wiki/File:%E9%98%BF%E9%87%8C%E5%B7%B4%E5%B7%B4%E5%8D%B0%E5%BA%A6%E9%A4%90%E5%BB%B3_-_panoramio_(36).jpg"
+        },
+        {
+            "cale_relativa": "zi-1.jpg",
+            "nume": "Plantatia Boseong",
+            "descriere": "Terasele de ceai verde din Boseong, Coreea de Sud.",
+            "timp": "zi",
+            "alt": "Dealuri acoperite cu randuri de arbusti de ceai",
+            "autor": "lumoplank",
+            "licenta": "CC0",
+            "sursa": "https://commons.wikimedia.org/wiki/File:Boseong_-_Boseong3032.jpg"
+        },
+        {
+            "cale_relativa": "zi-2.jpg",
+            "nume": "Randuri verzi",
+            "descriere": "Arbusti de ceai aliniati pe o plantatie, in plina zi.",
+            "timp": "zi",
+            "alt": "Randuri dese de arbusti de ceai verde",
+            "autor": "McDobbie Hu",
+            "licenta": "CC0",
+            "sursa": "https://commons.wikimedia.org/wiki/File:Green_plantation_(Unsplash).jpg"
+        },
+        {
+            "cale_relativa": "zi-3.jpg",
+            "nume": "Campurile O'Sulloc",
+            "descriere": "Plantatia de ceai verde O'Sulloc de pe insula Jeju.",
+            "timp": "zi",
+            "autor": "lumoplank",
+            "licenta": "CC0",
+            "sursa": "https://commons.wikimedia.org/wiki/File:O%27Sulloc_Tea_Fields,_Jeju_-_Osulloc2565.jpg"
+        },
+        {
+            "cale_relativa": "zi-4.jpg",
+            "nume": "Grija pentru plantatie",
+            "descriere": "Un culegator curata gradina de ceai de buruieni.",
+            "timp": "zi",
+            "alt": "Culegator cu palarie conica intr-o gradina de ceai",
+            "autor": "Oliver Nguyen",
+            "licenta": "CC0",
+            "sursa": "https://commons.wikimedia.org/wiki/File:Clean_weeds_from_tea_garden_-_Flickr_-_Son_Hoa_Nguyen.jpg"
+        },
+        {
+            "cale_relativa": "zi-5.jpg",
+            "nume": "Ceai rece",
+            "descriere": "Ceai rece cu lamaie si gheata, pentru zilele calde.",
+            "timp": "zi",
+            "alt": "Pahar cu ceai rece, gheata si o felie de lamaie",
+            "autor": "Markus Spiske",
+            "licenta": "CC0",
+            "sursa": "https://commons.wikimedia.org/wiki/File:Iced_Tea.jpg"
+        },
+        {
+            "cale_relativa": "zi-6.jpg",
+            "nume": "Ceainic de sticla",
+            "descriere": "Ceai verde intr-un ceainic de sticla, langa trandafiri galbeni.",
+            "timp": "zi",
+            "alt": "Ceainic de sticla cu ceai verde langa un buchet de trandafiri",
+            "autor": "Vee-O",
+            "licenta": "CC0",
+            "sursa": "https://commons.wikimedia.org/wiki/File:GlassTeaPot(withYellowRoses).jpg"
+        },
+        {
+            "cale_relativa": "zi-7.jpg",
+            "nume": "Matcha",
+            "descriere": "Pudra fina de matcha, din frunze de ceai verde macinate.",
+            "timp": "zi",
+            "alt": "Gramada de pudra verde de matcha",
+            "autor": "Kaminix",
+            "licenta": "CC0",
+            "sursa": "https://commons.wikimedia.org/wiki/File:Funmatsucha.jpg"
+        },
+        {
+            "cale_relativa": "noapte-1.jpg",
+            "nume": "Ceai de hibiscus",
+            "descriere": "Infuzie de hibiscus, rosie si acrisoara, fara cofeina.",
+            "timp": "noapte",
+            "alt": "Pahar cu ceai rosu de hibiscus",
+            "autor": "claralieu",
+            "licenta": "CC BY 2.0",
+            "sursa": "https://commons.wikimedia.org/wiki/File:A_glass_of_hibiscus_tea_02.jpg"
+        },
+        {
+            "cale_relativa": "noapte-2.jpg",
+            "nume": "Hibiscus la cina",
+            "descriere": "Ceai de hibiscus intr-un pahar inalt, la o cina tarzie.",
+            "timp": "noapte",
+            "alt": "Pahar inalt cu ceai de hibiscus pe o masa",
+            "autor": "Missvain",
+            "licenta": "CC0",
+            "sursa": "https://commons.wikimedia.org/wiki/File:El_Dorado_Kitchen_-_December_2025_-_Sarah_Stierch_01.jpg"
+        },
+        {
+            "cale_relativa": "noapte-3.jpg",
+            "nume": "Ceai de menta",
+            "descriere": "Ceai de menta cu frunze proaspete, bun inainte de somn.",
+            "timp": "noapte",
+            "alt": "Ceasca cu ceai de menta si frunze proaspete",
+            "autor": "congerdesign",
+            "licenta": "CC0",
+            "sursa": "https://commons.wikimedia.org/wiki/File:Peppermint_tea_2.jpg"
+        },
+        {
+            "cale_relativa": "noapte-4.jpg",
+            "nume": "Menta la cafenea",
+            "descriere": "Ceai de menta proaspata intr-un pahar de sticla.",
+            "timp": "noapte",
+            "autor": "heidarewitsch (Flickr)",
+            "licenta": "CC BY 2.0",
+            "sursa": "https://commons.wikimedia.org/wiki/File:Peppermint_tea_Cafe_Drechsler.jpg"
+        },
+        {
+            "cale_relativa": "noapte-5.jpg",
+            "nume": "Frunze de menta",
+            "descriere": "Pahar cu ceai din frunze de menta proaspata.",
+            "timp": "noapte",
+            "alt": "Pahar cu frunze de menta in apa fierbinte",
+            "autor": "Christopher John SSF",
+            "licenta": "CC BY 2.0",
+            "sursa": "https://commons.wikimedia.org/wiki/File:Leh_Old_Town_25_(Friar%27s_Balsam_Flickr).jpg"
+        },
+        {
+            "cale_relativa": "noapte-6.jpg",
+            "nume": "Borcane cu ceai",
+            "descriere": "Ceai verde si Pu'er pastrate in borcane de sticla.",
+            "timp": "noapte",
+            "alt": "Borcane de sticla cu ceai verde si ceai Pu'er",
+            "autor": "Vyacheslav Argenberg",
+            "licenta": "CC BY 4.0",
+            "sursa": "https://commons.wikimedia.org/wiki/File:Green_tea,_Pu%27er_tea,_Tea_from_China,_Rostov-on-Don,_Russia.jpg"
+        },
+        {
+            "cale_relativa": "noapte-7.jpg",
+            "nume": "Frunze de ceai negru",
+            "descriere": "Frunze de ceai negru uscate, gata de infuzat.",
+            "timp": "noapte",
+            "alt": "Gramada de frunze uscate de ceai negru",
+            "autor": "Oleg Guijinsky",
+            "licenta": "CC0",
+            "sursa": "https://commons.wikimedia.org/wiki/File:Blackened_tea_leaves_(Unsplash).jpg"
+        }
+    ]
+}
