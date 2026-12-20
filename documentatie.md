@@ -367,6 +367,17 @@ pagina arată la fel ca înainte. Temele se văd în zona „Anunțuri” (alert
 din pagina „Despre noi”, care se așază câte 1, 2 sau 4 pe rând, după mărimea ecranului.
 Pachetul `sass` este la versiunea 1.x, pentru că Bootstrap 5 nu se compilează cu sass 2.
 
+### 7.17 Efecte CSS
+
+Fișierul `resurse/css/efecte.css` conține efectele alese (0.25 puncte) și două bonusuri:
+- **linia orizontală (`hr`)** dintre cele două anunțuri: colțuri rotunjite, un spațiu liber în mijloc
+  (gradient cu transparent între 40% și 60%) și o steluță ✦ adăugată cu `::after`;
+- **reflexia titlului** „Despre noi”: o copie a textului (din atributul `data-text`), întoarsă sub titlu,
+  ușor blurată și estompată spre capăt, care se alungește când mouse-ul e pe titlu. Metoda funcționează în
+  orice browser modern, spre deosebire de `box-reflect`;
+- **bonus:** textul selectat are fundalul și culoarea din schema cromatică (`::selection`), iar istoricul din
+  „Despre noi” e scris pe două coloane, cu o linie despărțitoare, pe ecran mare (`column-count`).
+
 ## 8. Bibliografie
 
 1. Imagine „Plicuri de ceai” (harta de imagini) - Pixabay: https://pixabay.com/photos/tea-teabags-herbs-herbal-1132529/

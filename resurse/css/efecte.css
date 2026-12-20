@@ -1,0 +1,78 @@
+/* [E5-efecte-css] efecte CSS */
+
+/* [E5-efect-css-stilizare-hr] linie orizontala cu colturi rotunjite si o steluta in spatiul liber din mijloc */
+hr {
+    position: relative;
+    height: 0.5rem;
+    margin: 1.5rem 0;
+    border: none;
+    border-radius: 0.25rem;
+    opacity: 1;
+    overflow: visible; /* altfel steluta, mai inalta decat linia, ar fi taiata */
+    /* gradient cu transparent in mijloc: doua bare si un spatiu liber pentru steluta */
+    background: linear-gradient(to right,
+                var(--culoare-principala) 0%, var(--culoare-principala) 40%,
+                transparent 40%, transparent 60%,
+                var(--culoare-principala) 60%, var(--culoare-principala) 100%);
+}
+
+hr::after {
+    content: "\2726"; /* steluta ✦ */
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 1.5rem;
+    line-height: 1;
+    color: var(--culoare-border);
+}
+
+/* [E5-efect-css-reflexie-text] reflexia textului: copie a textului (din data-text), intoarsa sub el */
+.reflexie {
+    position: relative;
+    display: inline-block;
+    margin-bottom: 1.2em;
+}
+
+.reflexie::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    /* intoarsa fata de marginea de jos, deci apare sub text */
+    transform-origin: bottom;
+    transform: scaleY(-1);
+    opacity: 0.5;
+    /* reflexia e usor blurata */
+    filter: blur(0.1rem);
+    /* se estompeaza spre capat */
+    -webkit-mask-image: linear-gradient(to bottom, transparent 10%, black 100%);
+    mask-image: linear-gradient(to bottom, transparent 10%, black 100%);
+    pointer-events: none;
+    transition: transform var(--durata-tranzitie);
+}
+
+/* la hover, reflexia se alungeste */
+.reflexie:hover::after {
+    transform: scaleY(-1.6);
+}
+
+/* [E5-bonus-selection] textul selectat, cu culorile schemei */
+::selection {
+    background-color: var(--culoare-highlight);
+    color: var(--culoare-text);
+}
+
+/* [E5-bonus-column-count] text pe 2 coloane, cu linie despartitoare; o coloana pe ecran mediu si mic */
+.text-coloane {
+    column-count: 2;
+    column-gap: 2rem;
+    column-rule: var(--grosime-border) solid var(--culoare-highlight);
+}
+
+@media screen and (max-width: 1000px) {
+    .text-coloane {
+        column-count: 1;
+    }
+}
