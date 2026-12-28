@@ -346,10 +346,21 @@
             <% } %>
         </section>
 
-        <!-- [E2-layout] zona 6: placeholder -->
+        <!-- [E2-layout] zona 6 [E8-statistici] cifre calculate din baza de date -->
         <section id="statistici">
             <h2>Statistici</h2>
-            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+            <% if (locals.statistici) { %>
+                <ul>
+                    <li>Produse: <b><%= locals.statistici.produse %></b></li>
+                    <li>Utilizatori: <b><%= locals.statistici.utilizatori %></b></li>
+                    <li>Pagini deschise in ultimele 24 de ore: <b><%= locals.statistici.vizite %></b></li>
+                    <% if (locals.statistici.celMaiVazut) { %>
+                        <li>Cel mai vazut produs din ultimele 24 de ore: <a href="/produs/<%= locals.statistici.celMaiVazut.id %>"><%= locals.statistici.celMaiVazut.nume %></a></li>
+                    <% } %>
+                </ul>
+            <% } else { %>
+                <p>Statisticile nu sunt disponibile momentan.</p>
+            <% } %>
         </section>
 
         <!-- [E2-layout] zona 7: date despre utilizator, site si server -->

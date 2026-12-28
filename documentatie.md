@@ -481,6 +481,7 @@ Fișierul `resurse/css/efecte.css` conține efectele alese (0.25 puncte) și dou
 - **Paginile de admin** verifică dreptul utilizatorului pe server, nu doar ascund opțiunea din meniu. Pagina Utilizatori cere dreptul `administrareUtilizatori`, pe care îl are doar adminul.
 - **Resetarea parolei** creează o parolă temporară din 7 litere, trimisă pe mail. Dacă mailul nu pleacă, rămâne parola veche.
 - **Utilizatorii online** se află din tabelul `accesari`, în care se notează fiecare pagină deschisă. Cineva este online dacă a deschis o pagină în ultimele 7 minute.
+- **Statisticile** de pe prima pagină sunt calculate din baza de date la fiecare încărcare. Vizitele sunt din ultimele 24 de ore, fiindcă accesările mai vechi se șterg.
 - **Modul de mentenanță** (bonus): cu `"mentenanta": true` în `optiuni-server.json`, orice pagină este înlocuită cu un anunț. Nu e nevoie de repornirea serverului.
 
 ## 8. Bibliografie

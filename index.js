@@ -338,6 +338,29 @@ async function utilizatoriOnline() {
     }
 }
 
+// [E8-statistici] cifrele de pe prima pagina; accesarile se pastreaza doar o zi, deci vizitele sunt din ultimele 24 de ore
+async function statisticiSite() {
+    try {
+        let cifre = await client.query(
+            `SELECT (SELECT count(*) FROM produse) AS produse,
+                    (SELECT count(*) FROM utilizatori WHERE confirmat_mail) AS utilizatori,
+                    (SELECT count(*) FROM accesari WHERE data_accesare > now() - interval '1 day') AS vizite`);
+        // paginile de produs au adresa /produs/[id], deci accesarile se pot lega de tabelul produse
+        let celMaiVazut = await client.query(
+            `SELECT produse.id, produse.nume, count(*) AS vizite
+             FROM produse JOIN accesari ON accesari.pagina = '/produs/' || produse.id
+             WHERE accesari.data_accesare > now() - interval '1 day'
+             GROUP BY produse.id, produse.nume
+             ORDER BY vizite DESC, produse.nume
+             LIMIT 1`);
+        return { ...cifre.rows[0], celMaiVazut: celMaiVazut.rows[0] || null };
+    }
+    catch (eroare) {
+        console.error("Eroare la statistici:", eroare.message);
+        return null;
+    }
+}
+
 // [E6-format-entitati] valorile enumeratiei categoriilor, citite o singura data din baza de date (pentru meniu)
 obGlobal.categoriiProduse = [];
 async function initProduse() {
@@ -388,7 +411,7 @@ app.get("/favicon.ico", function (req, res) {
 // prima pagina, accesibila pe 3 cai
 app.get(["/", "/index", "/home"], async function (req, res) {
     let galerie = await imaginiGalerie();
-    res.render("pagini/index", { ...galerie, online: await utilizatoriOnline() });
+    res.render("pagini/index", { ...galerie, online: await utilizatoriOnline(), statistici: await statisticiSite() });
 });
 
 // [E5-galerie-statica] pagina dedicata galeriei
