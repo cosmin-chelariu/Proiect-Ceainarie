@@ -12,6 +12,10 @@
     </title>
 
     <link rel="stylesheet" href="/resurse/css/produse.css">
+
+    <!-- [E7-bootstrap-js] scriptul Bootstrap (deschide si inchide acordeonul) si salvarea starii -->
+    <script src="/bootstrap/bootstrap.bundle.min.js" defer></script>
+    <script src="/resurse/js/acordeon.js" defer></script>
 </head>
 
 <body>
@@ -28,7 +32,33 @@
                     <img src="/resurse/imagini/galerie/<%= produs.imagine %>" alt="<%= produs.nume %>" class="img-fluid rounded">
                 </div>
                 <div class="col-12 col-lg-6">
-                    <p class="descriere-produs"><%= produs.descriere %></p>
+                    <!-- [E7-bootstrap-js] acordeon Bootstrap; starea lui e salvata de acordeon.js -->
+                    <div class="accordion" id="acordeon-produs">
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#descriere-<%= produs.id %>" aria-expanded="false" aria-controls="descriere-<%= produs.id %>">Descriere</button>
+                            </h3>
+                            <div id="descriere-<%= produs.id %>" class="accordion-collapse collapse">
+                                <div class="accordion-body"><%= produs.descriere %></div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#ingrediente-<%= produs.id %>" aria-expanded="false" aria-controls="ingrediente-<%= produs.id %>">Ingrediente</button>
+                            </h3>
+                            <div id="ingrediente-<%= produs.id %>" class="accordion-collapse collapse">
+                                <div class="accordion-body"><%= (produs.ingrediente || []).join(", ") %></div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#preparare-<%= produs.id %>" aria-expanded="false" aria-controls="preparare-<%= produs.id %>">Mod de preparare</button>
+                            </h3>
+                            <div id="preparare-<%= produs.id %>" class="accordion-collapse collapse">
+                                <div class="accordion-body">Apa la <%= produs.temperatura_apa %> &deg;C, <%= produs.timp_infuzare %> <%= produs.timp_infuzare == 1 ? "minut" : "minute" %> de infuzare.</div>
+                            </div>
+                        </div>
+                    </div>
                     <dl class="detalii-produs">
                         <dt>Categorie</dt>
                         <dd><a href="/produse?tip=<%= produs.categorie %>"><%= numeCategorie(produs.categorie) %></a></dd>
@@ -40,16 +70,10 @@
                         <dd><%= produs.gramaj %> g</dd>
                         <dt>Tara de origine</dt>
                         <dd><%= produs.tara_origine %></dd>
-                        <dt>Ingrediente</dt>
-                        <dd><%= (produs.ingrediente || []).join(", ") %></dd>
                         <dt>Bio</dt>
                         <dd><%= produs.bio ? "da" : "nu" %></dd>
                         <dt>In magazin din</dt>
                         <dd><time datetime="<%= dataIso(produs.data_adaugare) %>"><%= formatareData(produs.data_adaugare) %></time></dd>
-                        <dt>Temperatura apei</dt>
-                        <dd><%= produs.temperatura_apa %> &deg;C</dd>
-                        <dt>Timp de infuzare</dt>
-                        <dd><%= produs.timp_infuzare %> <%= produs.timp_infuzare == 1 ? "minut" : "minute" %></dd>
                     </dl>
                     <a href="/produse" class="btn btn-primary"><i class="bi bi-arrow-left" aria-hidden="true"></i> Inapoi la produse</a>
                 </div>

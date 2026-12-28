@@ -16,3 +16,6 @@ resurse/imagini/galerie/mic/
 resurse/imagini/galerie/animata/
 resurse/imagini/galerie/produs/
 resurse/css/galerie-animata/
+
+# parola contului de e-mail al site-ului
+config-mail.json

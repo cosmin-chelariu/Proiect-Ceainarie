@@ -84,6 +84,22 @@
     box-shadow: 0 0.2rem 0.6rem var(--culoare-umbra);
 }
 
+/* [E7-bootstrap-js] acordeonul, in culorile temei curente */
+#acordeon-produs {
+    --bs-accordion-bg: var(--culoare-fundal);
+    --bs-accordion-color: var(--culoare-text);
+    --bs-accordion-border-color: var(--culoare-border);
+    --bs-accordion-btn-color: var(--culoare-text);
+    --bs-accordion-btn-bg: var(--culoare-fundal);
+    --bs-accordion-active-color: var(--culoare-text);
+    --bs-accordion-active-bg: var(--culoare-highlight);
+    margin-bottom: var(--padding-zona);
+}
+
+#acordeon-produs h3 {
+    margin: 0;
+}
+
 /* pagina unui produs */
 .detalii-produs {
     display: grid;

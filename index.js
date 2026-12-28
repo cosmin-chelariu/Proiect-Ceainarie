@@ -4,7 +4,7 @@ const path = require("path");
 const fs = require("fs");
 const sass = require("sass");
 const sharp = require("sharp");
-const { Client } = require("pg");
+const AccesBD = require("./module_proprii/accesbd.js");
 
 const app = express();
 
@@ -225,6 +225,8 @@ function afisareEroare(res, identificator, titlu, text, imagine) {
 
 // folderul static: fisierele din resurse sunt trimise asa cum sunt
 app.use("/resurse", express.static(path.join(__dirname, "resurse")));
+// [E7-bootstrap-js] scriptul Bootstrap (pentru acordeon), luat direct din pachetul instalat
+app.use("/bootstrap", express.static(path.join(__dirname, "node_modules/bootstrap/dist/js")));
 
 // IP-ul utilizatorului, disponibil in toate paginile (res.locals)
 app.use(function (req, res, next) {
@@ -232,17 +234,8 @@ app.use(function (req, res, next) {
     next();
 });
 
-// [E6-format-entitati] conexiunea la baza de date PostgreSQL, cu utilizatorul creat pentru program
-const client = new Client({
-    database: "ceainarie",
-    user: "ceainarie_app",
-    password: "s9jl6UmCu7UkpMSplPUb",
-    host: "localhost",
-    port: 5432
-});
-client.connect().then(initProduse).catch(function (eroare) {
-    console.error("Nu m-am putut conecta la baza de date:", eroare.message);
-});
+// [E7-accesbd] conexiunea la baza de date PostgreSQL, prin unica instanta a clasei AccesBD
+const client = AccesBD.getInstanta().client;
 
 // [E6-format-entitati] valorile enumeratiei categoriilor, citite o singura data din baza de date (pentru meniu)
 obGlobal.categoriiProduse = [];
@@ -252,6 +245,9 @@ async function initProduse() {
         return rand.categorie;
     });
 }
+initProduse().catch(function (eroare) {
+    console.error("Nu am putut citi categoriile de produse:", eroare.message);
+});
 
 // [E6-format-entitati] numele unei categorii pentru afisare: "ceai_de_plante" -> "ceai de plante"
 function numeCategorie(categorie) {

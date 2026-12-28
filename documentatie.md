@@ -446,6 +446,29 @@ Fișierul `resurse/css/efecte.css` conține efectele alese (0.25 puncte) și dou
 - Tema aleasă se salvează în **localStorage**, deci se păstrează pe toate paginile și la următoarea vizită. Scriptul rulează în `head`, ca pagina să nu clipească în culorile deschise.
 - La printare se folosesc mereu culorile temei deschise.
 
+### 7.23 Bannerul și cookie-urile
+
+- **Bannerul** „Acesta este un proiect scolar” este un pătrat cu latura de 25% din lățimea ecranului, fix în stânga jos. În 5 secunde crește din colț (`scale` de la 0 la 1), devine vizibil până la opacitatea 0.75 și își schimbă fundalul. `forwards` îl păstrează așa cum e la final.
+- **Pe ecran mediu și mic** nu are animație și devine o bandă în josul paginii, fiindcă un sfert din lățime ar fi prea îngust pentru text.
+- **La „Ok”** se creează cookie-ul `acceptat_banner`, valabil o săptămână. După expirare, bannerul reapare la următoarea încărcare a paginii.
+- **Al doilea cookie**, `ultimul_produs`, reține produsul deschis ultima dată. Prima pagină îl afișează cu link.
+- **Funcțiile** `setCookie`, `getCookie`, `deleteCookie` și `deleteAllCookies` sunt în `resurse/js/cookies.js`. Se pot apela și din consola browserului.
+
+### 7.24 Acordeonul și filtrele salvate
+
+- **Pagina unui produs** are un acordeon Bootstrap cu descrierea, ingredientele și modul de preparare. Inițial este închis. Ce lasă utilizatorul deschis rămâne deschis și la următoarea vizită, pentru că id-urile se salvează în `localStorage`.
+- **Pe pagina de produse**, dacă e bifat „Salveaza filtrarea”, ultima filtrare se păstrează în `localStorage` și se aplică din nou la intrarea pe pagină. Resetarea șterge filtrarea salvată.
+
+### 7.25 Clasele pentru utilizatori (folderul `module_proprii`)
+
+- **AccesBD** este singura cale prin care programul ajunge la baza de date. Folosește modelul **Singleton**: există o singură instanță, deci o singură conexiune.
+- **Condițiile** pot fi text scris de programator (`"pret>50"`) sau obiecte (`{ camp: "username", valoare: ... }`). Valorile venite de la utilizatori se dau mereu ca obiecte: ele sunt trimise separat de comandă, ca protecție la SQL injection. Un vector de vectori leagă grupurile cu OR.
+- **Drepturile** sunt valori `Symbol`, deci fiecare este unică.
+- **Rolurile** moștenesc clasa `Rol`. Adminul are toate drepturile, moderatorul doar pe cele legate de utilizatori, iar clientul vede și cumpără produse. `RolFactory` creează rolul potrivit după codul din tabel (modelul **Factory**).
+- **Utilizator** are câte o proprietate pentru fiecare coloană din tabel, verifică datele și știe să se salveze, să se modifice și să se șteargă.
+- **Parola** nu se păstrează niciodată în clar. Se criptează cu `scrypt` și cu un text aleator (`salt`), diferit la fiecare utilizator.
+- **E-mailul** se trimite cu pachetul `nodemailer`. Contul de trimitere stă în `config-mail.json`, fișier care nu ajunge pe GitHub.
+
 ## 8. Bibliografie
 
 1. Imagine „Plicuri de ceai” (harta de imagini) - Pixabay: https://pixabay.com/photos/tea-teabags-herbs-herbal-1132529/
@@ -501,3 +524,6 @@ Fișierul `resurse/css/efecte.css` conține efectele alese (0.25 puncte) și dou
     - noapte-10.jpg: „Earl Grey Tea.jpg” - Sebastian Stabinger, CC BY 3.0: https://commons.wikimedia.org/wiki/File:Earl_Grey_Tea.jpg
 20. Bootstrap Icons (iconurile butoanelor de pe pagina de produse): https://icons.getbootstrap.com
 21. Documentația pachetului node-postgres (`pg`): https://node-postgres.com
+22. Bootstrap - documentația acordeonului: https://getbootstrap.com/docs/5.3/components/accordion/
+23. Nodemailer: https://nodemailer.com
+24. MDN, „Document: cookie property”: https://developer.mozilla.org/en-US/docs/Web/API/Document/cookie

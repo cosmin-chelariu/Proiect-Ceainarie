@@ -349,6 +349,8 @@
             <h2>Despre site si server</h2>
             <!-- [E4-node] IP-ul utilizatorului, trimis de server -->
             <p>Adresa IP de la care vizitati site-ul: <b><%= locals.ip %></b></p>
+            <!-- [E7-cookie-ultimul-produs] completat de cookies.js, din cookie-ul ultimul_produs -->
+            <p id="ultimul-produs" hidden>Ultimul produs vazut: <a href="/produse">produse</a></p>
         </section>
 
         <%- include("../fragmente/galerie-statica"); %>

@@ -16,6 +16,7 @@ window.addEventListener("load", function () {
     let inpAn = document.getElementById("inp-an");
     let inpDescriere = document.getElementById("inp-descriere");
     let inpFaraIngrediente = document.getElementById("inp-fara-ingrediente");
+    let chSalveaza = document.getElementById("salveaza-filtrare");
 
     // [E6-bonus-7] textul fara diacritice si cu litere mici: "Mușețel" -> "musetel"
     // NFD desparte litera de semnul diacritic (ș -> s + virgula), apoi semnele (U+0300 - U+036F) se sterg
@@ -134,6 +135,59 @@ window.addEventListener("load", function () {
             }
         }
         actualizeazaNumar();
+
+        // [E7-filtre-persistente] se salveaza ultima filtrare facuta cu checkboxul bifat
+        if (chSalveaza.checked) {
+            salveazaFiltre();
+        }
+    }
+
+    // ---------------- [E7-filtre-persistente] salvarea filtrelor in localStorage ----------------
+
+    // valorile tuturor filtrelor, ca text JSON
+    function salveazaFiltre() {
+        let filtre = {
+            ingredient: inpIngredient.value,
+            pret: inpPret.value,
+            tara: inpTara.value,
+            bio: document.querySelector("input[name='gr-bio']:checked").value,
+            forme: Array.from(document.querySelectorAll("input[name='gr-forma']:checked")).map(function (ch) { return ch.value; }),
+            an: inpAn.value,
+            descriere: inpDescriere.value,
+            faraIngrediente: Array.from(inpFaraIngrediente.selectedOptions).map(function (opt) { return opt.value; })
+        };
+        localStorage.setItem("filtre_produse", JSON.stringify(filtre));
+    }
+
+    // la intrarea pe pagina: valorile salvate se pun inapoi in inputuri si se filtreaza
+    function restaureazaFiltre() {
+        let text = localStorage.getItem("filtre_produse");
+        if (!text) {
+            return;
+        }
+        try {
+            let filtre = JSON.parse(text);
+            inpIngredient.value = filtre.ingredient;
+            inpPret.value = filtre.pret;
+            document.getElementById("info-pret").innerHTML = "(" + inpPret.value + ")";
+            inpTara.value = filtre.tara;
+            for (let radio of document.querySelectorAll("input[name='gr-bio']")) {
+                radio.checked = radio.value == filtre.bio;
+            }
+            for (let ch of document.querySelectorAll("input[name='gr-forma']")) {
+                ch.checked = filtre.forme.includes(ch.value);
+            }
+            inpAn.value = filtre.an;
+            inpDescriere.value = filtre.descriere;
+            for (let opt of inpFaraIngrediente.options) {
+                opt.selected = filtre.faraIngrediente.includes(opt.value);
+            }
+            chSalveaza.checked = true;
+            filtreaza();
+        }
+        catch (eroare) {
+            localStorage.removeItem("filtre_produse");   // date stricate: pagina porneste cu filtrele implicite
+        }
     }
 
     // [E6-bonus-15] numarul de produse afisate si [E6-bonus-3] mesajul cand nu e niciunul
@@ -247,6 +301,10 @@ window.addEventListener("load", function () {
             input.classList.remove("is-invalid");
         }
 
+        // [E7-filtre-persistente] resetarea sterge si filtrarea salvata
+        chSalveaza.checked = false;
+        localStorage.removeItem("filtre_produse");
+
         // toate produsele, in ordinea initiala
         let container = document.getElementById("produse");
         produse.sort(function (a, b) {
@@ -258,4 +316,6 @@ window.addEventListener("load", function () {
         }
         actualizeazaNumar();
     };
+
+    restaureazaFiltre();
 });
