@@ -24,7 +24,9 @@ const Drepturi = Object.freeze({
     /** dreptul de a sterge produse */
     stergereProduse: Symbol("stergereProduse"),
     /** dreptul de a cumpara produse */
-    cumparareProduse: Symbol("cumparareProduse")
+    cumparareProduse: Symbol("cumparareProduse"),
+    // [E8-administrare] pagina Utilizatori cu resetarea parolelor: doar pentru administrator (moderatorul nu il primeste)
+    administrareUtilizatori: Symbol("administrareUtilizatori")
 });
 
 module.exports = Drepturi;

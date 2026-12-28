@@ -12,15 +12,8 @@
     }
 }
 
-/* comutatorul de tema, in coltul din dreapta-sus al headerului */
-header {
-    position: relative;
-}
-
+/* comutatorul de tema, in dreapta sus (randul e aranjat in header.css) */
 #comutator-tema {
-    position: absolute;
-    top: var(--padding-zona);
-    right: var(--padding-zona);
     margin: 0;
     font-size: 1.25rem;
 }
@@ -43,14 +36,6 @@ html.dark #comutator-tema .icon-dark {
 html.dark .btn-outline-primary {
     --bs-btn-color: #A8C66C;
     --bs-btn-border-color: #A8C66C;
-}
-
-/* pe telefon titlul ocupa toata latimea, deci comutatorul coboara pe randul iconului de meniu */
-@media screen and (max-width: 700px) {
-    #comutator-tema {
-        position: static;
-        float: right;
-    }
 }
 
 /* comutatorul nu are rost pe hartie */

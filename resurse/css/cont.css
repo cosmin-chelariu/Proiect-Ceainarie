@@ -1,0 +1,35 @@
+/* [E8-utilizatori] paginile de cont si de administrare */
+
+/* nu folosesc gridul cu zone al primei pagini */
+#pagina-cont {
+    display: block;
+}
+
+/* campurile obligatorii gresite */
+#probleme-client ul,
+#pagina-cont .alert ul {
+    margin-bottom: 0;
+}
+
+.poza-profil {
+    width: 7.5rem;
+    min-width: 0;
+    height: 7.5rem;
+    margin-bottom: var(--spatiu-text);
+    border: var(--grosime-border-groasa) solid var(--culoare-border);
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* tabelele Bootstrap, in culorile temei curente */
+#pagina-cont .table {
+    --bs-table-bg: var(--culoare-fundal);
+    --bs-table-color: var(--culoare-text);
+    --bs-table-striped-color: var(--culoare-text);
+    --bs-table-hover-color: var(--culoare-text);
+    --bs-table-border-color: var(--culoare-border);
+}
+
+#pagina-cont .table thead {
+    --bs-table-bg: var(--culoare-highlight);
+}

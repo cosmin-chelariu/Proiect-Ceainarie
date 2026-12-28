@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ro">
+
+<head>
+    <%- include("../fragmente/head"); %>
+
+    <meta name="keywords" content="ceainarie, magazin online de ceai, inregistrare">
+    <meta name="description" content="Creati un cont la Ceainaria Frunza Verde.">
+
+    <title>
+        Ceainaria Frunza Verde - inregistrare
+    </title>
+
+    <link rel="stylesheet" href="/resurse/css/cont.css">
+
+    <!-- [E8-utilizatori] verificarile din browser -->
+    <script src="/resurse/js/formular-cont.js" defer></script>
+</head>
+
+<body>
+
+    <%- include("../fragmente/header"); %>
+
+    <main id="pagina-cont">
+        <!-- [E8-utilizatori] formularul de inregistrare; multipart, ca sa poata trimite si poza -->
+        <section>
+            <h2>Inregistrare</h2>
+            <% if (locals.probleme.length > 0) { %>
+                <div class="alert alert-danger" role="alert">
+                    <p>Inregistrarea nu s-a putut face:</p>
+                    <ul>
+                        <% for (let problema of locals.probleme) { %>
+                            <li><%= problema %></li>
+                        <% } %>
+                    </ul>
+                </div>
+            <% } %>
+            <form id="formular-cont" action="/inregistrare" method="post" enctype="multipart/form-data">
+                <div class="row g-3">
+                    <div class="col-12 col-md-6">
+                        <label for="inp-username" class="form-label">Username *</label>
+                        <input type="text" class="form-control" id="inp-username" name="username" value="<%= locals.valori.username || "" %>" aria-describedby="ajutor-username" maxlength="10" autocomplete="username" required>
+                        <div class="form-text" id="ajutor-username">Cel mult 10 caractere, incepe cu o litera, iar ultimele 4 caractere sunt cifre. De exemplu: ceai1234</div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <label for="inp-nume" class="form-label">Nume *</label>
+                        <input type="text" class="form-control" id="inp-nume" name="nume" value="<%= locals.valori.nume || "" %>" aria-describedby="ajutor-nume" maxlength="100" autocomplete="family-name" required>
+                        <div class="form-text" id="ajutor-nume">Incepe cu litera mare.</div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <label for="inp-prenume" class="form-label">Prenume *</label>
+                        <input type="text" class="form-control" id="inp-prenume" name="prenume" value="<%= locals.valori.prenume || "" %>" aria-describedby="ajutor-prenume" maxlength="100" autocomplete="given-name" required>
+                        <div class="form-text" id="ajutor-prenume">Incepe cu litera mare.</div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <label for="inp-email" class="form-label">E-mail *</label>
+                        <input type="email" class="form-control" id="inp-email" name="email" value="<%= locals.valori.email || "" %>" maxlength="100" autocomplete="email" required>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <label for="inp-parola" class="form-label">Parola *</label>
+                        <input type="password" class="form-control" id="inp-parola" name="parola" aria-describedby="ajutor-parola" autocomplete="new-password" required>
+                        <div class="form-text" id="ajutor-parola">Cel putin 8 caractere, cu litere mari, litere mici si cifre.</div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <label for="inp-parola2" class="form-label">Reintroduceti parola *</label>
+                        <input type="password" class="form-control" id="inp-parola2" name="parola2" autocomplete="new-password" required>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <label for="inp-data_nasterii" class="form-label">Data nasterii</label>
+                        <input type="date" class="form-control" id="inp-data_nasterii" name="data_nasterii" value="<%= locals.valori.data_nasterii instanceof Date ? dataIso(locals.valori.data_nasterii) : (locals.valori.data_nasterii || "") %>">
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <label for="inp-ocupatie" class="form-label">Ocupatie</label>
+                        <input type="text" class="form-control" id="inp-ocupatie" name="ocupatie" value="<%= locals.valori.ocupatie || "" %>" maxlength="100">
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <label for="inp-culoare_chat" class="form-label">Culoare pentru chat</label>
+                        <input type="color" class="form-control form-control-color" id="inp-culoare_chat" name="culoare_chat" value="<%= /^#/.test(locals.valori.culoare_chat) ? locals.valori.culoare_chat : "#000000" %>">
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <p class="form-label mb-2">Tema preferata</p>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" name="tema_site" id="tema-light" value="light" <%= locals.valori.tema_site == "dark" ? "" : "checked" %>>
+                            <label class="form-check-label" for="tema-light">deschisa</label>
+                        </div>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" name="tema_site" id="tema-dark" value="dark" <%= locals.valori.tema_site == "dark" ? "checked" : "" %>>
+                            <label class="form-check-label" for="tema-dark">intunecata</label>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <label for="inp-poza" class="form-label">Poza (cel mult 5 MB)</label>
+                        <input type="file" class="form-control" id="inp-poza" name="poza" accept="image/*">
+                    </div>
+                </div>
+                <div id="probleme-client" class="alert alert-danger mt-3" role="alert" hidden></div>
+                <p class="mt-3">Prin crearea contului acceptati <a href="/termeni-si-conditii">termenii si conditiile</a> si <a href="/politica-de-confidentialitate">politica de confidentialitate</a>.</p>
+                <button type="submit" class="btn btn-primary">Creeaza contul</button>
+            </form>
+        </section>
+    </main>
+
+    <%- include("../fragmente/footer"); %>
+</body>
+
+</html>

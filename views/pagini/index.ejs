@@ -332,10 +332,18 @@
             </section>
         </div>
 
-        <!-- [E2-layout] zona 5: placeholder -->
+        <!-- [E2-layout] zona 5 [E8-online] utilizatorii activi in ultimele 7 minute; in title, vechimea pe site -->
         <section id="online">
             <h2>Utilizatori online</h2>
-            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+            <% if ((locals.online || []).length > 0) { %>
+                <ul>
+                    <% for (let u of locals.online) { %>
+                        <li title="Pe site de <%= u.zile %> <%= u.zile == 1 ? "zi" : "zile" %>"><%= u.username %> - <%= u.prenume %></li>
+                    <% } %>
+                </ul>
+            <% } else { %>
+                <p>Niciun utilizator online.</p>
+            <% } %>
         </section>
 
         <!-- [E2-layout] zona 6: placeholder -->

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ro">
+
+<head>
+    <%- include("../fragmente/head"); %>
+
+    <meta name="keywords" content="ceainarie, magazin online de ceai, stergere cont">
+    <meta name="description" content="Stergerea contului de utilizator.">
+
+    <title>
+        Ceainaria Frunza Verde - stergere cont
+    </title>
+
+    <link rel="stylesheet" href="/resurse/css/cont.css">
+</head>
+
+<body>
+
+    <%- include("../fragmente/header"); %>
+
+    <main id="pagina-cont">
+        <!-- [E8-utilizatori] stergerea contului, doar cu parola corecta -->
+        <section>
+            <h2>Stergerea contului</h2>
+            <% if (locals.probleme.length > 0) { %>
+                <div class="alert alert-danger" role="alert">
+                    <p>Contul nu s-a putut sterge:</p>
+                    <ul>
+                        <% for (let problema of locals.probleme) { %>
+                            <li><%= problema %></li>
+                        <% } %>
+                    </ul>
+                </div>
+            <% } %>
+            <p>Contul <b><%= locals.utilizator.username %></b> si toate datele lui vor fi sterse definitiv. Pentru confirmare, scrieti parola.</p>
+            <form action="/stergere-cont" method="post">
+                <div class="row g-3">
+                    <div class="col-12 col-md-6">
+                        <label for="inp-parola" class="form-label">Parola</label>
+                        <input type="password" class="form-control" id="inp-parola" name="parola" autocomplete="current-password" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-danger mt-3">Sterge contul definitiv</button>
+                <a href="/profil" class="btn btn-secondary mt-3">Renunta</a>
+            </form>
+        </section>
+    </main>
+
+    <%- include("../fragmente/footer"); %>
+</body>
+
+</html>

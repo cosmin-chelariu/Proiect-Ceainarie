@@ -38,6 +38,7 @@ body {
 
 .meniu {
     display: flex;
+    flex-wrap: wrap;   // [E8-utilizatori] administratorul are 7 optiuni: daca nu incap, trec pe randul urmator
     margin: 0;
     padding: 0;
     list-style: none;

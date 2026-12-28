@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ro">
+
+<head>
+    <%- include("../fragmente/head"); %>
+
+    <meta name="keywords" content="ceainarie, magazin online de ceai, produs">
+    <meta name="description" content="Adaugarea sau modificarea unui produs.">
+
+    <title>
+        Ceainaria Frunza Verde - produs
+    </title>
+
+    <link rel="stylesheet" href="/resurse/css/cont.css">
+</head>
+
+<body>
+
+    <%- include("../fragmente/header"); %>
+
+    <main id="pagina-cont">
+        <!-- [E8-administrare] acelasi formular pentru adaugare si modificare -->
+        <section>
+            <h2><%= locals.idProdus ? "Modificare produs" : "Produs nou" %></h2>
+            <% if (locals.probleme.length > 0) { %>
+                <div class="alert alert-danger" role="alert">
+                    <p>Produsul nu s-a putut salva:</p>
+                    <ul>
+                        <% for (let problema of locals.probleme) { %>
+                            <li><%= problema %></li>
+                        <% } %>
+                    </ul>
+                </div>
+            <% } %>
+            <form action="/administrare/produs<%= locals.idProdus ? "/" + locals.idProdus : "" %>" method="post">
+                <div class="row g-3">
+                    <div class="col-12 col-md-6">
+                        <label for="inp-nume" class="form-label">Nume *</label>
+                        <input type="text" class="form-control" id="inp-nume" name="nume" value="<%= locals.valori.nume || "" %>" maxlength="50" required>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <label for="inp-tara_origine" class="form-label">Tara de origine *</label>
+                        <input type="text" class="form-control" id="inp-tara_origine" name="tara_origine" value="<%= locals.valori.tara_origine || "" %>" maxlength="30" required>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <label for="inp-categorie" class="form-label">Categorie *</label>
+                        <select class="form-select" id="inp-categorie" name="categorie" required>
+                            <% for (let valoare of locals.optiuni.categorii) { %>
+                                <option value="<%= valoare %>" <%= valoare == locals.valori.categorie ? "selected" : "" %>><%= numeCategorie(valoare) %></option>
+                            <% } %>
+                        </select>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <label for="inp-forma" class="form-label">Forma *</label>
+                        <select class="form-select" id="inp-forma" name="forma" required>
+                            <% for (let valoare of locals.optiuni.forme) { %>
+                                <option value="<%= valoare %>" <%= valoare == locals.valori.forma ? "selected" : "" %>><%= numeCategorie(valoare) %></option>
+                            <% } %>
+                        </select>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <label for="inp-imagine" class="form-label">Imagine * (din resurse/imagini/galerie)</label>
+                        <select class="form-select" id="inp-imagine" name="imagine" required>
+                            <% for (let valoare of locals.optiuni.imagini) { %>
+                                <option value="<%= valoare %>" <%= valoare == locals.valori.imagine ? "selected" : "" %>><%= numeCategorie(valoare) %></option>
+                            <% } %>
+                        </select>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <label for="inp-pret" class="form-label">Pret (lei) *</label>
+                        <input type="number" class="form-control" id="inp-pret" name="pret" value="<%= locals.valori.pret || "" %>" min="0" step="0.01" required>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <label for="inp-gramaj" class="form-label">Gramaj (g) *</label>
+                        <input type="number" class="form-control" id="inp-gramaj" name="gramaj" value="<%= locals.valori.gramaj || "" %>" min="1" step="1" required>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <label for="inp-ingrediente" class="form-label">Ingrediente, separate prin virgula</label>
+                        <input type="text" class="form-control" id="inp-ingrediente" name="ingrediente" value="<%= locals.valori.ingrediente || "" %>">
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <label for="inp-temperatura_apa" class="form-label">Temperatura apei (grade Celsius)</label>
+                        <input type="number" class="form-control" id="inp-temperatura_apa" name="temperatura_apa" value="<%= locals.valori.temperatura_apa ?? "" %>" min="0" max="100">
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <label for="inp-timp_infuzare" class="form-label">Timp de infuzare (minute)</label>
+                        <input type="number" class="form-control" id="inp-timp_infuzare" name="timp_infuzare" value="<%= locals.valori.timp_infuzare || "" %>" min="1" max="600">
+                    </div>
+                    <div class="col-12">
+                        <label for="inp-descriere" class="form-label">Descriere</label>
+                        <textarea class="form-control" id="inp-descriere" name="descriere" rows="3"><%= locals.valori.descriere || "" %></textarea>
+                    </div>
+                    <div class="col-12">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="inp-bio" name="bio" value="da" <%= locals.valori.bio == "da" ? "checked" : "" %>>
+                            <label class="form-check-label" for="inp-bio">Produs bio</label>
+                        </div>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary mt-3">Salveaza</button>
+                <a href="/administrare" class="btn btn-secondary mt-3">Renunta</a>
+            </form>
+        </section>
+    </main>
+
+    <%- include("../fragmente/footer"); %>
+</body>
+
+</html>

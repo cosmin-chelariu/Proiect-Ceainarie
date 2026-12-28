@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ro">
+
+<head>
+    <%- include("../fragmente/head"); %>
+
+    <meta name="keywords" content="ceainarie, magazin online de ceai, profil">
+    <meta name="description" content="Datele contului de utilizator.">
+
+    <title>
+        Ceainaria Frunza Verde - profil
+    </title>
+
+    <link rel="stylesheet" href="/resurse/css/cont.css">
+
+    <!-- [E8-utilizatori] verificarile din browser -->
+    <script src="/resurse/js/formular-cont.js" defer></script>
+</head>
+
+<body>
+
+    <%- include("../fragmente/header"); %>
+
+    <main id="pagina-cont">
+        <!-- [E8-utilizatori] profilul: datele din tabel, deja completate -->
+        <section>
+            <h2>Profilul meu</h2>
+            <% if (locals.mesajProfil) { %>
+                <p class="alert alert-success" role="status"><%= locals.mesajProfil %></p>
+            <% } %>
+            <% if (locals.probleme.length > 0) { %>
+                <div class="alert alert-danger" role="alert">
+                    <p>Modificarea nu s-a putut face:</p>
+                    <ul>
+                        <% for (let problema of locals.probleme) { %>
+                            <li><%= problema %></li>
+                        <% } %>
+                    </ul>
+                </div>
+            <% } %>
+            <img class="poza-profil" src="<%= locals.utilizator.imagine || "/resurse/imagini/utilizator-implicit.svg" %>" width="120" height="120" alt="Poza de profil">
+            <form id="formular-cont" action="/profil" method="post" enctype="multipart/form-data">
+                <div class="row g-3">
+                    <div class="col-12 col-md-6">
+                        <label for="inp-username" class="form-label">Username (nu se poate schimba)</label>
+                        <input type="text" class="form-control" id="inp-username" name="username" value="<%= locals.valori.username || "" %>" readonly>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <label for="inp-nume" class="form-label">Nume *</label>
+                        <input type="text" class="form-control" id="inp-nume" name="nume" value="<%= locals.valori.nume || "" %>" aria-describedby="ajutor-nume" maxlength="100" autocomplete="family-name" required>
+                        <div class="form-text" id="ajutor-nume">Incepe cu litera mare.</div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <label for="inp-prenume" class="form-label">Prenume *</label>
+                        <input type="text" class="form-control" id="inp-prenume" name="prenume" value="<%= locals.valori.prenume || "" %>" aria-describedby="ajutor-prenume" maxlength="100" autocomplete="given-name" required>
+                        <div class="form-text" id="ajutor-prenume">Incepe cu litera mare.</div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <label for="inp-email" class="form-label">E-mail *</label>
+                        <input type="email" class="form-control" id="inp-email" name="email" value="<%= locals.valori.email || "" %>" maxlength="100" autocomplete="email" required>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <label for="inp-data_nasterii" class="form-label">Data nasterii</label>
+                        <input type="date" class="form-control" id="inp-data_nasterii" name="data_nasterii" value="<%= locals.valori.data_nasterii instanceof Date ? dataIso(locals.valori.data_nasterii) : (locals.valori.data_nasterii || "") %>">
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <label for="inp-ocupatie" class="form-label">Ocupatie</label>
+                        <input type="text" class="form-control" id="inp-ocupatie" name="ocupatie" value="<%= locals.valori.ocupatie || "" %>" maxlength="100">
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <label for="inp-culoare_chat" class="form-label">Culoare pentru chat</label>
+                        <input type="color" class="form-control form-control-color" id="inp-culoare_chat" name="culoare_chat" value="<%= /^#/.test(locals.valori.culoare_chat) ? locals.valori.culoare_chat : "#000000" %>">
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <p class="form-label mb-2">Tema preferata</p>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" name="tema_site" id="tema-light" value="light" <%= locals.valori.tema_site == "dark" ? "" : "checked" %>>
+                            <label class="form-check-label" for="tema-light">deschisa</label>
+                        </div>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" name="tema_site" id="tema-dark" value="dark" <%= locals.valori.tema_site == "dark" ? "checked" : "" %>>
+                            <label class="form-check-label" for="tema-dark">intunecata</label>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <label for="inp-poza" class="form-label">Poza (cel mult 5 MB)</label>
+                        <input type="file" class="form-control" id="inp-poza" name="poza" accept="image/*">
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <label for="inp-parola_noua" class="form-label">Parola noua (gol = ramane cea veche)</label>
+                        <input type="password" class="form-control" id="inp-parola_noua" name="parola_noua" aria-describedby="ajutor-parola_noua" autocomplete="new-password">
+                        <div class="form-text" id="ajutor-parola_noua">Cel putin 8 caractere, cu litere mari, litere mici si cifre.</div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <label for="inp-parola_noua2" class="form-label">Reintroduceti parola noua</label>
+                        <input type="password" class="form-control" id="inp-parola_noua2" name="parola_noua2" autocomplete="new-password">
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <label for="inp-parola" class="form-label">Parola actuala *</label>
+                        <input type="password" class="form-control" id="inp-parola" name="parola" aria-describedby="ajutor-parola" autocomplete="current-password" required>
+                        <div class="form-text" id="ajutor-parola">Necesara pentru orice modificare.</div>
+                    </div>
+                </div>
+                <div id="probleme-client" class="alert alert-danger mt-3" role="alert" hidden></div>
+                <button type="submit" class="btn btn-primary mt-3">Salveaza modificarile</button>
+                <a href="/stergere-cont" class="btn btn-secondary mt-3">Sterge contul</a>
+            </form>
+        </section>
+    </main>
+
+    <%- include("../fragmente/footer"); %>
+</body>
+
+</html>

@@ -4,7 +4,13 @@ const path = require("path");
 const fs = require("fs");
 const sass = require("sass");
 const sharp = require("sharp");
+const crypto = require("crypto");
+const session = require("express-session");
 const AccesBD = require("./module_proprii/accesbd.js");
+const Utilizator = require("./module_proprii/utilizator.js");
+const Drepturi = require("./module_proprii/drepturi.js");
+const ruteUtilizatori = require("./rute/utilizatori.js");
+const ruteAdministrare = require("./rute/administrare.js");
 
 const app = express();
 
@@ -25,7 +31,7 @@ console.log("Calea fisierului index.js (__filename):", __filename);
 console.log("Folderul de lucru (process.cwd()):", process.cwd());
 
 // folderele pe care le genereaza aplicatia; daca nu exista, sunt create
-const vect_foldere = ["temp", "backup"];
+const vect_foldere = ["temp", "backup", "poze_uploadate"];
 for (let folder of vect_foldere) {
     let caleFolder = path.join(__dirname, folder);
     if (!fs.existsSync(caleFolder)) {
@@ -228,6 +234,25 @@ app.use("/resurse", express.static(path.join(__dirname, "resurse")));
 // [E7-bootstrap-js] scriptul Bootstrap (pentru acordeon), luat direct din pachetul instalat
 app.use("/bootstrap", express.static(path.join(__dirname, "node_modules/bootstrap/dist/js")));
 
+// [E8-utilizatori] pozele utilizatorilor
+app.use("/poze_uploadate", express.static(path.join(__dirname, "poze_uploadate")));
+
+// [E8-bonus-mentenanta] daca in optiuni-server.json "mentenanta" e true, orice pagina e inlocuita cu un anunt
+app.use(function (req, res, next) {
+    let optiuni = { mentenanta: false };
+    try {
+        optiuni = JSON.parse(fs.readFileSync(path.join(__dirname, "optiuni-server.json")).toString("utf-8"));
+    }
+    catch (eroare) {
+        console.error("Eroare la citirea optiuni-server.json:", eroare.message);
+    }
+    if (optiuni.mentenanta === true) {
+        res.status(503).render("conturi/mentenanta");
+        return;
+    }
+    next();
+});
+
 // IP-ul utilizatorului, disponibil in toate paginile (res.locals)
 app.use(function (req, res, next) {
     res.locals.ip = req.ip;
@@ -236,6 +261,82 @@ app.use(function (req, res, next) {
 
 // [E7-accesbd] conexiunea la baza de date PostgreSQL, prin unica instanta a clasei AccesBD
 const client = AccesBD.getInstanta().client;
+
+// [E8-utilizatori] sesiunea: browserul tine doar un id intr-un cookie, datele raman pe server
+app.use(session({
+    secret: crypto.randomBytes(32).toString("hex"),   // semneaza cookie-ul; altul la fiecare pornire a serverului
+    resave: false,
+    saveUninitialized: false,
+    cookie: { httpOnly: true, sameSite: "lax" }   // JavaScript nu-l poate citi; nu se trimite din formularele altor site-uri
+}));
+
+// datele din formularele simple (fara fisiere) ajung in req.body
+app.use(express.urlencoded({ extended: false }));
+
+// [E8-utilizatori] utilizatorul logat se citeste din tabel la fiecare cerere, deci cu datele si rolul la zi
+app.locals.Drepturi = Drepturi;
+app.use(async function (req, res, next) {
+    req.utilizator = null;
+    if (req.session.username) {
+        try {
+            req.utilizator = await Utilizator.getUtilizDupaUsernameAsync(req.session.username);
+        }
+        catch (eroare) {
+            console.error("Eroare la citirea utilizatorului logat:", eroare.message);
+        }
+    }
+    res.locals.utilizator = req.utilizator;
+
+    // mesajele lasate de cererea anterioara (de exemplu "Parola gresita") se afiseaza o singura data
+    res.locals.mesaj = req.session.mesaj;
+    res.locals.mesajEroare = req.session.mesajEroare;
+    if (req.method == "GET") {
+        delete req.session.mesaj;
+        delete req.session.mesajEroare;
+    }
+    next();
+});
+
+// [E8-online] fiecare pagina ceruta se noteaza in tabelul accesari
+app.use(async function (req, res, next) {
+    if (req.method == "GET" && req.path != "/favicon.ico") {
+        try {
+            await client.query("INSERT INTO accesari (ip, user_id, pagina) VALUES ($1, $2, $3)",
+                [req.ip, req.utilizator ? req.utilizator.id : null, req.path.slice(0, 500)]);
+        }
+        catch (eroare) {
+            console.error("Eroare la salvarea accesarii:", eroare.message);
+        }
+    }
+    next();
+});
+
+// [E8-online] accesarile mai vechi de o zi se sterg la pornire si apoi la fiecare ora
+function stergeAccesariVechi() {
+    AccesBD.getInstanta().delete({ tabel: "accesari", conditii: ["data_accesare < now() - interval '1 day'"] }, function (err) {
+        if (err) {
+            console.error("Eroare la stergerea accesarilor vechi:", err.message);
+        }
+    });
+}
+stergeAccesariVechi();
+setInterval(stergeAccesariVechi, 60 * 60 * 1000);
+
+// [E8-online] utilizatorii cu activitate in ultimele 7 minute, alfabetic, cu vechimea in zile
+async function utilizatoriOnline() {
+    try {
+        let rezultat = await client.query(
+            `SELECT username, prenume, EXTRACT(DAY FROM now() - data_adaugare)::int AS zile
+             FROM utilizatori
+             WHERE id IN (SELECT user_id FROM accesari WHERE data_accesare > now() - interval '7 minutes')
+             ORDER BY username`);
+        return rezultat.rows;
+    }
+    catch (eroare) {
+        console.error("Eroare la utilizatorii online:", eroare.message);
+        return [];
+    }
+}
 
 // [E6-format-entitati] valorile enumeratiei categoriilor, citite o singura data din baza de date (pentru meniu)
 obGlobal.categoriiProduse = [];
@@ -287,7 +388,7 @@ app.get("/favicon.ico", function (req, res) {
 // prima pagina, accesibila pe 3 cai
 app.get(["/", "/index", "/home"], async function (req, res) {
     let galerie = await imaginiGalerie();
-    res.render("pagini/index", galerie);
+    res.render("pagini/index", { ...galerie, online: await utilizatoriOnline() });
 });
 
 // [E5-galerie-statica] pagina dedicata galeriei
@@ -379,6 +480,10 @@ app.get("/produs/:id", async function (req, res) {
         afisareEroare(res);
     }
 });
+
+// [E8-utilizatori] [E8-administrare] rutele din folderul rute
+app.use(ruteUtilizatori(afisareEroare));
+app.use(ruteAdministrare(afisareEroare));
 
 // orice alta cerere: /pagina -> views/pagini/pagina.ejs (trebuie sa fie ultimul app.get)
 app.get("/*pagina", function (req, res) {

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ro">
+
+<head>
+    <%- include("../fragmente/head"); %>
+
+    <meta name="keywords" content="ceainarie, magazin online de ceai, administrare">
+    <meta name="description" content="Administrarea produselor.">
+
+    <title>
+        Ceainaria Frunza Verde - administrare
+    </title>
+
+    <link rel="stylesheet" href="/resurse/css/cont.css">
+
+    <!-- [E8-utilizatori] verificarile din browser -->
+    <script src="/resurse/js/formular-cont.js" defer></script>
+</head>
+
+<body>
+
+    <%- include("../fragmente/header"); %>
+
+    <main id="pagina-cont">
+        <!-- [E8-administrare] lista produselor, cu modificare, stergere si adaugare -->
+        <section>
+            <h2>Administrarea produselor</h2>
+            <p><a href="/administrare/produs" class="btn btn-primary"><i class="bi bi-plus-lg" aria-hidden="true"></i> Adauga un produs</a></p>
+            <div class="table-responsive">
+                <table class="table table-striped table-hover table-bordered align-middle">
+                    <thead>
+                        <tr>
+                            <th scope="col">nume</th>
+                            <th scope="col">categorie</th>
+                            <th scope="col">forma</th>
+                            <th scope="col">pret</th>
+                            <th scope="col">operatii</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% for (let produs of locals.produse) { %>
+                            <tr>
+                                <td><a href="/produs/<%= produs.id %>"><%= produs.nume %></a></td>
+                                <td><%= numeCategorie(produs.categorie) %></td>
+                                <td><%= numeCategorie(produs.forma) %></td>
+                                <td><%= produs.pret %> lei</td>
+                                <td>
+                                    <form action="/administrare/stergere/<%= produs.id %>" method="post" class="formular-stergere" data-nume="<%= produs.nume %>">
+                                        <a href="/administrare/produs/<%= produs.id %>" class="btn btn-primary btn-sm">Modifica</a>
+                                        <button type="submit" class="btn btn-danger btn-sm">Sterge</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        <% } %>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <%- include("../fragmente/footer"); %>
+</body>
+
+</html>

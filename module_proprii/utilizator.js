@@ -80,10 +80,10 @@ class Utilizator {
     }
 
     /**
-     * Toate verificarile, inainte de salvare.
-     * @throws {Error} cu motivele pentru care datele nu sunt bune
+     * Toate verificarile, cu motivele pentru care datele nu sunt bune.
+     * @returns {string[]} vectorul e gol daca totul e corect
      */
-    #verificaDate() {
+    problemeDate() {
         let probleme = [];
         if (!this.verificaUsername()) {
             probleme.push("Username-ul trebuie sa aiba cel mult 10 caractere, sa inceapa cu o litera si sa se termine cu 4 cifre.");
@@ -100,8 +100,19 @@ class Utilizator {
         if (!this.parola) {
             probleme.push("Parola lipseste.");
         }
+        return probleme;
+    }
+
+    /**
+     * Verificarea dinainte de salvare.
+     * @throws {Error} daca datele nu sunt bune; motivele sunt si in proprietatea probleme a erorii
+     */
+    #verificaDate() {
+        let probleme = this.problemeDate();
         if (probleme.length > 0) {
-            throw new Error(probleme.join(" "));
+            let eroare = new Error(probleme.join(" "));
+            eroare.probleme = probleme;
+            throw eroare;
         }
     }
 
@@ -120,10 +131,11 @@ class Utilizator {
     /**
      * Pune utilizatorului o parola noua, criptata cu un salt nou (fara sa salveze in tabel).
      * @param {string} parola parola necriptata
+     * @param {boolean} [verificaFormat] false doar pentru parolele temporare generate de program
      * @throws {Error} daca parola nu respecta formatul
      */
-    seteazaParola(parola) {
-        if (!Utilizator.verificaFormatParola(parola)) {
+    seteazaParola(parola, verificaFormat = true) {
+        if (verificaFormat && !Utilizator.verificaFormatParola(parola)) {
             throw new Error("Parola trebuie sa aiba cel putin 8 caractere, cu litere mari, litere mici si cifre.");
         }
         this.salt = crypto.randomBytes(16).toString("hex");
@@ -353,7 +365,7 @@ class Utilizator {
             auth: { user: config.user, pass: config.pass }
         });
         await transport.sendMail({
-            from: config.user,
+            from: { name: "Ceainaria Frunza Verde", address: config.user },
             to: this.email,
             subject: subiect,
             text: mesajText,

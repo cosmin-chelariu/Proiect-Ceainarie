@@ -469,6 +469,20 @@ Fișierul `resurse/css/efecte.css` conține efectele alese (0.25 puncte) și dou
 - **Parola** nu se păstrează niciodată în clar. Se criptează cu `scrypt` și cu un text aleator (`salt`), diferit la fiecare utilizator.
 - **E-mailul** se trimite cu pachetul `nodemailer`. Contul de trimitere stă în `config-mail.json`, fișier care nu ajunge pe GitHub.
 
+### 7.26 Sistemul de utilizatori
+
+- **Paginile** sunt în `views/conturi`, iar rutele în folderul `rute`: `utilizatori.js` (cont) și `administrare.js` (admin). `index.js` le adaugă cu `app.use`.
+- **Înregistrarea** se verifică de două ori: în browser, pentru un răspuns rapid, și pe server, fiindcă verificările din browser pot fi ocolite. Toate problemele găsite se afișează odată.
+- **Verificările alese de noi:** numele și prenumele încep cu literă mare, iar parola are cel puțin 8 caractere, cu litere mari, litere mici și cifre.
+- **Poza** este deschisă cu `sharp`, deci un fișier care doar pretinde că e imagine este respins. Se salvează ca `poze_uploadate/[id]/poza.png`, iar în tabel ajunge doar calea.
+- **Confirmarea:** linkul din mail conține un token aleator, salvat și în tabel. Contul se poate folosi doar după deschiderea linkului. Dacă mailul nu poate fi trimis, contul nu se creează.
+- **Sesiunea:** după login, browserul primește un cookie cu un id semnat, iar datele rămân pe server. La repornirea serverului, utilizatorii trebuie să se logheze din nou.
+- **Profilul** cere parola actuală pentru orice modificare și trimite noile date pe mail.
+- **Paginile de admin** verifică dreptul utilizatorului pe server, nu doar ascund opțiunea din meniu. Pagina Utilizatori cere dreptul `administrareUtilizatori`, pe care îl are doar adminul.
+- **Resetarea parolei** creează o parolă temporară din 7 litere, trimisă pe mail. Dacă mailul nu pleacă, rămâne parola veche.
+- **Utilizatorii online** se află din tabelul `accesari`, în care se notează fiecare pagină deschisă. Cineva este online dacă a deschis o pagină în ultimele 7 minute.
+- **Modul de mentenanță** (bonus): cu `"mentenanta": true` în `optiuni-server.json`, orice pagină este înlocuită cu un anunț. Nu e nevoie de repornirea serverului.
+
 ## 8. Bibliografie
 
 1. Imagine „Plicuri de ceai” (harta de imagini) - Pixabay: https://pixabay.com/photos/tea-teabags-herbs-herbal-1132529/
@@ -527,3 +541,5 @@ Fișierul `resurse/css/efecte.css` conține efectele alese (0.25 puncte) și dou
 22. Bootstrap - documentația acordeonului: https://getbootstrap.com/docs/5.3/components/accordion/
 23. Nodemailer: https://nodemailer.com
 24. MDN, „Document: cookie property”: https://developer.mozilla.org/en-US/docs/Web/API/Document/cookie
+25. express-session: https://github.com/expressjs/session
+26. formidable: https://github.com/node-formidable/formidable
