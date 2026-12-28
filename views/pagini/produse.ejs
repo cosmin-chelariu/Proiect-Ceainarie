@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ro">
+
+<head>
+    <%- include("../fragmente/head"); %>
+
+    <meta name="keywords" content="ceainarie, ceai verde, ceai negru, ceai de plante, magazin online de ceai">
+    <meta name="description" content="Produsele ceainariei Frunza Verde: ceai verde, ceai negru, ceai de plante si ceai de fructe, cu filtre si sortare.">
+
+    <title>
+        Ceainaria Frunza Verde - produse
+    </title>
+
+    <!-- [E6-format-entitati] stilul si scriptul paginii de produse -->
+    <link rel="stylesheet" href="/resurse/css/produse.css">
+    <script src="/resurse/js/produse.js" defer></script>
+</head>
+
+<body>
+
+    <%- include("../fragmente/header"); %>
+
+    <main id="pagina-produse">
+        <h2>
+            <%= locals.tipCurent ? "Produse: " + numeCategorie(locals.tipCurent) : "Toate produsele" %>
+        </h2>
+
+        <!-- [E6-format-entitati] filtrele: o sectiune (nu form), asezata cu gridul Bootstrap (row + col) -->
+        <!-- [E6-bonus-1] min/max, optiunile din liste, checkboxurile si anii sunt generate din baza de date -->
+        <section id="filtre" aria-label="Filtrarea si sortarea produselor">
+            <div class="row g-3">
+                <!-- a. input text: un ingredient (o parte din nume) -->
+                <div class="col-12 col-md-6 col-lg-4">
+                    <label for="inp-ingredient" class="form-label">Ingredient (o parte din nume)</label>
+                    <input type="text" id="inp-ingredient" class="form-control form-control-sm" placeholder="de exemplu: menta">
+                    <div class="invalid-feedback">Scrieti doar litere, spatii sau cratime.</div>
+                </div>
+
+                <!-- b. input range: pretul maxim; minimul in stanga, maximul in dreapta si valoarea aleasa in paranteza -->
+                <div class="col-12 col-md-6 col-lg-4">
+                    <label for="inp-pret" class="form-label">Pret maxim (lei)</label>
+                    <div class="d-flex align-items-center gap-2">
+                        <span><%= locals.optiuni.pretMinim %></span>
+                        <input type="range" id="inp-pret" class="form-range"
+                               min="<%= locals.optiuni.pretMinim %>" max="<%= locals.optiuni.pretMaxim %>"
+                               value="<%= locals.optiuni.pretMaxim %>" step="1">
+                        <span><%= locals.optiuni.pretMaxim %></span>
+                        <span id="info-pret">(<%= locals.optiuni.pretMaxim %>)</span>
+                    </div>
+                </div>
+
+                <!-- c. datalist: tara de origine -->
+                <div class="col-12 col-md-6 col-lg-4">
+                    <label for="inp-tara" class="form-label">Tara de origine</label>
+                    <input type="text" id="inp-tara" class="form-control form-control-sm" list="lista-tari" placeholder="oricare">
+                    <datalist id="lista-tari">
+                        <% for (let tara of locals.optiuni.tari) { %>
+                            <option value="<%= tara %>">
+                        <% } %>
+                    </datalist>
+                    <div class="invalid-feedback">Scrieti doar litere si spatii.</div>
+                </div>
+
+                <!-- d. grup radio (stilizat ca butoane toggle Bootstrap): ceai bio; "oricare" nu filtreaza -->
+                <div class="col-12 col-md-6 col-lg-4">
+                    <p class="form-label mb-2" id="eticheta-bio">Ceai bio</p>
+                    <div class="btn-group btn-group-sm" role="group" aria-labelledby="eticheta-bio">
+                        <input type="radio" class="btn-check" name="gr-bio" id="bio-oricare" value="oricare" checked>
+                        <label class="btn btn-outline-primary" for="bio-oricare">Oricare</label>
+                        <input type="radio" class="btn-check" name="gr-bio" id="bio-da" value="da">
+                        <label class="btn btn-outline-primary" for="bio-da">Doar bio</label>
+                        <input type="radio" class="btn-check" name="gr-bio" id="bio-nu" value="nu">
+                        <label class="btn btn-outline-primary" for="bio-nu">Fara bio</label>
+                    </div>
+                </div>
+
+                <!-- e. grup checkbox: forma (subcategoria); implicit toate bifate -->
+                <div class="col-12 col-md-6 col-lg-4">
+                    <p class="form-label mb-2">Forma</p>
+                    <% for (let forma of locals.optiuni.forme) { %>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="checkbox" name="gr-forma" id="forma-<%= forma %>" value="<%= forma %>" checked>
+                            <label class="form-check-label" for="forma-<%= forma %>"><%= forma.replaceAll("_", " ") %></label>
+                        </div>
+                    <% } %>
+                </div>
+
+                <!-- g. select simplu: anul in care a aparut produsul in magazin; prima optiune nu filtreaza -->
+                <div class="col-12 col-md-6 col-lg-4">
+                    <label for="inp-an" class="form-label">In magazin din anul</label>
+                    <select id="inp-an" class="form-select form-select-sm">
+                        <option value="oricare" selected>oricare</option>
+                        <% for (let an of locals.optiuni.ani) { %>
+                            <option value="<%= an %>"><%= an %></option>
+                        <% } %>
+                    </select>
+                </div>
+
+                <!-- f. textarea cu floating label: cuvinte cautate in descriere -->
+                <div class="col-12 col-lg-6">
+                    <div class="form-floating">
+                        <textarea id="inp-descriere" class="form-control" placeholder="cuvinte din descriere"></textarea>
+                        <label for="inp-descriere">Cuvinte cautate in descriere</label>
+                        <div class="invalid-feedback">Scrieti doar cuvinte (fara cifre), cel mult 100 de caractere.</div>
+                    </div>
+                </div>
+
+                <!-- h. select multiplu: ingredientele nedorite -->
+                <div class="col-12 col-lg-6">
+                    <label for="inp-fara-ingrediente" class="form-label">Selectati valorile pe care NU le doriti</label>
+                    <select id="inp-fara-ingrediente" class="form-select form-select-sm" multiple size="4">
+                        <% for (let ingredient of locals.optiuni.ingrediente) { %>
+                            <option value="<%= ingredient %>"><%= ingredient %></option>
+                        <% } %>
+                    </select>
+                </div>
+            </div>
+
+            <!-- butoanele: tema primary din Bootstrap, iconuri Bootstrap; pe ecran mic doar iconurile (d-none d-md-inline) -->
+            <div class="row g-2 mt-2" id="butoane-produse">
+                <div class="col">
+                    <button type="button" id="filtrare" class="btn btn-primary w-100" title="Filtreaza">
+                        <i class="bi bi-funnel" aria-hidden="true"></i> <span class="d-none d-md-inline">Filtreaza</span>
+                    </button>
+                </div>
+                <div class="col">
+                    <button type="button" id="sortare-cresc" class="btn btn-primary w-100" title="Sorteaza crescator">
+                        <i class="bi bi-sort-up-alt" aria-hidden="true"></i> <span class="d-none d-md-inline">Crescator</span>
+                    </button>
+                </div>
+                <div class="col">
+                    <button type="button" id="sortare-descresc" class="btn btn-primary w-100" title="Sorteaza descrescator">
+                        <i class="bi bi-sort-down" aria-hidden="true"></i> <span class="d-none d-md-inline">Descrescator</span>
+                    </button>
+                </div>
+                <div class="col">
+                    <button type="button" id="calculare" class="btn btn-primary w-100" title="Pretul mediu al produselor afisate">
+                        <i class="bi bi-calculator" aria-hidden="true"></i> <span class="d-none d-md-inline">Pret mediu</span>
+                    </button>
+                </div>
+                <div class="col">
+                    <button type="button" id="resetare" class="btn btn-secondary w-100" title="Reseteaza filtrele">
+                        <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> <span class="d-none d-md-inline">Reseteaza</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- [E6-bonus-15] numarul de produse afisate; [E6-bonus-3] mesajul cand nu ramane niciun produs -->
+        <p id="numar-produse">Produse afisate: <b id="nr-afisate"><%= locals.produse.length %></b></p>
+        <p id="fara-produse" class="alert alert-warning" hidden>Nu exista produse conform filtrarii curente.</p>
+
+        <!-- [E6-format-entitati] produsele, generate cu un for din datele trimise de server -->
+        <section id="produse" aria-label="Lista de produse">
+            <% for (let produs of locals.produse) {
+                let pret = parseFloat(produs.pret); %>
+                <article id="ar_ent_<%= produs.id %>" class="produs <%= produs.categorie %>">
+                    <h3 class="val-nume"><a href="/produs/<%= produs.id %>"><%= produs.nume %></a></h3>
+                    <% if (pret == locals.pretMinimCategorie[produs.categorie]) { %>
+                        <!-- [E6-bonus-14] cel mai ieftin produs din categoria lui -->
+                        <p class="cel-mai-ieftin"><span class="badge bg-warning text-dark"><i class="bi bi-tag-fill" aria-hidden="true"></i> Cel mai ieftin din <%= numeCategorie(produs.categorie) %></span></p>
+                    <% } %>
+                    <div class="coloane-produs">
+                        <div class="coloana-produs">
+                            <p class="categorie-produs"><b class="nume-caract">Categorie:</b> <span class="val-categorie"><%= numeCategorie(produs.categorie) %></span></p>
+                            <img src="<%= produs.fisierImagine %>" width="240" height="160" alt="<%= produs.nume %>">
+                            <p class="val-descriere"><%= produs.descriere %></p>
+                        </div>
+                        <div class="coloana-produs">
+                            <p><b class="nume-caract">Pret:</b> <span class="val-pret"><%= pret.toFixed(2) %></span> lei</p>
+                            <p><b class="nume-caract">Tara de origine:</b> <span class="val-tara"><%= produs.tara_origine %></span></p>
+                            <p><b class="nume-caract">Ingrediente:</b> <span class="val-ingrediente"><%= (produs.ingrediente || []).join(", ") %></span></p>
+                            <p><b class="nume-caract">In magazin din:</b> <time class="val-data" datetime="<%= dataIso(produs.data_adaugare) %>"><%= formatareData(produs.data_adaugare) %></time></p>
+                            <p><b class="nume-caract">Bio:</b> <span class="val-bio"><%= produs.bio ? "da" : "nu" %></span></p>
+                            <p><b class="nume-caract">Forma:</b> <span class="val-forma"><%= produs.forma.replaceAll("_", " ") %></span></p>
+                        </div>
+                    </div>
+                </article>
+            <% } %>
+        </section>
+    </main>
+
+    <%- include("../fragmente/footer"); %>
+</body>
+
+</html>

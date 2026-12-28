@@ -1,0 +1,61 @@
+/* [E6-tema] tema intunecata: aceleasi variabile CSS ca in general.css, cu alte valori */
+/* doar pe ecran: pe hartie raman culorile temei deschise */
+@media screen {
+    html.dark body {
+        --culoare-fundal: #142219;
+        --culoare-highlight: #2F4A24;
+        --culoare-principala: #A8C66C;
+        --culoare-border: #6FA36F;
+        --culoare-text: #E4ECD6;
+
+        --culoare-umbra: #00000080;
+    }
+}
+
+/* comutatorul de tema, in coltul din dreapta-sus al headerului */
+header {
+    position: relative;
+}
+
+#comutator-tema {
+    position: absolute;
+    top: var(--padding-zona);
+    right: var(--padding-zona);
+    margin: 0;
+    font-size: 1.25rem;
+}
+
+#comutator-tema .form-check-input {
+    cursor: pointer;
+}
+
+/* soarele se vede pe tema deschisa, luna pe tema intunecata */
+#comutator-tema .icon-dark,
+html.dark #comutator-tema .icon-light {
+    display: none;
+}
+
+html.dark #comutator-tema .icon-dark {
+    display: inline;
+}
+
+/* butoanele toggle cu contur: verde mai deschis, ca textul sa se citeasca pe fundal intunecat */
+html.dark .btn-outline-primary {
+    --bs-btn-color: #A8C66C;
+    --bs-btn-border-color: #A8C66C;
+}
+
+/* pe telefon titlul ocupa toata latimea, deci comutatorul coboara pe randul iconului de meniu */
+@media screen and (max-width: 700px) {
+    #comutator-tema {
+        position: static;
+        float: right;
+    }
+}
+
+/* comutatorul nu are rost pe hartie */
+@media print {
+    #comutator-tema {
+        display: none;
+    }
+}

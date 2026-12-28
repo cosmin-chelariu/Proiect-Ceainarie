@@ -4,6 +4,7 @@ const path = require("path");
 const fs = require("fs");
 const sass = require("sass");
 const sharp = require("sharp");
+const { Client } = require("pg");
 
 const app = express();
 
@@ -117,7 +118,8 @@ const dimensiuniGalerie = {
     mare: [450, 300],
     mediu: [360, 240],
     mic: [300, 200],
-    animata: [600, 400]   // [E5-galerie-animata]
+    animata: [600, 400],   // [E5-galerie-animata]
+    produs: [240, 160]     // [E6-format-entitati] imaginile mici din pagina de produse
 };
 
 // calea (URL-ul) unei imagini din galerie la o anumita dimensiune; daca fisierul nu exista inca, il genereaza cu sharp
@@ -230,6 +232,57 @@ app.use(function (req, res, next) {
     next();
 });
 
+// [E6-format-entitati] conexiunea la baza de date PostgreSQL, cu utilizatorul creat pentru program
+const client = new Client({
+    database: "ceainarie",
+    user: "ceainarie_app",
+    password: "s9jl6UmCu7UkpMSplPUb",
+    host: "localhost",
+    port: 5432
+});
+client.connect().then(initProduse).catch(function (eroare) {
+    console.error("Nu m-am putut conecta la baza de date:", eroare.message);
+});
+
+// [E6-format-entitati] valorile enumeratiei categoriilor, citite o singura data din baza de date (pentru meniu)
+obGlobal.categoriiProduse = [];
+async function initProduse() {
+    let rezultat = await client.query("SELECT unnest(enum_range(NULL::categorii_ceai)) AS categorie");
+    obGlobal.categoriiProduse = rezultat.rows.map(function (rand) {
+        return rand.categorie;
+    });
+}
+
+// [E6-format-entitati] numele unei categorii pentru afisare: "ceai_de_plante" -> "ceai de plante"
+function numeCategorie(categorie) {
+    return categorie.replaceAll("_", " ");
+}
+
+// [E6-format-entitati] data in formatul cerut: 15-Septembrie-2018 [Sambata]
+const luni = ["Ianuarie", "Februarie", "Martie", "Aprilie", "Mai", "Iunie", "Iulie", "August", "Septembrie", "Octombrie", "Noiembrie", "Decembrie"];
+const zileSaptamana = ["Duminica", "Luni", "Marti", "Miercuri", "Joi", "Vineri", "Sambata"];
+function formatareData(data) {
+    return data.getDate() + "-" + luni[data.getMonth()] + "-" + data.getFullYear() + " [" + zileSaptamana[data.getDay()] + "]";
+}
+
+// data pentru atributul datetime al tagului time: 2018-09-15
+function dataIso(data) {
+    let luna = String(data.getMonth() + 1).padStart(2, "0");
+    let zi = String(data.getDate()).padStart(2, "0");
+    return data.getFullYear() + "-" + luna + "-" + zi;
+}
+
+// functiile sunt disponibile in toate fisierele ejs
+app.locals.numeCategorie = numeCategorie;
+app.locals.formatareData = formatareData;
+app.locals.dataIso = dataIso;
+
+// [E6-format-entitati] categoriile din meniu, disponibile in toate paginile (res.locals)
+app.use(function (req, res, next) {
+    res.locals.categoriiProduse = obGlobal.categoriiProduse;
+    next();
+});
+
 // faviconul, cerut uneori de browser direct de la server
 app.get("/favicon.ico", function (req, res) {
     res.sendFile(path.join(__dirname, "resurse/ico/favicon.ico"));
@@ -251,6 +304,84 @@ app.get("/galerie-statica", async function (req, res) {
 app.get("/galerie-animata", async function (req, res) {
     let galerie = await galerieAnimata();
     res.render("pagini/galerie-animata", galerie);
+});
+
+// [E6-format-entitati] pagina de produse: toate, sau doar o categorie (/produse?tip=ceai_verde); filtrarea pe categorie se face pe server
+app.get("/produse", async function (req, res) {
+    try {
+        let tip = req.query.tip;
+        let rezultat;
+        if (tip && !obGlobal.categoriiProduse.includes(tip)) {
+            afisareEroare(res, 404);   // categorie care nu exista in enumeratie
+            return;
+        }
+        if (tip) {
+            // valoarea vine de la utilizator, deci se trimite ca parametru ($1), nu lipita in textul comenzii
+            rezultat = await client.query("SELECT * FROM produse WHERE categorie = $1 ORDER BY id", [tip]);
+        }
+        else {
+            tip = null;
+            rezultat = await client.query("SELECT * FROM produse ORDER BY id");
+        }
+
+        // imaginile produselor, toate la aceeasi dimensiune (generate cu sharp, ca la galerie)
+        for (let produs of rezultat.rows) {
+            produs.fisierImagine = await caleImagineGalerie({ cale_relativa: produs.imagine }, "produs");
+        }
+
+        // [E6-bonus-1] valorile pentru inputurile de filtrare, luate din tot tabelul
+        let preturi = await client.query("SELECT MIN(pret) AS minim, MAX(pret) AS maxim FROM produse");
+        let tari = await client.query("SELECT DISTINCT tara_origine FROM produse ORDER BY tara_origine");
+        let forme = await client.query("SELECT unnest(enum_range(NULL::forme_ceai)) AS forma");
+        let ani = await client.query("SELECT DISTINCT EXTRACT(YEAR FROM data_adaugare)::int AS an FROM produse ORDER BY an");
+        let ingrediente = await client.query("SELECT DISTINCT unnest(ingrediente) AS ingredient FROM produse ORDER BY ingredient");
+
+        // [E6-bonus-14] cel mai mic pret din fiecare categorie
+        let minimeCategorii = await client.query("SELECT categorie, MIN(pret) AS pret_minim FROM produse GROUP BY categorie");
+        let pretMinim = {};
+        for (let rand of minimeCategorii.rows) {
+            pretMinim[rand.categorie] = parseFloat(rand.pret_minim);
+        }
+
+        res.render("pagini/produse", {
+            produse: rezultat.rows,
+            tipCurent: tip,
+            pretMinimCategorie: pretMinim,
+            optiuni: {
+                pretMinim: Math.floor(parseFloat(preturi.rows[0].minim)),
+                pretMaxim: Math.ceil(parseFloat(preturi.rows[0].maxim)),
+                tari: tari.rows.map(function (rand) { return rand.tara_origine; }),
+                forme: forme.rows.map(function (rand) { return rand.forma; }),
+                ani: ani.rows.map(function (rand) { return rand.an; }),
+                ingrediente: ingrediente.rows.map(function (rand) { return rand.ingredient; })
+            }
+        });
+    }
+    catch (eroare) {
+        console.error("Eroare la pagina de produse:", eroare.message);
+        afisareEroare(res);
+    }
+});
+
+// [E6-format-entitati] pagina unui singur produs, generata din datele lui (trimise prin locals)
+app.get("/produs/:id", async function (req, res) {
+    try {
+        let id = req.params.id;
+        if (!/^[0-9]{1,9}$/.test(id)) {   // id-ul trebuie sa fie un numar
+            afisareEroare(res, 404);
+            return;
+        }
+        let rezultat = await client.query("SELECT * FROM produse WHERE id = $1", [id]);
+        if (rezultat.rows.length == 0) {
+            afisareEroare(res, 404);
+            return;
+        }
+        res.render("pagini/produs", { produs: rezultat.rows[0] });
+    }
+    catch (eroare) {
+        console.error("Eroare la pagina produsului:", eroare.message);
+        afisareEroare(res);
+    }
 });
 
 // orice alta cerere: /pagina -> views/pagini/pagina.ejs (trebuie sa fie ultimul app.get)

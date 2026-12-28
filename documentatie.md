@@ -420,6 +420,32 @@ Fișierul `resurse/css/efecte.css` conține efectele alese (0.25 puncte) și dou
 - **Rama** este făcută cu `border-image`, dintr-o imagine SVG desenată pentru proiect (`resurse/imagini/rama-galerie.svg`).
 - **Pe ecran mediu și mic**, galeria nu se afișează. În locul ei apare un mesaj.
 
+### 7.20 Produsele și baza de date (PostgreSQL)
+
+- **Baza de date** `ceainarie` se creează din pgAdmin, cu fișierele din folderul `bd/`, rulate în ordine. Primul creează baza și utilizatorul `ceainarie_app`, al doilea creează tabelul `produse` și cele 19 produse.
+- **Utilizator separat:** programul nu se conectează cu superutilizatorul `postgres`, ci cu `ceainarie_app`, care are drepturi doar pe baza proiectului.
+- **Categoria mare** (ceai verde, negru, de plante, de fructe) și **forma** (vrac, plicuri, cutie cadou) sunt enumerații (`ENUM`), deci tabelul nu acceptă alte valori.
+- **Conexiunea** se face cu pachetul `pg`, la pornirea serverului.
+- **Meniul Produse** este generat din enumerație, cu `enum_range`. O categorie adăugată în baza de date apare în meniu după repornirea serverului.
+- **Pagina de produse** este `/produse`, iar `/produse?tip=ceai_verde` arată doar o categorie. Aici filtrarea se face pe server, cu `WHERE categorie = $1`. Valoarea primită de la utilizator se trimite separat de comandă, ca să nu poată modifica interogarea (protecție la SQL injection).
+- **Pagina unui produs** este `/produs/:id`, o singură pagină EJS pentru toate produsele. Un id inexistent sau greșit duce la pagina de eroare 404.
+- **Imaginile** produselor sunt cele din galerie, aduse cu `sharp` la 240x160.
+
+### 7.21 Filtrarea, sortarea și calculul (JavaScript în browser)
+
+- **Filtrarea** ascunde articolele cu `display: none`, fără să le șteargă din pagină. Un produs rămâne vizibil doar dacă respectă toate cele 8 condiții. Se face la butonul „Filtreaza”, dar și imediat ce se schimbă un filtru.
+- **Căutarea fără diacritice:** textul este descompus cu `normalize("NFD")`, apoi se șterg semnele. „musetel” găsește „Mușețel”.
+- **Validarea:** ingredientul și țara acceptă doar litere, spații și cratime, iar descrierea nu acceptă cifre și are cel mult 100 de caractere. Câmpul greșit devine roșu (`is-invalid`), iar la apăsarea unui buton apare și un mesaj.
+- **Sortarea** are două chei: întâi forma, apoi prețul. Mutarea în pagină se face cu `appendChild`.
+- **Prețul mediu** al produselor afișate apare 2 secunde într-un div cu poziție fixă, creat cu `createElement`.
+- **Resetarea** cere confirmare, apoi revine la toate produsele, în ordinea inițială.
+
+### 7.22 Tema întunecată
+
+- Tema întunecată schimbă doar **valorile variabilelor CSS** din `body`, deci restul fișierelor CSS rămân neschimbate. Componentele Bootstrap trec și ele pe întunecat prin atributul `data-bs-theme`.
+- Tema aleasă se salvează în **localStorage**, deci se păstrează pe toate paginile și la următoarea vizită. Scriptul rulează în `head`, ca pagina să nu clipească în culorile deschise.
+- La printare se folosesc mereu culorile temei deschise.
+
 ## 8. Bibliografie
 
 1. Imagine „Plicuri de ceai” (harta de imagini) - Pixabay: https://pixabay.com/photos/tea-teabags-herbs-herbal-1132529/
@@ -473,3 +499,5 @@ Fișierul `resurse/css/efecte.css` conține efectele alese (0.25 puncte) și dou
     - noapte-8.jpg: „A glass of hibiscus tea 03.jpg” - claralieu, CC BY 2.0: https://commons.wikimedia.org/wiki/File:A_glass_of_hibiscus_tea_03.jpg
     - noapte-9.jpg: „Peppermint Tea in a pot - Abyssinia.jpg” - Andy Li, CC0: https://commons.wikimedia.org/wiki/File:Peppermint_Tea_in_a_pot_-_Abyssinia.jpg
     - noapte-10.jpg: „Earl Grey Tea.jpg” - Sebastian Stabinger, CC BY 3.0: https://commons.wikimedia.org/wiki/File:Earl_Grey_Tea.jpg
+20. Bootstrap Icons (iconurile butoanelor de pe pagina de produse): https://icons.getbootstrap.com
+21. Documentația pachetului node-postgres (`pg`): https://node-postgres.com

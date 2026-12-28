@@ -43,5 +43,24 @@ $culoare-text: #192E20;
     // alte variabile
     $enable-shadows: true,
     $btn-font-weight: 700,
-    $card-cap-bg: $culoare-highlight
+    $card-cap-bg: $culoare-highlight,
+
+    // [E6-stilizare-inputuri] grosimea si raza borderului pentru butoane si inputuri
+    $btn-border-width: 2px,
+    $btn-border-radius: 0.75rem,
+    $btn-border-radius-sm: 0.5rem,
+    $input-border-width: 2px,
+    $input-border-color: $culoare-border,
+    $input-border-radius: 0.75rem,
+    $input-border-radius-sm: 0.5rem,
+    $form-select-border-radius: 0.75rem,
+    $form-check-input-border: 2px solid $culoare-border,
+    $form-check-input-checked-bg-color: $culoare-principala,
+
+    // [E6-stilizare-inputuri] range: bulina cu 50% mai mare decat font-size-ul lui html (1rem), in culorile schemei
+    $form-range-thumb-width: 1.5rem,
+    $form-range-thumb-height: 1.5rem,
+    $form-range-thumb-bg: $culoare-principala,
+    $form-range-thumb-active-bg: $culoare-border,
+    $form-range-track-bg: $culoare-highlight
 );

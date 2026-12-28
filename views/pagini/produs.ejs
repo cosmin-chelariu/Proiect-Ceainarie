@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ro">
+
+<head>
+    <%- include("../fragmente/head"); %>
+
+    <meta name="keywords" content="ceainarie, <%= numeCategorie(locals.produs.categorie) %>, <%= locals.produs.nume %>, magazin online de ceai">
+    <meta name="description" content="<%= locals.produs.nume %>: <%= locals.produs.descriere %>">
+
+    <title>
+        Ceainaria Frunza Verde - <%= locals.produs.nume %>
+    </title>
+
+    <link rel="stylesheet" href="/resurse/css/produse.css">
+</head>
+
+<body>
+
+    <%- include("../fragmente/header"); %>
+
+    <!-- [E6-format-entitati] pagina unui produs: toate detaliile, din datele trimise prin locals -->
+    <main id="pagina-produs">
+        <% let produs = locals.produs; %>
+        <article id="ar_ent_<%= produs.id %>" class="produs-unic <%= produs.categorie %>">
+            <h2><%= produs.nume %></h2>
+            <div class="row g-4">
+                <div class="col-12 col-lg-6">
+                    <img src="/resurse/imagini/galerie/<%= produs.imagine %>" alt="<%= produs.nume %>" class="img-fluid rounded">
+                </div>
+                <div class="col-12 col-lg-6">
+                    <p class="descriere-produs"><%= produs.descriere %></p>
+                    <dl class="detalii-produs">
+                        <dt>Categorie</dt>
+                        <dd><a href="/produse?tip=<%= produs.categorie %>"><%= numeCategorie(produs.categorie) %></a></dd>
+                        <dt>Forma</dt>
+                        <dd><%= produs.forma.replaceAll("_", " ") %></dd>
+                        <dt>Pret</dt>
+                        <dd><%= parseFloat(produs.pret).toFixed(2) %> lei</dd>
+                        <dt>Gramaj</dt>
+                        <dd><%= produs.gramaj %> g</dd>
+                        <dt>Tara de origine</dt>
+                        <dd><%= produs.tara_origine %></dd>
+                        <dt>Ingrediente</dt>
+                        <dd><%= (produs.ingrediente || []).join(", ") %></dd>
+                        <dt>Bio</dt>
+                        <dd><%= produs.bio ? "da" : "nu" %></dd>
+                        <dt>In magazin din</dt>
+                        <dd><time datetime="<%= dataIso(produs.data_adaugare) %>"><%= formatareData(produs.data_adaugare) %></time></dd>
+                        <dt>Temperatura apei</dt>
+                        <dd><%= produs.temperatura_apa %> &deg;C</dd>
+                        <dt>Timp de infuzare</dt>
+                        <dd><%= produs.timp_infuzare %> <%= produs.timp_infuzare == 1 ? "minut" : "minute" %></dd>
+                    </dl>
+                    <a href="/produse" class="btn btn-primary"><i class="bi bi-arrow-left" aria-hidden="true"></i> Inapoi la produse</a>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <%- include("../fragmente/footer"); %>
+</body>
+
+</html>

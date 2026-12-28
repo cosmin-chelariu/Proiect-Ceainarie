@@ -3,7 +3,17 @@
     <!-- [E2-iconuri-font] icon static -->
     <h1><span class="fas fa-leaf" aria-hidden="true"></span> Ceainaria Frunza Verde</h1>
 
-    <!-- [E1-nav] [E3-variante-meniu] -->
+    <!-- [E6-tema] comutatorul de tema: switch Bootstrap, cu soare (light) si luna (dark) -->
+    <div class="form-check form-switch" id="comutator-tema">
+        <input class="form-check-input" type="checkbox" role="switch" id="schimba-tema">
+        <label class="form-check-label" for="schimba-tema" title="Schimba tema">
+            <span class="fas fa-sun icon-light" aria-hidden="true"></span>
+            <span class="fas fa-moon icon-dark" aria-hidden="true"></span>
+            <span class="visually-hidden">Tema intunecata</span>
+        </label>
+    </div>
+
+    <!-- [E1-nav] [E3-variante-meniu] [E6-corectare-meniu] linkuri corectate: /#sectiune si /galerie-statica -->
     <nav>
         <!-- [E3-bonus-hamburger] iconul hamburger din 3 bare, vizibil doar pe ecran mic -->
         <label id="hamburger" for="ch-meniu" title="Deschide meniul">
@@ -17,17 +27,24 @@
             <li>
                 <a href="/" title="Acasa"><span class="fas fa-house" aria-hidden="true"></span> <span class="text-meniu">Acasa</span></a>
                 <ul>
-                    <li><a href="#despre-ceai">Despre ceai</a></li>
-                    <li><a href="#evenimente">Evenimente</a></li>
-                    <li><a href="#infuzare">Ghid de infuzare</a></li>
-                    <li><a href="#intrebari">Intrebari frecvente</a></li>
+                    <li><a href="/#despre-ceai">Despre ceai</a></li>
+                    <li><a href="/#evenimente">Evenimente</a></li>
+                    <li><a href="/#infuzare">Ghid de infuzare</a></li>
+                    <li><a href="/#intrebari">Intrebari frecvente</a></li>
                 </ul>
             </li>
             <li>
                 <a href="/produse" title="Produse"><span class="fas fa-bag-shopping" aria-hidden="true"></span> <span class="text-meniu">Produse</span></a>
+                <!-- [E6-format-entitati] submeniul: toate produsele + categoriile, generate din enumeratia din baza de date -->
+                <ul>
+                    <li><a href="/produse">Toate</a></li>
+                    <% for (let categorie of (locals.categoriiProduse || [])) { %>
+                        <li><a href="/produse?tip=<%= categorie %>"><%= numeCategorie(categorie) %></a></li>
+                    <% } %>
+                </ul>
             </li>
             <li>
-                <a href="/galerie" title="Galerie"><span class="fas fa-images" aria-hidden="true"></span> <span class="text-meniu">Galerie</span></a>
+                <a href="/galerie-statica" title="Galerie"><span class="fas fa-images" aria-hidden="true"></span> <span class="text-meniu">Galerie</span></a>
                 <ul>
                     <li><a href="/galerie-statica">Galerie statica</a></li>
                     <li><a href="/galerie-animata">Galerie animata</a></li>

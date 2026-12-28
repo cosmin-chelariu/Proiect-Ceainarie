@@ -1,0 +1,106 @@
+/* [E6-format-entitati] pagina de produse si pagina unui produs */
+
+/* paginile de produse nu folosesc gridul cu zone al primei pagini */
+#pagina-produse,
+#pagina-produs {
+    display: block;
+}
+
+#pagina-produse > * + *,
+#pagina-produs > * + * {
+    margin-top: var(--spatiu-grid);
+}
+
+/* produsele, asezate cu un grid: cate incap pe rand, minim 22rem fiecare */
+#produse {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+    gap: var(--spatiu-grid);
+}
+
+.produs {
+    padding: var(--padding-zona);
+    border: var(--grosime-border) solid var(--culoare-border);
+    border-radius: var(--raza);
+    background-color: var(--culoare-fundal);
+    box-shadow: 0 0.2rem 0.6rem var(--culoare-umbra);
+}
+
+.produs h3 {
+    margin-top: 0;
+}
+
+/* restul articolului, pe doua coloane */
+.coloane-produs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--padding-zona);
+}
+
+.coloana-produs p {
+    margin: 0 0 0.4rem;
+}
+
+/* imaginile au toate aceeasi dimensiune (generate cu sharp la 240x160) */
+.coloana-produs img {
+    display: block;
+    width: 100%;
+    max-width: 15rem;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    border-radius: var(--raza);
+    margin: 0.4rem 0;
+}
+
+/* numele caracteristicii: bold, cu alt fundal decat valoarea */
+.nume-caract {
+    padding: 0 0.3rem;
+    border-radius: calc(var(--raza) / 2);
+    background-color: var(--culoare-highlight);
+    color: var(--culoare-text);
+}
+
+/* pe ecran mic, coloanele din articol trec una sub alta */
+@media screen and (max-width: 700px) {
+    .coloane-produs {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* [E6-format-entitati] divul cu rezultatul calculului: pozitie fixa, creat din JavaScript, sters dupa 2 secunde */
+#rezultat-calcul {
+    position: fixed;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+    padding: 1rem 2rem;
+    border: var(--grosime-border-groasa) solid var(--culoare-border);
+    border-radius: var(--raza);
+    background-color: var(--culoare-highlight);
+    color: var(--culoare-text);
+    font-size: 1.25rem;
+    box-shadow: 0 0.2rem 0.6rem var(--culoare-umbra);
+}
+
+/* pagina unui produs */
+.detalii-produs {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 0.4rem 1rem;
+}
+
+.detalii-produs dt {
+    font-weight: bold;
+}
+
+.detalii-produs dd {
+    margin: 0;
+}
+
+/* [E6-format-entitati] data nu se rupe pe doua randuri */
+.val-data {
+    display: inline-block;
+    white-space: nowrap;
+}
