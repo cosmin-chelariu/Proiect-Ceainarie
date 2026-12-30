@@ -35,6 +35,14 @@
                     </ul>
                 </div>
             <% } %>
+            <!-- [E8-bonus-sugestii] username-uri libere; la click se completeaza in formular -->
+            <% if ((locals.sugestii || []).length > 0) { %>
+                <p>Username-uri libere:
+                    <% for (let sugestie of locals.sugestii) { %>
+                        <button type="button" class="btn btn-secondary btn-sm sugestie-username"><%= sugestie %></button>
+                    <% } %>
+                </p>
+            <% } %>
             <form id="formular-cont" action="/inregistrare" method="post" enctype="multipart/form-data">
                 <div class="row g-3">
                     <div class="col-12 col-md-6">

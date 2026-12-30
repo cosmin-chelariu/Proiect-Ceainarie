@@ -368,6 +368,14 @@
             <h2>Despre site si server</h2>
             <!-- [E4-node] IP-ul utilizatorului, trimis de server -->
             <p>Adresa IP de la care vizitati site-ul: <b><%= locals.ip %></b></p>
+            <!-- [E8-bonus-ultima-logare] doar pentru utilizatorul logat -->
+            <% if (locals.utilizator) { %>
+                <% if (locals.deLaUltimaLogare) { %>
+                    <p>Bine ati revenit, <b><%= locals.utilizator.prenume %></b>! De la ultima logare: <%= locals.deLaUltimaLogare %>.</p>
+                <% } else { %>
+                    <p>Bine ati venit, <b><%= locals.utilizator.prenume %></b>! Este prima logare pe site.</p>
+                <% } %>
+            <% } %>
             <!-- [E7-cookie-ultimul-produs] completat de cookies.js, din cookie-ul ultimul_produs -->
             <p id="ultimul-produs" hidden>Ultimul produs vazut: <a href="/produse">produse</a></p>
         </section>

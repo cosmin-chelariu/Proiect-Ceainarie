@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ro">
+
+<head>
+    <%- include("../fragmente/head"); %>
+
+    <meta name="keywords" content="ceainarie, magazin online de ceai, parola uitata">
+    <meta name="description" content="Cererea unui link pentru alegerea unei parole noi.">
+
+    <title>
+        Ceainaria Frunza Verde - parola uitata
+    </title>
+
+    <link rel="stylesheet" href="/resurse/css/cont.css">
+</head>
+
+<body>
+
+    <%- include("../fragmente/header"); %>
+
+    <main id="pagina-cont">
+        <!-- [E8-bonus-parola-uitata] -->
+        <section>
+            <h2>Parola uitata</h2>
+            <p>Scrieti username-ul si adresa de e-mail a contului. Veti primi un link pentru alegerea unei parole noi, valabil o ora.</p>
+            <form action="/parola-uitata" method="post">
+                <div class="row g-3">
+                    <div class="col-12 col-md-6">
+                        <label for="inp-username" class="form-label">Username</label>
+                        <input type="text" class="form-control" id="inp-username" name="username" autocomplete="username" required>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <label for="inp-email" class="form-label">E-mail</label>
+                        <input type="email" class="form-control" id="inp-email" name="email" autocomplete="email" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary mt-3">Trimite linkul</button>
+            </form>
+        </section>
+    </main>
+
+    <%- include("../fragmente/footer"); %>
+</body>
+
+</html>

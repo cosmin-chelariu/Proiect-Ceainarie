@@ -51,6 +51,13 @@ window.addEventListener("DOMContentLoaded", function () {
         };
     }
 
+    // [E8-bonus-sugestii] click pe un username propus: ajunge in formular
+    for (let buton of document.querySelectorAll(".sugestie-username")) {
+        buton.onclick = function () {
+            document.getElementById("inp-username").value = buton.textContent;
+        };
+    }
+
     // [E8-administrare] confirmare inainte de stergerea unui produs
     for (let form of document.querySelectorAll(".formular-stergere")) {
         form.onsubmit = function () {

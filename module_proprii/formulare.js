@@ -112,6 +112,43 @@ function genereazaToken(dataAdaugare) {
 }
 
 /**
+ * Un numar urmat de substantiv, cu "de" unde cere gramatica: "un minut", "5 minute", "60 de minute".
+ * @param {number} numar
+ * @param {string} singular forma pentru 1, cu articol
+ * @param {string} plural
+ * @returns {string}
+ */
+function cuNumar(numar, singular, plural) {
+    if (numar == 1) {
+        return singular;
+    }
+    return numar + (numar % 100 == 0 || numar % 100 >= 20 ? " de " : " ") + plural;
+}
+
+/**
+ * [E8-bonus-ultima-logare] Timpul trecut de la un moment, in cuvinte.
+ * @param {Date} moment
+ * @returns {string} de exemplu "2 zile si 3 ore"
+ */
+function timpTrecut(moment) {
+    let minute = Math.max(0, Math.floor((Date.now() - moment.getTime()) / 60000));
+    let zile = Math.floor(minute / 1440), ore = Math.floor(minute % 1440 / 60);
+    minute = minute % 60;
+    let parti = [];
+    if (zile > 0) {
+        parti.push(cuNumar(zile, "o zi", "zile"));
+    }
+    if (ore > 0) {
+        parti.push(cuNumar(ore, "o ora", "ore"));
+    }
+    // minutele conteaza doar daca nu au trecut zile intregi
+    if (zile == 0 && minute > 0) {
+        parti.push(cuNumar(minute, "un minut", "minute"));
+    }
+    return parti.join(" si ") || "mai putin de un minut";
+}
+
+/**
  * Pregateste un text scris de utilizator pentru a fi pus in HTML-ul unui e-mail.
  * @param {string} text
  * @returns {string}
@@ -122,5 +159,5 @@ function escapeHtml(text) {
 
 module.exports = {
     citesteFormular, stergeFisierTemporar, pregatestePoza, salveazaPoza, stergePoza,
-    verificaDataNasterii, sirAleator, genereazaToken, escapeHtml
+    verificaDataNasterii, sirAleator, genereazaToken, cuNumar, timpTrecut, escapeHtml
 };

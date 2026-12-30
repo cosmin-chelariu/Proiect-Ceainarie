@@ -9,6 +9,7 @@ const session = require("express-session");
 const AccesBD = require("./module_proprii/accesbd.js");
 const Utilizator = require("./module_proprii/utilizator.js");
 const Drepturi = require("./module_proprii/drepturi.js");
+const { timpTrecut } = require("./module_proprii/formulare.js");
 const ruteUtilizatori = require("./rute/utilizatori.js");
 const ruteAdministrare = require("./rute/administrare.js");
 
@@ -246,6 +247,7 @@ app.use(function (req, res, next) {
     catch (eroare) {
         console.error("Eroare la citirea optiuni-server.json:", eroare.message);
     }
+    req.optiuni = optiuni;
     if (optiuni.mentenanta === true) {
         res.status(503).render("conturi/mentenanta");
         return;
@@ -285,6 +287,21 @@ app.use(async function (req, res, next) {
             console.error("Eroare la citirea utilizatorului logat:", eroare.message);
         }
     }
+
+    // [E8-bonus-expirare] sesiunea expira dupa minute_sesiune (din optiuni-server.json) fara activitate
+    if (req.utilizator) {
+        let inactiv = Date.now() - req.session.ultimaActivitate;
+        if (!req.utilizator.ramane_logat && inactiv > (req.optiuni.minute_sesiune || 10) * 60 * 1000) {
+            req.utilizator = null;
+            delete req.session.username;
+            req.session.mesajEroare = "Sesiunea a expirat. Va rugam sa va logati din nou.";
+        }
+        else {
+            req.session.ultimaActivitate = Date.now();
+            // cine a bifat in profil "ramai logat" ramane logat 30 de zile, chiar daca inchide browserul
+            req.session.cookie.maxAge = req.utilizator.ramane_logat ? 30 * 24 * 60 * 60 * 1000 : null;
+        }
+    }
     res.locals.utilizator = req.utilizator;
 
     // mesajele lasate de cererea anterioara (de exemplu "Parola gresita") se afiseaza o singura data
@@ -300,9 +317,11 @@ app.use(async function (req, res, next) {
 // [E8-online] fiecare pagina ceruta se noteaza in tabelul accesari
 app.use(async function (req, res, next) {
     if (req.method == "GET" && req.path != "/favicon.ico") {
+        // linkurile din mailuri contin un cod secret, deci din ele se noteaza doar inceputul
+        let pagina = req.path.replace(/^\/(confirmare_mail|resetare)\/.*/, "/$1");
         try {
             await client.query("INSERT INTO accesari (ip, user_id, pagina) VALUES ($1, $2, $3)",
-                [req.ip, req.utilizator ? req.utilizator.id : null, req.path.slice(0, 500)]);
+                [req.ip, req.utilizator ? req.utilizator.id : null, pagina.slice(0, 500)]);
         }
         catch (eroare) {
             console.error("Eroare la salvarea accesarii:", eroare.message);
@@ -411,6 +430,9 @@ app.get("/favicon.ico", function (req, res) {
 // prima pagina, accesibila pe 3 cai
 app.get(["/", "/index", "/home"], async function (req, res) {
     let galerie = await imaginiGalerie();
+    // [E8-bonus-ultima-logare] cat timp a trecut de la logarea dinaintea celei curente
+    let anterioara = req.utilizator && req.session.logareAnterioara;
+    res.locals.deLaUltimaLogare = anterioara ? timpTrecut(new Date(anterioara)) : null;
     res.render("pagini/index", { ...galerie, online: await utilizatoriOnline(), statistici: await statisticiSite() });
 });
 

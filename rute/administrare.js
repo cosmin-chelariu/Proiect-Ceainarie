@@ -129,6 +129,15 @@ function ruteAdministrare(afisareEroare) {
                 afisareEroare(res, 404);
                 return;
             }
+            // [E8-bonus-fetch] cererile facute cu fetch primesc JSON, formularul obisnuit primeste pagina
+            let raspunde = function (ok, mesaj) {
+                if (req.accepts(["html", "json"]) == "json") {
+                    res.json({ ok: ok, mesaj: mesaj });
+                    return;
+                }
+                req.session[ok ? "mesaj" : "mesajEroare"] = mesaj;
+                res.redirect("/utilizatori");
+            };
             let vechi = { parola: utiliz.parola, salt: utiliz.salt };
             // 7 litere mari si mici, cum cere enuntul; e o parola temporara, deci nu trece prin verificarea formatului
             let parolaNoua = formulare.sirAleator("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ", 7);
@@ -137,15 +146,14 @@ function ruteAdministrare(afisareEroare) {
             try {
                 let mesaj = "Ne-am gândit că numa bine ai reușit să-ți reții în sfârșit parola așa că am schimbat-o într-una nouă: ";
                 await utiliz.trimiteMail("Parola noua", mesaj + parolaNoua, "<p>" + mesaj + "<b>" + parolaNoua + "</b></p>");
-                req.session.mesaj = "Parola utilizatorului " + utiliz.username + " a fost resetata si trimisa pe mail.";
+                raspunde(true, "Parola utilizatorului " + utiliz.username + " a fost resetata si trimisa pe mail.");
             }
             catch (eroare) {
                 // fara mail, utilizatorul nu ar afla parola noua: ramane cea veche
                 console.error("Eroare la mailul cu parola noua:", eroare.message);
                 await utiliz.modifica(vechi);
-                req.session.mesajEroare = "Mailul nu a putut fi trimis, deci parola a ramas neschimbata.";
+                raspunde(false, "Mailul nu a putut fi trimis, deci parola a ramas neschimbata.");
             }
-            res.redirect("/utilizatori");
         }
         catch (eroare) {
             eroareServer(res, eroare);

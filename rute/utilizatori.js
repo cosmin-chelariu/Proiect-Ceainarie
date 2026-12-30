@@ -2,6 +2,8 @@
 const express = require("express");
 const Utilizator = require("../module_proprii/utilizator.js");
 const formulare = require("../module_proprii/formulare.js");
+const blocare = require("../module_proprii/blocare.js");
+const crypto = require("crypto");
 
 const numeSite = "Ceainaria Frunza Verde";
 // adresa site-ului, folosita in linkurile din e-mailuri
@@ -64,6 +66,22 @@ function listaProbleme(eroare) {
 }
 
 /**
+ * [E8-bonus-blocare] Mailul primit de utilizator cand loginul lui a fost blocat; nu intarzie raspunsul.
+ * @param {Utilizator} utiliz
+ */
+function trimiteAvertizare(utiliz) {
+    let mesaj = "Cineva a gresit de mai multe ori parola contului tau de pe " + numeSite + ", asa ca loginul a fost blocat o ora.";
+    let link = numeDomeniu + "/parola-uitata";
+    utiliz.trimiteMail(
+        "Avertizare: login blocat",
+        mesaj + " Daca nu mai stii parola, o poti reseta aici: " + link,
+        "<p>" + mesaj + "</p><p>Daca nu mai stii parola, <a href='" + link + "'>o poti reseta</a>.</p>"
+    ).catch(function (eroare) {
+        console.error("Eroare la mailul de avertizare:", eroare.message);
+    });
+}
+
+/**
  * Creeaza rutele pentru utilizatori.
  * @param {function} afisareEroare functia din index.js care afiseaza pagina de eroare
  * @returns {import("express").Router}
@@ -87,7 +105,7 @@ function ruteUtilizatori(afisareEroare) {
     });
 
     router.post("/inregistrare", async function (req, res) {
-        let campuri = {}, poza = null, utilizNou = null;
+        let campuri = {}, poza = null, utilizNou = null, sugestii = [];
         try {
             ({ campuri, poza } = await formulare.citesteFormular(req));
             let { date, probleme } = dateDinFormular(campuri);
@@ -109,6 +127,7 @@ function ruteUtilizatori(afisareEroare) {
             probleme.push(...utilizNou.problemeDate().filter(function (p) { return !p.startsWith("Parola"); }));
             if (utilizNou.verificaUsername() && await Utilizator.getUtilizDupaUsernameAsync(username)) {
                 probleme.push("Username-ul " + username + " exista deja.");
+                sugestii = await Utilizator.sugestiiUsername(username);
             }
             let imagine = null;
             if (poza) {
@@ -120,7 +139,7 @@ function ruteUtilizatori(afisareEroare) {
                 }
             }
             if (probleme.length > 0) {
-                res.status(400).render("conturi/inregistrare", { valori: campuri, probleme: probleme });
+                res.status(400).render("conturi/inregistrare", { valori: campuri, probleme: probleme, sugestii: sugestii });
                 return;
             }
 
@@ -190,6 +209,19 @@ function ruteUtilizatori(afisareEroare) {
                 afisareEroare(res);
                 return;
             }
+            // [E8-bonus-blocare] cat timp e blocat, nici parola corecta nu mai e acceptata
+            let minute = utiliz ? blocare.minuteBlocare(utiliz.username) : 0;
+            if (minute > 0) {
+                req.session.mesajEroare = "Prea multe parole gresite. Loginul este blocat inca " + formulare.cuNumar(minute, "un minut", "minute") + ".";
+                res.redirect("/");
+                return;
+            }
+            if (utiliz && !utiliz.verificaParola(obParam.parola) && blocare.noteazaGreseala(utiliz.username)) {
+                trimiteAvertizare(utiliz);
+                req.session.mesajEroare = "Prea multe parole gresite. Loginul a fost blocat o ora si am trimis un mail de avertizare.";
+                res.redirect("/");
+                return;
+            }
             if (!utiliz || !utiliz.verificaParola(obParam.parola)) {
                 req.session.mesajEroare = "Username sau parola gresita.";
                 res.redirect("/");
@@ -201,12 +233,21 @@ function ruteUtilizatori(afisareEroare) {
                 return;
             }
             // sesiune noua la fiecare login, ca un id de sesiune aflat dinainte sa nu poata fi folosit
-            req.session.regenerate(function (eroare) {
+            req.session.regenerate(async function (eroare) {
                 if (eroare) {
                     afisareEroare(res);
                     return;
                 }
+                blocare.stergeGreseli(utiliz.username);
                 req.session.username = utiliz.username;
+                req.session.ultimaActivitate = Date.now();
+                req.session.logareAnterioara = utiliz.ultima_logare;
+                try {
+                    await utiliz.modifica({ ultima_logare: new Date() });
+                }
+                catch (err) {
+                    console.error("Eroare la salvarea ultimei logari:", err.message);
+                }
                 res.redirect("/");
             });
         });
@@ -216,6 +257,102 @@ function ruteUtilizatori(afisareEroare) {
         req.session.destroy(function () {
             res.redirect("/");
         });
+    });
+
+    // ---------------- parola uitata ----------------
+
+    /** Codul din link se pastreaza in tabel criptat: cine ar vedea tabelul nu ar putea folosi linkul. */
+    function cripteazaCod(cod) {
+        return crypto.createHash("sha256").update(cod).digest("hex");
+    }
+
+    /** Utilizatorul caruia ii apartine linkul din mail, sau null daca linkul e gresit ori expirat. */
+    async function utilizatorDinLink(req) {
+        let utiliz = await Utilizator.getUtilizDupaUsernameAsync(req.params.username);
+        let bun = utiliz && utiliz.cod_resetare == cripteazaCod(req.params.cod) && utiliz.expirare_resetare > new Date();
+        return bun ? utiliz : null;
+    }
+
+    // [E8-bonus-parola-uitata] formularul in care se cere linkul
+    router.get("/parola-uitata", function (req, res) {
+        res.render("conturi/parola-uitata");
+    });
+
+    router.post("/parola-uitata", async function (req, res) {
+        try {
+            let { username, email } = req.body || {};
+            let utiliz = typeof username == "string" ? await Utilizator.getUtilizDupaUsernameAsync(username.trim()) : null;
+            let acelasiMail = utiliz && typeof email == "string" && utiliz.email.toLowerCase() == email.trim().toLowerCase();
+            // un singur mail pe minut, ca nimeni sa nu poata umple casuta cuiva
+            let trimisRecent = utiliz && utiliz.expirare_resetare > new Date(Date.now() + 59 * 60 * 1000);
+            if (acelasiMail && !trimisRecent) {
+                let cod = crypto.randomBytes(32).toString("hex");
+                await utiliz.modifica({ cod_resetare: cripteazaCod(cod), expirare_resetare: new Date(Date.now() + 60 * 60 * 1000) });
+                let link = numeDomeniu + "/resetare/" + cod + "/" + utiliz.username;
+                // fara await: raspunsul vine la fel de repede si cand contul nu exista
+                utiliz.trimiteMail(
+                    "Resetarea parolei",
+                    "Pentru a alege o parola noua, deschide linkul (valabil o ora): " + link + " Daca nu ai cerut tu resetarea, ignora acest mesaj.",
+                    "<p><a href='" + link + "'>Alege o parola noua</a> (linkul este valabil o ora).</p><p>Daca nu ai cerut tu resetarea, ignora acest mesaj.</p>"
+                ).catch(function (eroare) {
+                    console.error("Eroare la mailul de resetare:", eroare.message);
+                });
+            }
+            // acelasi mesaj in toate cazurile, ca nimeni sa nu afle ce conturi exista
+            req.session.mesaj = "Daca datele sunt corecte, veti primi un mail cu linkul pentru alegerea unei parole noi.";
+            res.redirect("/");
+        }
+        catch (eroare) {
+            console.error("Eroare la parola uitata:", eroare.message);
+            afisareEroare(res);
+        }
+    });
+
+    // linkul din mail: formularul pentru parola noua
+    router.get("/resetare/:cod/:username", async function (req, res) {
+        try {
+            if (!await utilizatorDinLink(req)) {
+                afisareEroare(res, 403, "Link gresit", "Linkul de resetare nu este corect sau a expirat.");
+                return;
+            }
+            res.render("conturi/resetare-parola", { probleme: [] });
+        }
+        catch (eroare) {
+            console.error("Eroare la resetarea parolei:", eroare.message);
+            afisareEroare(res);
+        }
+    });
+
+    router.post("/resetare/:cod/:username", async function (req, res) {
+        try {
+            let utiliz = await utilizatorDinLink(req);
+            if (!utiliz) {
+                afisareEroare(res, 403, "Link gresit", "Linkul de resetare nu este corect sau a expirat.");
+                return;
+            }
+            let { parola, parola2 } = req.body || {};
+            let probleme = [];
+            if (typeof parola != "string" || !Utilizator.verificaFormatParola(parola)) {
+                probleme.push("Parola trebuie sa aiba cel putin 8 caractere, cu litere mari, litere mici si cifre.");
+            }
+            if (parola != parola2) {
+                probleme.push("Cele doua parole nu sunt egale.");
+            }
+            if (probleme.length > 0) {
+                res.status(400).render("conturi/resetare-parola", { probleme: probleme });
+                return;
+            }
+            utiliz.seteazaParola(parola);
+            // codul se sterge, deci linkul merge o singura data
+            await utiliz.modifica({ parola: utiliz.parola, salt: utiliz.salt, cod_resetare: null, expirare_resetare: null });
+            blocare.stergeGreseli(utiliz.username);
+            req.session.mesaj = "Parola a fost schimbata. Acum va puteti loga.";
+            res.redirect("/");
+        }
+        catch (eroare) {
+            console.error("Eroare la resetarea parolei:", eroare.message);
+            afisareEroare(res);
+        }
     });
 
     // ---------------- profilul ----------------
@@ -230,6 +367,7 @@ function ruteUtilizatori(afisareEroare) {
         try {
             ({ campuri, poza } = await formulare.citesteFormular(req));
             let { date, probleme } = dateDinFormular(campuri);
+            date.ramane_logat = campuri.ramane_logat == "da";
             // orice modificare cere parola actuala
             if (!utiliz.verificaParola(campuri.parola || "")) {
                 probleme.push("Parola actuala nu este corecta.");
@@ -259,7 +397,7 @@ function ruteUtilizatori(afisareEroare) {
             }
             probleme.push(...new Utilizator({ ...utiliz, ...date }).problemeDate());
             if (probleme.length > 0) {
-                res.status(400).render("conturi/profil", { valori: { ...campuri, username: utiliz.username }, probleme: probleme, mesajProfil: null });
+                res.status(400).render("conturi/profil", { valori: { ...campuri, username: utiliz.username, ramane_logat: date.ramane_logat }, probleme: probleme, mesajProfil: null });
                 return;
             }
             if (imagine) {
@@ -273,6 +411,7 @@ function ruteUtilizatori(afisareEroare) {
                     ["Username", utiliz.username], ["Nume", utiliz.nume], ["Prenume", utiliz.prenume], ["E-mail", utiliz.email],
                     ["Data nasterii", date.data_nasterii || "-"], ["Ocupatie", utiliz.ocupatie || "-"],
                     ["Culoare chat", utiliz.culoare_chat], ["Tema", utiliz.tema_site],
+                    ["Raman logat", utiliz.ramane_logat ? "da" : "nu"],
                     ["Parola", date.parola ? "schimbata" : "neschimbata"], ["Poza", imagine ? "schimbata" : "neschimbata"]
                 ];
                 await utiliz.trimiteMail(

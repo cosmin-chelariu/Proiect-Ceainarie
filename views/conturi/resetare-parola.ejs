@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ro">
+
+<head>
+    <%- include("../fragmente/head"); %>
+
+    <meta name="keywords" content="ceainarie, magazin online de ceai, parola noua">
+    <meta name="description" content="Alegerea unei parole noi.">
+
+    <title>
+        Ceainaria Frunza Verde - parola noua
+    </title>
+
+    <link rel="stylesheet" href="/resurse/css/cont.css">
+</head>
+
+<body>
+
+    <%- include("../fragmente/header"); %>
+
+    <main id="pagina-cont">
+        <!-- [E8-bonus-parola-uitata] pagina deschisa din linkul primit pe mail -->
+        <section>
+            <h2>Parola noua</h2>
+            <% if (locals.probleme.length > 0) { %>
+                <div class="alert alert-danger" role="alert">
+                    <p>Parola nu s-a putut schimba:</p>
+                    <ul>
+                        <% for (let problema of locals.probleme) { %>
+                            <li><%= problema %></li>
+                        <% } %>
+                    </ul>
+                </div>
+            <% } %>
+            <form method="post">
+                <div class="row g-3">
+                    <div class="col-12 col-md-6">
+                        <label for="inp-parola" class="form-label">Parola noua (minimum 8 caractere, cu litere mari, litere mici si cifre)</label>
+                        <input type="password" class="form-control" id="inp-parola" name="parola" autocomplete="new-password" required>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <label for="inp-parola2" class="form-label">Reintroduceti parola noua</label>
+                        <input type="password" class="form-control" id="inp-parola2" name="parola2" autocomplete="new-password" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary mt-3">Schimba parola</button>
+            </form>
+        </section>
+    </main>
+
+    <%- include("../fragmente/footer"); %>
+</body>
+
+</html>

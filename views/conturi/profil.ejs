@@ -86,6 +86,13 @@
                         <label for="inp-poza" class="form-label">Poza (cel mult 5 MB)</label>
                         <input type="file" class="form-control" id="inp-poza" name="poza" accept="image/*">
                     </div>
+                    <!-- [E8-bonus-expirare] -->
+                    <div class="col-12">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="inp-ramane_logat" name="ramane_logat" value="da" <%= locals.valori.ramane_logat ? "checked" : "" %>>
+                            <label class="form-check-label" for="inp-ramane_logat">Vreau sa raman logat (sesiunea nu expira)</label>
+                        </div>
+                    </div>
                     <div class="col-12 col-md-6">
                         <label for="inp-parola_noua" class="form-label">Parola noua (gol = ramane cea veche)</label>
                         <input type="password" class="form-control" id="inp-parola_noua" name="parola_noua" aria-describedby="ajutor-parola_noua" autocomplete="new-password">

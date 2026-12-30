@@ -12,7 +12,8 @@ class Utilizator {
 
     /** coloanele pe care le poate scrie programul (id si data_adaugare le completeaza baza de date) */
     static campuri = ["username", "nume", "prenume", "email", "parola", "salt", "data_nasterii", "ocupatie",
-        "culoare_chat", "rol", "tema_site", "imagine", "cod", "confirmat_mail"];
+        "culoare_chat", "rol", "tema_site", "imagine", "cod", "confirmat_mail",
+        "ultima_logare", "ramane_logat", "cod_resetare", "expirare_resetare"];
 
     /**
      * @param {object} [date] un obiect cu aceleasi proprietati ca tabelul (de exemplu un rand din baza de date);
@@ -20,7 +21,8 @@ class Utilizator {
      */
     constructor({ id = null, username = "", nume = "", prenume = "", email = "", parola = "", salt = "",
         data_nasterii = null, ocupatie = null, data_adaugare = null, culoare_chat = "black", rol = "comun",
-        tema_site = "light", imagine = null, cod = null, confirmat_mail = false } = {}) {
+        tema_site = "light", imagine = null, cod = null, confirmat_mail = false,
+        ultima_logare = null, ramane_logat = false, cod_resetare = null, expirare_resetare = null } = {}) {
         this.id = id;
         this.username = username;
         this.nume = nume;
@@ -39,6 +41,11 @@ class Utilizator {
         this.imagine = imagine;
         this.cod = cod;
         this.confirmat_mail = confirmat_mail;
+        // [E8-bonus] coloanele adaugate de bd/5-bonusuri-utilizatori.sql
+        this.ultima_logare = ultima_logare;
+        this.ramane_logat = ramane_logat;
+        this.cod_resetare = cod_resetare;
+        this.expirare_resetare = expirare_resetare;
     }
 
     // ---------------- verificarea datelor ----------------
@@ -283,6 +290,24 @@ class Utilizator {
     static async getUtilizDupaUsernameAsync(username) {
         let listaUtiliz = await Utilizator.cautaAsync({ username: username });
         return listaUtiliz[0] || null;
+    }
+
+    /**
+     * [E8-bonus-sugestii] Propune username-uri libere, cand cel ales exista deja: acelasi inceput, alte 4 cifre.
+     * @param {string} username username-ul ocupat, de exemplu "ionel1234"
+     * @returns {Promise<string[]>} cel mult 3 username-uri care nu exista in tabel
+     */
+    static async sugestiiUsername(username) {
+        let inceput = username.slice(0, -4);
+        let variante = new Set();
+        while (variante.size < 20) {
+            variante.add(inceput + String(crypto.randomInt(10000)).padStart(4, "0"));
+        }
+        let rez = await AccesBD.getInstanta().client.query("SELECT username FROM utilizatori WHERE username = ANY($1)", [[...variante]]);
+        for (let rand of rez.rows) {
+            variante.delete(rand.username);
+        }
+        return [...variante].slice(0, 3);
     }
 
     /**

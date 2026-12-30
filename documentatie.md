@@ -484,6 +484,15 @@ Fișierul `resurse/css/efecte.css` conține efectele alese (0.25 puncte) și dou
 - **Statisticile** de pe prima pagină sunt calculate din baza de date la fiecare încărcare. Vizitele sunt din ultimele 24 de ore, fiindcă accesările mai vechi se șterg.
 - **Modul de mentenanță** (bonus): cu `"mentenanta": true` în `optiuni-server.json`, orice pagină este înlocuită cu un anunț. Nu e nevoie de repornirea serverului.
 
+### 7.27 Bonusurile sistemului de utilizatori
+
+- **Sugestii de username:** dacă username-ul e ocupat, serverul propune trei variante libere, cu același început și alte 4 cifre. La click, varianta ajunge în formular.
+- **Blocarea loginului:** după 5 parole greșite în 10 minute, loginul acelui cont se blochează o oră, iar utilizatorul primește un mail de avertizare. Greșelile se țin în memoria serverului, deci se uită la repornire.
+- **Parola uitată:** utilizatorul scrie username-ul și e-mailul și primește un link valabil o oră, care merge o singură dată. Codul din link se păstrează criptat în tabel. Mesajul afișat este același și când contul nu există, ca nimeni să nu afle ce conturi sunt pe site.
+- **Expirarea sesiunii:** după `minute_sesiune` (din `optiuni-server.json`) fără activitate, utilizatorul este delogat. Cine bifează în profil „Vreau sa raman logat” nu mai este delogat automat.
+- **Ultima logare:** prima pagină arată cât timp a trecut de la logarea dinaintea celei curente.
+- **Resetarea parolei cu fetch:** în pagina Utilizatori, parola se resetează fără reîncărcarea paginii. Dacă JavaScript este oprit, formularul merge în modul obișnuit.
+
 ## 8. Bibliografie
 
 1. Imagine „Plicuri de ceai” (harta de imagini) - Pixabay: https://pixabay.com/photos/tea-teabags-herbs-herbal-1132529/

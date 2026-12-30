@@ -12,6 +12,8 @@
     </title>
 
     <link rel="stylesheet" href="/resurse/css/cont.css">
+
+    <script src="/resurse/js/utilizatori.js" defer></script>
 </head>
 
 <body>
@@ -22,6 +24,8 @@
         <!-- [E8-administrare] tabelul cu utilizatori, stilizat cu clasele Bootstrap pentru tabele -->
         <section>
             <h2>Utilizatori</h2>
+            <!-- [E8-bonus-fetch] rezultatul resetarii, completat de utilizatori.js -->
+            <p id="mesaj-resetare" role="status" hidden></p>
             <div class="table-responsive">
                 <table class="table table-striped table-hover table-bordered align-middle">
                     <thead>
@@ -39,7 +43,7 @@
                                 <td><%= u.nume %> <%= u.prenume %></td>
                                 <td><%= u.ocupatie || "-" %></td>
                                 <td>
-                                    <form action="/resetare-parola" method="post">
+                                    <form action="/resetare-parola" method="post" class="formular-resetare">
                                         <input type="hidden" name="id" value="<%= u.id %>">
                                         <button type="submit" class="btn btn-primary btn-sm">reseteaza parola utilizator</button>
                                     </form>
