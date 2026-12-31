@@ -4,15 +4,12 @@
 **Proiect:** Tehnici Web, Învățământ la Distanță, anul 1, 2025-2026
 **Repository:** https://github.com/cosmin-chelariu/Proiect-Ceainarie
 
-> Varianta pentru predare se copiază într-un Google Doc. Etapa 0 cere ½-1 pagină;
-> secțiunile de la etapele următoare se adaugă pe parcurs.
-
 ---
 
 ## 1. Tema site-ului
 
 **Ceainăria Frunza Verde** este un magazin online de ceaiuri vrac, ceaiuri la plic și
-infuzii de plante, provenite din China, Japonia, India, Sri Lanka și Kenya. Pe lângă
+infuzii de plante și fructe, provenite mai ales din China, Japonia, India și Sri Lanka. Pe lângă
 vânzarea produselor, ceainăria organizează degustări și ateliere de preparare și oferă
 informații despre tipurile de ceai și modul corect de infuzare.
 
@@ -21,15 +18,15 @@ care vor să învețe cum se prepară corect ceaiul și cei care caută un cadou
 
 **Entitățile site-ului** (folosite în partea de JavaScript și în baza de date) sunt
 **ceaiurile**. Fiecare ceai are: nume, descriere, imagine, tip de ceai (categoria),
-formă de prezentare (subcategoria), preț, gramaj, data recoltei, țara de origine,
-arome/ingrediente (mai multe valori) și dacă conține cofeină (da/nu).
+formă de prezentare (subcategoria), preț, gramaj, data adăugării, țara de origine,
+ingrediente (mai multe valori), temperatura apei, timpul de infuzare și dacă este bio (da/nu).
 
 ## 2. Categorii și subcategorii
 
 **Produse**
-- **Tipul de ceai** (categoria principală): ceai verde, ceai negru, ceai alb, oolong,
-  infuzie de plante
-- **Forma de prezentare** (subcategoria): vrac, plicuri, cutie cadou, ediție limitată
+- **Tipul de ceai** (categoria principală): ceai verde, ceai negru, ceai de plante,
+  ceai de fructe
+- **Forma de prezentare** (subcategoria): vrac, plicuri, cutie cadou
 
 **Servicii**
 - Degustări de ceai
@@ -57,8 +54,9 @@ arome/ingrediente (mai multe valori) și dacă conține cofeină (da/nu).
 - Din pagina **Produse** se ajunge la pagina fiecărui **Produs**; din meniu se poate
   deschide direct lista unei singure categorii de ceai.
 - Footer-ul conține pe fiecare pagină datele de contact, linkul către începutul paginii
-  și (mai târziu) linkurile spre „Termeni și condiții” și „Politica de confidențialitate”.
-- Paginile pentru utilizatori (înregistrare, profil, administrare) se adaugă la etapa 8.
+  și linkurile spre „Termeni și condiții” și „Politica de confidențialitate”.
+- Paginile pentru utilizatori sunt înregistrarea, profilul și ștergerea contului; administratorul are în plus
+  paginile Utilizatori și Administrare.
 
 ## 4. Cuvinte cheie
 
@@ -102,7 +100,7 @@ Casă de ceai franceză din 1854, cu un design elegant, bazat pe fotografii mari
 - **Contra:** meniul e ascuns în spatele unui buton „Menu” chiar și pe ecranul mare,
   deci utilizatorul nu vede direct ce categorii există.
 
-**De preluat:** fotografii mari cu descriere; meniul nostru va fi vizibil pe ecran mare
+**De preluat:** fotografii mari cu descriere; meniul nostru este vizibil pe ecran mare
 și se va transforma în hamburger doar pe ecran mic.
 
 ### 5.3 Adagio Teas - https://www.adagio.com
@@ -181,10 +179,10 @@ Rolul zonelor:
 1. **Prezentare** - textul despre ceai, imaginea și tipurile de ceai (`#despre-ceai`)
 2. **Tabel** - ghidul de infuzare (`#infuzare`)
 3. **Calendar de evenimente** - degustările și atelierele (`#evenimente`)
-4. **Anunțuri** - placeholder
-5. **Utilizatori online** - placeholder
-6. **Statistici** - placeholder
-7. **Date despre site și server** - placeholder
+4. **Anunțuri** - noutățile ceainăriei (`#anunturi`)
+5. **Utilizatori online** - utilizatorii activi în ultimele 7 minute (`#online`)
+6. **Statistici** - numărul de produse, de utilizatori și de pagini deschise (`#statistici`)
+7. **Date despre site și server** - adresa IP a vizitatorului și ultima logare (`#info-site`)
 8. **Conținut divers** - formula de calcul, ghidul PDF, videoclipurile și întrebările frecvente (`#zona-diverse`)
 
 Scrisul scade odată cu ecranul (18px / 17px / 16px pe `html`, restul în `rem`), cu o tranziție de 0.5s.
@@ -197,7 +195,7 @@ iar imaginile, iframe-urile și PDF-ul au `max-width: 100%`.
   titlul pe toată lățimea, apoi începuturile de rând din stânga. Titlurile și cuvintele-cheie
   (marcate cu `b`) sunt la începutul rândurilor, aliniate la stânga.
 - **Ierarhie vizuală:** cel mai important conținut (prezentarea) ocupă primul rând, pe toată lățimea;
-  informațiile practice (tabel, evenimente) urmează; zonele secundare (placeholder) sunt la final.
+  informațiile practice (tabel, evenimente) urmează; zonele secundare (utilizatori online, statistici) sunt la final.
 - **Proximitate:** elementele legate între ele sunt grupate în aceeași zonă (de exemplu formula,
   PDF-ul și videoclipurile despre infuzare, în zona 8).
 - **Delimitare și spațiere:** fiecare zonă are chenar cu colțuri rotunjite, padding și spațiu între
